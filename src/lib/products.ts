@@ -60,6 +60,8 @@ export function filterAndSortProducts(opts: {
         return b.price - a.price;
       case "name":
         return a.name.en.localeCompare(b.name.en);
+      case "rating":
+        return (b.rating?.average ?? 0) - (a.rating?.average ?? 0);
       case "featured":
       default:
         return Number(b.featured) - Number(a.featured) || a.name.en.localeCompare(b.name.en);

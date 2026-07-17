@@ -3,7 +3,7 @@
 import { BrandImage } from "@/components/ui/BrandImage";
 import { motion, useInView } from "framer-motion";
 import { FormEvent, useRef, useState } from "react";
-import { toast } from "sonner";
+import { notifyAlert, notifyEmailSent } from "@/lib/notify";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { FOOD_IMAGES } from "@/lib/foodImages";
@@ -19,13 +19,13 @@ export function Newsletter() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!email.includes("@")) {
-      toast.error(dir === "rtl" ? "ایمیل معتبر وارد کنید" : "Enter a valid email");
+      notifyAlert(dir === "rtl" ? "ایمیل معتبر وارد کنید" : "Enter a valid email");
       return;
     }
     await withRequest(
       t.common.working,
       async () => {
-        toast.success(t.newsletter.success);
+        notifyEmailSent(t.newsletter.success);
         setEmail("");
       },
       "dots",

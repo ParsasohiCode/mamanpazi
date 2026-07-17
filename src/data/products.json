@@ -3,7 +3,10 @@
     "id": "saffron-negin",
     "slug": "saffron-negin",
     "category": "saffron",
-    "name": { "en": "Negin Saffron", "fa": "زعفران نگین" },
+    "name": {
+      "en": "Negin Saffron",
+      "fa": "زعفران نگین"
+    },
     "price": 28,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -16,15 +19,27 @@
       "en": "Deep red Negin threads with a honeyed aroma. Enough for several family potfuls of rice or stew.",
       "fa": "رشته‌های قرمز عمیق نگین با عطر عسلی. کافی برای چند قابلمهٔ برنج یا خورش خانوادگی."
     },
-    "variants": ["1g", "2g", "5g"],
+    "variants": [
+      "1g",
+      "2g",
+      "5g"
+    ],
     "featured": true,
-    "inStock": true
+    "inStock": true,
+    "compareAtPrice": 35,
+    "rating": {
+      "average": 4.6,
+      "count": 7
+    }
   },
   {
     "id": "saffron-sargol",
     "slug": "saffron-sargol",
     "category": "saffron",
-    "name": { "en": "Sargol Saffron", "fa": "زعفران سرگل" },
+    "name": {
+      "en": "Sargol Saffron",
+      "fa": "زعفران سرگل"
+    },
     "price": 22,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -37,15 +52,25 @@
       "en": "The everyday kitchen saffron — clean color, gentle perfume, easy to portion.",
       "fa": "زعفران روزمرهٔ آشپزخانه — رنگ تمیز، عطر ملایم، راحت برای پیمانه کردن."
     },
-    "variants": ["1g", "2g"],
+    "variants": [
+      "1g",
+      "2g"
+    ],
     "featured": false,
-    "inStock": true
+    "inStock": true,
+    "rating": {
+      "average": 4.7,
+      "count": 35
+    }
   },
   {
     "id": "basmati-premium",
     "slug": "basmati-premium",
     "category": "rice",
-    "name": { "en": "Aged Basmati", "fa": "برنج باسماتی کهنه" },
+    "name": {
+      "en": "Aged Basmati",
+      "fa": "برنج باسماتی کهنه"
+    },
     "price": 18,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -58,15 +83,26 @@
       "en": "Aged grains that separate softly. Ideal for jeweled rice, kateh, and tahchin.",
       "fa": "دانه‌های کهنه که نرم از هم جدا می‌شوند. مناسب پلو جواهری، کته و تهچین."
     },
-    "variants": ["1kg", "2kg", "5kg"],
+    "variants": [
+      "1kg",
+      "2kg",
+      "5kg"
+    ],
     "featured": true,
-    "inStock": true
+    "inStock": true,
+    "rating": {
+      "average": 4.1,
+      "count": 17
+    }
   },
   {
     "id": "rice-hashemi",
     "slug": "rice-hashemi",
     "category": "rice",
-    "name": { "en": "Hashemi Rice", "fa": "برنج هاشمی" },
+    "name": {
+      "en": "Hashemi Rice",
+      "fa": "برنج هاشمی"
+    },
     "price": 24,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -79,15 +115,26 @@
       "en": "A guest-table staple — fragrant, elongated, and forgiving in the steamer.",
       "fa": "اصل سفره‌های مهمانی — معطر، کشیده، و بخشنده در بخارپز."
     },
-    "variants": ["2kg", "5kg"],
+    "variants": [
+      "2kg",
+      "5kg"
+    ],
     "featured": false,
-    "inStock": true
+    "inStock": true,
+    "compareAtPrice": 30,
+    "rating": {
+      "average": 4.6,
+      "count": 73
+    }
   },
   {
     "id": "limoo-omani",
     "slug": "limoo-omani",
     "category": "spices",
-    "name": { "en": "Dried Limes", "fa": "لیمو عمانی" },
+    "name": {
+      "en": "Dried Limes",
+      "fa": "لیمو عمانی"
+    },
     "price": 9,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -100,15 +147,25 @@
       "en": "Sun-dried limes with that unmistakable earthy tang. Crack and drop into the pot.",
       "fa": "لیموهای خشک‌شده در آفتاب با ترشی خاکی آشنا. بشکنید و در قابلمه بیندازید."
     },
-    "variants": ["100g", "250g"],
+    "variants": [
+      "100g",
+      "250g"
+    ],
     "featured": true,
-    "inStock": true
+    "inStock": true,
+    "rating": {
+      "average": 3.9,
+      "count": 58
+    }
   },
   {
     "id": "advieh-polo",
     "slug": "advieh-polo",
     "category": "spices",
-    "name": { "en": "Advieh Polo Blend", "fa": "ادویه پلو" },
+    "name": {
+      "en": "Advieh Polo Blend",
+      "fa": "ادویه پلو"
+    },
     "price": 12,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -121,15 +178,25 @@
       "en": "Cinnamon, rose, cardamom — the quiet perfume that means someone is cooking at home.",
       "fa": "دارچین، گل محمدی، هل — عطر آرامی که یعنی کسی در خانه دارد غذا می‌پزد."
     },
-    "variants": ["50g", "100g"],
+    "variants": [
+      "50g",
+      "100g"
+    ],
     "featured": false,
-    "inStock": true
+    "inStock": true,
+    "rating": {
+      "average": 3.8,
+      "count": 15
+    }
   },
   {
     "id": "sumac-ground",
     "slug": "sumac-ground",
     "category": "spices",
-    "name": { "en": "Ground Sumac", "fa": "سماق سابیده" },
+    "name": {
+      "en": "Ground Sumac",
+      "fa": "سماق سابیده"
+    },
     "price": 8,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -142,15 +209,26 @@
       "en": "Deep burgundy sumac with a clean citrus finish. Keep it by the table.",
       "fa": "سماق بورگوندی عمیق با پایان مرکباتی تمیز. کنار میز نگه دارید."
     },
-    "variants": ["100g", "200g"],
+    "variants": [
+      "100g",
+      "200g"
+    ],
     "featured": true,
-    "inStock": true
+    "inStock": true,
+    "compareAtPrice": 11,
+    "rating": {
+      "average": 4.1,
+      "count": 68
+    }
   },
   {
     "id": "dried-mint",
     "slug": "dried-mint",
     "category": "spices",
-    "name": { "en": "Dried Mint", "fa": "نعناع خشک" },
+    "name": {
+      "en": "Dried Mint",
+      "fa": "نعناع خشک"
+    },
     "price": 6,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -163,15 +241,25 @@
       "en": "Soft green leaves, carefully dried — crush between your fingers before serving.",
       "fa": "برگ‌های سبز نرم و خشک‌شده با دقت — قبل از سرو بین انگشتان خرد کنید."
     },
-    "variants": ["40g", "80g"],
+    "variants": [
+      "40g",
+      "80g"
+    ],
     "featured": false,
-    "inStock": true
+    "inStock": true,
+    "rating": {
+      "average": 4.5,
+      "count": 75
+    }
   },
   {
     "id": "gaz-pistachio",
     "slug": "gaz-pistachio",
     "category": "sweets",
-    "name": { "en": "Pistachio Gaz", "fa": "گز پسته" },
+    "name": {
+      "en": "Pistachio Gaz",
+      "fa": "گز پسته"
+    },
     "price": 16,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -184,15 +272,25 @@
       "en": "Chewy, floral, packed for gifting — or for tea at midnight.",
       "fa": "جویدنی و گل‌دار، مناسب هدیه — یا چای نیمه‌شب."
     },
-    "variants": ["250g", "500g"],
+    "variants": [
+      "250g",
+      "500g"
+    ],
     "featured": true,
-    "inStock": true
+    "inStock": true,
+    "rating": {
+      "average": 4.0,
+      "count": 73
+    }
   },
   {
     "id": "saffron-noghl",
     "slug": "saffron-noghl",
     "category": "sweets",
-    "name": { "en": "Saffron Noghl", "fa": "نقل زعفرانی" },
+    "name": {
+      "en": "Saffron Noghl",
+      "fa": "نقل زعفرانی"
+    },
     "price": 14,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -205,15 +303,26 @@
       "en": "Wedding sweets for any Tuesday. Serve with black tea.",
       "fa": "شیرینی عقد برای هر سه‌شنبه. با چای سیاه سرو کنید."
     },
-    "variants": ["200g", "400g"],
+    "variants": [
+      "200g",
+      "400g"
+    ],
     "featured": false,
-    "inStock": true
+    "inStock": true,
+    "compareAtPrice": 18,
+    "rating": {
+      "average": 4.3,
+      "count": 61
+    }
   },
   {
     "id": "barberry-dried",
     "slug": "barberry-dried",
     "category": "pantry",
-    "name": { "en": "Dried Barberries", "fa": "زرشک خشک" },
+    "name": {
+      "en": "Dried Barberries",
+      "fa": "زرشک خشک"
+    },
     "price": 11,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -226,15 +335,25 @@
       "en": "Rinse, toast in butter with a pinch of sugar — the jewel of the platter.",
       "fa": "بشویید، در کره با کمی شکر تفت دهید — جواهر سینی."
     },
-    "variants": ["150g", "300g"],
+    "variants": [
+      "150g",
+      "300g"
+    ],
     "featured": true,
-    "inStock": true
+    "inStock": true,
+    "rating": {
+      "average": 4.5,
+      "count": 4
+    }
   },
   {
     "id": "rosewater",
     "slug": "rosewater",
     "category": "pantry",
-    "name": { "en": "Rosewater", "fa": "گلاب" },
+    "name": {
+      "en": "Rosewater",
+      "fa": "گلاب"
+    },
     "price": 10,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
@@ -247,8 +366,15 @@
       "en": "Soft, clean rose — a spoonful transforms rice pudding and sharbat.",
       "fa": "گلاب نرم و تمیز — یک قاشق، فرنی و شربت را عوض می‌کند."
     },
-    "variants": ["250ml", "500ml"],
+    "variants": [
+      "250ml",
+      "500ml"
+    ],
     "featured": false,
-    "inStock": false
+    "inStock": false,
+    "rating": {
+      "average": 4.7,
+      "count": 24
+    }
   }
 ]

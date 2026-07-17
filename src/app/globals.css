@@ -1,25 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand palette */
-  --bg-cream: #f1e6d3;
-  --bg-charcoal: #211712;
-  --saffron: #e2a227;
-  --sumac: #9c3b2e;
-  --pistachio: #7c8b5e;
-  --limoo: #4a3b2a;
+  /* Brand palette — orange / fruit warmth (Mamanpaz-inspired homemade kitchen) */
+  --bg-cream: #fff3e6;
+  --bg-charcoal: #2a1810;
+  --saffron: #f28c28;
+  --sumac: #e04e2a;
+  --pistachio: #7a9a4a;
+  --limoo: #5c3d28;
+  --apricot: #ffb347;
+  --persimmon: #ff6b35;
+  --peach: #ffe0c2;
 
   /* Surfaces & text */
   --background: var(--bg-cream);
   --foreground: var(--bg-charcoal);
-  --muted: color-mix(in srgb, var(--limoo) 12%, var(--bg-cream));
+  --muted: color-mix(in srgb, var(--apricot) 22%, var(--bg-cream));
   --muted-foreground: color-mix(in srgb, var(--limoo) 72%, transparent);
-  --border: color-mix(in srgb, var(--limoo) 18%, transparent);
+  --border: color-mix(in srgb, var(--limoo) 16%, transparent);
   --ring: var(--saffron);
 
   /* Shadows — warm, soft */
-  --shadow-warm: 0 12px 40px color-mix(in srgb, var(--limoo) 18%, transparent);
-  --shadow-lift: 0 22px 56px color-mix(in srgb, var(--limoo) 22%, transparent);
+  --shadow-warm: 0 12px 40px color-mix(in srgb, var(--persimmon) 12%, transparent);
+  --shadow-lift: 0 22px 56px color-mix(in srgb, var(--limoo) 18%, transparent);
 
   /* Radii */
   --radius-sm: 0.5rem;
@@ -39,6 +42,9 @@
   --color-sumac: var(--sumac);
   --color-pistachio: var(--pistachio);
   --color-limoo: var(--limoo);
+  --color-apricot: var(--apricot);
+  --color-persimmon: var(--persimmon);
+  --color-peach: var(--peach);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -166,8 +172,37 @@
     );
   }
 
-  .touch-manipulation {
-    touch-action: manipulation;
+  a.pressable-link,
+  .interactive-lift {
+    transition:
+      transform 180ms var(--ease-out-expo),
+      color 180ms ease;
+  }
+  a.pressable-link:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Interactive press / hover polish */
+  .pressable {
+    transition:
+      transform 180ms var(--ease-out-expo),
+      box-shadow 220ms var(--ease-out-soft),
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+  .pressable:hover {
+    transform: translateY(-1px);
+  }
+  .pressable:active {
+    transform: translateY(1px) scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pressable:hover,
+    .pressable:active,
+    a.pressable-link:hover {
+      transform: none;
+    }
   }
 
   .safe-px {
@@ -179,6 +214,50 @@
   .content-auto {
     content-visibility: auto;
     contain-intrinsic-size: auto 720px;
+  }
+
+  @keyframes nav-enter-left {
+    from {
+      opacity: 0;
+      transform: translateX(-12%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes nav-enter-right {
+    from {
+      opacity: 0;
+      transform: translateX(12%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes nav-exit-left {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(-8%);
+    }
+  }
+
+  @keyframes nav-exit-right {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(8%);
+    }
   }
 
   @supports not (

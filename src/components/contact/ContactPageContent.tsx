@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { notifyEmailSent } from "@/lib/notify";
 import { z } from "zod";
 import { CheckoutField } from "@/components/checkout/CheckoutField";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -74,7 +74,7 @@ export function ContactPageContent() {
           JSON.stringify(existing.slice(0, 50)),
         );
         setSent(true);
-        toast.success(t.contact.success);
+        notifyEmailSent(t.contact.success);
         reset();
       },
       "bar",

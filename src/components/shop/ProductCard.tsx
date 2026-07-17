@@ -4,10 +4,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Eye } from "lucide-react";
 import type { Product } from "@/types";
-import { formatPrice } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { ProductVisual } from "./ProductVisual";
+import { ProductPrice } from "./ProductPrice";
+import { RatingStars } from "./RatingStars";
 
 type Props = {
   product: Product;
@@ -20,6 +21,9 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
   const reduced = usePrefersReducedMotion();
   const name = product.name[locale];
   const short = product.short[locale];
+  const onSale =
+    typeof product.compareAtPrice === "number" &&
+    product.compareAtPrice > product.price;
 
   return (
     <motion.article
@@ -31,12 +35,12 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
         duration: 0.55,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group"
+      className="group flex h-full flex-col"
     >
       <div className="relative">
         <Link
           href={`/shop/${product.slug}`}
-          className="block overflow-hidden rounded-2xl shadow-warm transition-[box-shadow,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+          className="pressable block overflow-hidden rounded-2xl shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
         >
           <ProductVisual
             accent={product.accent}
@@ -50,43 +54,65 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
         <button
           type="button"
           onClick={() => onQuickView(product)}
-          className={cnQuickView(dir)}
+          className={[
+            "pressable absolute bottom-3 z-10 flex items-center gap-1.5 rounded-full bg-bg-cream/92 px-3 py-2 text-xs font-medium text-bg-charcoal shadow-warm backdrop-blur-sm",
+            "opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0",
+            "focus-visible:opacity-100 focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
+            dir === "rtl" ? "left-3" : "right-3",
+          ].join(" ")}
           aria-label={`${t.shop.quickView}: ${name}`}
         >
           <Eye className="h-4 w-4" strokeWidth={1.75} />
           <span className="hidden sm:inline">{t.shop.quickView}</span>
         </button>
 
-        {!product.inStock ? (
-          <span className="absolute top-3 start-3 rounded-full bg-bg-charcoal/85 px-2.5 py-1 text-[10px] tracking-wide text-bg-cream uppercase">
-            {t.shop.outOfStock}
-          </span>
-        ) : null}
+        <div
+          className={`absolute top-3 z-10 flex flex-col gap-1.5 ${
+            dir === "rtl" ? "right-3 items-end" : "left-3 items-start"
+          }`}
+        >
+          {onSale ? (
+            <span className="rounded-full bg-persimmon px-2.5 py-1 text-[10px] font-semibold tracking-wide text-bg-cream uppercase">
+              {locale === "fa" ? "تخفیف" : "Sale"}
+            </span>
+          ) : null}
+          {!product.inStock ? (
+            <span className="rounded-full bg-bg-charcoal/85 px-2.5 py-1 text-[10px] tracking-wide text-bg-cream uppercase">
+              {t.shop.outOfStock}
+            </span>
+          ) : null}
+        </div>
       </div>
 
-      <div className={`mt-4 ${dir === "rtl" ? "text-right" : "text-left"}`}>
+      <div
+        className={`mt-4 flex flex-1 flex-col gap-2 ${
+          dir === "rtl" ? "text-right" : "text-left"
+        }`}
+      >
         <Link
           href={`/shop/${product.slug}`}
-          className="font-display text-xl text-bg-charcoal transition-colors hover:text-sumac"
+          className="font-display text-lg leading-snug text-bg-charcoal transition-colors hover:text-saffron sm:text-xl"
         >
           {name}
         </Link>
-        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-limoo/65">
+        <p className="line-clamp-2 min-h-[2.5rem] text-sm leading-relaxed text-limoo/65">
           {short}
         </p>
-        <p className="mt-2 text-sm font-medium tabular-nums text-bg-charcoal">
-          {formatPrice(product.price, locale)}
-        </p>
+        {product.rating ? (
+          <RatingStars
+            value={product.rating.average}
+            count={product.rating.count}
+            className={dir === "rtl" ? "justify-end" : "justify-start"}
+          />
+        ) : null}
+        <div className="mt-auto pt-1">
+          <ProductPrice
+            price={product.price}
+            compareAtPrice={product.compareAtPrice}
+            locale={locale}
+          />
+        </div>
       </div>
     </motion.article>
   );
-}
-
-function cnQuickView(dir: "ltr" | "rtl") {
-  return [
-    "absolute bottom-3 z-10 flex items-center gap-1.5 rounded-full bg-bg-cream/92 px-3 py-2 text-xs font-medium text-bg-charcoal shadow-warm backdrop-blur-sm",
-    "opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0",
-    "focus-visible:opacity-100 focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
-    dir === "rtl" ? "left-3" : "right-3",
-  ].join(" ");
 }

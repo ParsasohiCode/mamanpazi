@@ -4,9 +4,9 @@ import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Minus, Plus, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { toast } from "sonner";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { formatPrice } from "@/lib/products";
+import { notify } from "@/lib/notify";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { useCartStore } from "@/stores/cartStore";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -42,9 +42,8 @@ export function CartDrawer() {
 
   function handleRemove(id: string) {
     removeItem(id);
-    toast(t.cart.removed, {
+    notify("cart-remove", t.cart.removed, {
       duration: 4500,
-      style: { ["--toast-duration" as string]: "4500ms" },
       action: {
         label: t.cart.undo,
         onClick: () => undoRemove(),

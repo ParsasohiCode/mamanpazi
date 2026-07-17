@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { formatPrice } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
@@ -43,7 +43,7 @@ export function AccountPageContent() {
   function saveProfile(e: React.FormEvent) {
     e.preventDefault();
     updateProfile(draft);
-    toast.success(t.account.saved);
+    notify("success", t.account.saved);
   }
 
   return (
@@ -76,7 +76,7 @@ export function AccountPageContent() {
               aria-selected={active}
               onClick={() => setTab(item.id)}
               className={cn(
-                "relative px-4 py-3 text-sm transition-colors",
+                "pressable relative px-4 py-3 text-sm transition-colors",
                 active ? "text-bg-charcoal" : "text-limoo/55 hover:text-limoo",
               )}
             >
@@ -218,7 +218,7 @@ export function AccountPageContent() {
                     checked={profile.newsletter}
                     onChange={(e) => {
                       updateProfile({ newsletter: e.target.checked });
-                      toast.success(t.account.saved);
+                      notify("success", t.account.saved);
                     }}
                   />
                 </label>

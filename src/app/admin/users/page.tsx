@@ -1,11 +1,12 @@
 "use client";
 
-import { toast } from "sonner";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { notify } from "@/lib/notify";
 import { useAdminStore } from "@/stores/adminStore";
 import type { AdminUserRole } from "@/types/admin";
 import { AdminPageHeader } from "@/components/admin/AdminCard";
 import { Badge } from "@/components/ui/badge";
+import { AnimatedSelect } from "@/components/ui/animated-select";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
@@ -40,20 +41,19 @@ export default function AdminUsersPage() {
               <TD className="font-medium">{u.name[locale]}</TD>
               <TD dir="ltr">{u.email}</TD>
               <TD>
-                <select
-                  className="h-8 rounded-md border border-border/60 bg-bg-cream px-2 text-xs shadow-warm"
+                <AnimatedSelect
                   value={u.role}
-                  onChange={(e) => {
-                    setUserRole(u.id, e.target.value as AdminUserRole);
-                    toast.success(t.admin.users.updated);
+                  options={ROLES.map((r) => ({
+                    value: r,
+                    label: t.admin.users.roles[r],
+                  }))}
+                  onChange={(v) => {
+                    setUserRole(u.id, v as AdminUserRole);
+                    notify("success", t.admin.users.updated);
                   }}
-                >
-                  {ROLES.map((r) => (
-                    <option key={r} value={r}>
-                      {t.admin.users.roles[r]}
-                    </option>
-                  ))}
-                </select>
+                  className="text-xs [&_button]:h-8 [&_button]:min-w-[6.5rem] [&_button]:rounded-lg [&_button]:px-2.5 [&_button]:text-xs"
+                  align={dir === "rtl" ? "end" : "start"}
+                />
               </TD>
               <TD>
                 <div
@@ -70,7 +70,7 @@ export default function AdminUsersPage() {
                     className="text-xs text-saffron hover:underline"
                     onClick={() => {
                       setUserActive(u.id, !u.active);
-                      toast.success(t.admin.users.updated);
+                      notify("success", t.admin.users.updated);
                     }}
                   >
                     {u.active

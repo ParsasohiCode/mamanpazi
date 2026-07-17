@@ -4,15 +4,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 import type { Product } from "@/types";
-import { formatPrice } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { useCartStore } from "@/stores/cartStore";
+import { notify } from "@/lib/notify";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { ProductVisual } from "./ProductVisual";
+import { ProductPrice } from "./ProductPrice";
+import { RatingStars } from "./RatingStars";
 
 type Props = {
   product: Product | null;
@@ -63,7 +64,8 @@ export function QuickViewModal({ product, onClose }: Props) {
       },
       qty,
     );
-    toast.success(t.shop.addedToCart, {
+    notify("cart-add", product.name[locale], {
+      description: t.shop.addedToCart,
       action: {
         label: t.cart.viewCart,
         onClick: () => openCart(),
@@ -149,9 +151,21 @@ export function QuickViewModal({ product, onClose }: Props) {
               <p className="mt-3 text-sm leading-relaxed text-limoo/75">
                 {product.description[locale]}
               </p>
-              <p className="mt-4 text-lg font-medium tabular-nums text-bg-charcoal">
-                {formatPrice(product.price, locale)}
-              </p>
+              {product.rating ? (
+                <div className="mt-3">
+                  <RatingStars
+                    value={product.rating.average}
+                    count={product.rating.count}
+                    className={dir === "rtl" ? "justify-end" : "justify-start"}
+                  />
+                </div>
+              ) : null}
+              <ProductPrice
+                price={product.price}
+                compareAtPrice={product.compareAtPrice}
+                locale={locale}
+                className="mt-4"
+              />
 
               {product.variants.length > 0 ? (
                 <div className="mt-6">
@@ -168,7 +182,7 @@ export function QuickViewModal({ product, onClose }: Props) {
                         key={v}
                         type="button"
                         onClick={() => setVariant(v)}
-                        className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
+                        className={`pressable rounded-full px-3.5 py-1.5 text-sm transition-colors ${
                           variant === v
                             ? "bg-bg-charcoal text-bg-cream"
                             : "bg-muted text-limoo hover:bg-limoo/15"
@@ -189,7 +203,7 @@ export function QuickViewModal({ product, onClose }: Props) {
                 <div className="flex items-center rounded-full border border-border/60 bg-bg-cream">
                   <button
                     type="button"
-                    className="flex h-10 w-10 items-center justify-center text-limoo hover:text-bg-charcoal"
+                    className="pressable flex h-10 w-10 items-center justify-center text-limoo hover:text-bg-charcoal"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label={t.cart.decrease}
                   >
@@ -200,7 +214,7 @@ export function QuickViewModal({ product, onClose }: Props) {
                   </span>
                   <button
                     type="button"
-                    className="flex h-10 w-10 items-center justify-center text-limoo hover:text-bg-charcoal"
+                    className="pressable flex h-10 w-10 items-center justify-center text-limoo hover:text-bg-charcoal"
                     onClick={() => setQty((q) => q + 1)}
                     aria-label={t.cart.increase}
                   >
@@ -212,7 +226,7 @@ export function QuickViewModal({ product, onClose }: Props) {
                   type="button"
                   disabled={!product.inStock}
                   onClick={handleAdd}
-                  className="h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="pressable h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {product.inStock ? t.shop.addToCart : t.shop.outOfStock}
                 </button>

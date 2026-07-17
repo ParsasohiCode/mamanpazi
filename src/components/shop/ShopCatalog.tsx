@@ -11,6 +11,7 @@ import {
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { useAdminStore } from "@/stores/adminStore";
+import { AnimatedSelect } from "@/components/ui/animated-select";
 import { ProductCard } from "./ProductCard";
 import { ProductGridSkeleton } from "./ProductSkeleton";
 import { QuickViewModal } from "./QuickViewModal";
@@ -53,8 +54,16 @@ export function ShopCatalog() {
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
 
+  const sortOptions = [
+    { value: "featured", label: t.shop.sort.featured },
+    { value: "price-asc", label: t.shop.sort.priceAsc },
+    { value: "price-desc", label: t.shop.sort.priceDesc },
+    { value: "name", label: t.shop.sort.name },
+    { value: "rating", label: t.shop.sort.rating },
+  ];
+
   return (
-    <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-8 md:pb-32 md:pt-32">
+    <div className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6 md:px-8 md:pb-32 md:pt-32">
       <motion.header
         initial={reduced ? false : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
@@ -91,7 +100,7 @@ export function ShopCatalog() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setParam("category", cat.id)}
-                className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${
+                className={`pressable relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${
                   active
                     ? "text-bg-charcoal"
                     : "text-limoo/65 hover:text-bg-charcoal"
@@ -112,23 +121,13 @@ export function ShopCatalog() {
           })}
         </div>
 
-        <label
-          className={`flex items-center gap-2 text-sm text-limoo/70 ${
-            dir === "rtl" ? "flex-row-reverse" : ""
-          }`}
-        >
-          <span>{t.shop.sortBy}</span>
-          <select
-            value={sort}
-            onChange={(e) => setParam("sort", e.target.value)}
-            className="rounded-full border border-border/60 bg-bg-cream px-3 py-1.5 text-bg-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
-          >
-            <option value="featured">{t.shop.sort.featured}</option>
-            <option value="price-asc">{t.shop.sort.priceAsc}</option>
-            <option value="price-desc">{t.shop.sort.priceDesc}</option>
-            <option value="name">{t.shop.sort.name}</option>
-          </select>
-        </label>
+        <AnimatedSelect
+          label={t.shop.sortBy}
+          value={sort}
+          options={sortOptions}
+          onChange={(v) => setParam("sort", v)}
+          align={dir === "rtl" ? "start" : "end"}
+        />
       </div>
 
       <p
@@ -153,7 +152,7 @@ export function ShopCatalog() {
             {t.shop.empty}
           </p>
         ) : (
-          <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid items-stretch gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {list.map((product, i) => (
               <ProductCard
                 key={product.id}

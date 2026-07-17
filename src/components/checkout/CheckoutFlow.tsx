@@ -20,6 +20,7 @@ import { PaymentStep } from "./PaymentStep";
 import { ShippingStep } from "./ShippingStep";
 import { SuccessScreen } from "./SuccessScreen";
 import { withRequest } from "@/stores/uiStore";
+import { notifyOrderPlaced } from "@/lib/notify";
 import { ProductVisual } from "@/components/shop/ProductVisual";
 
 function makeOrderId() {
@@ -92,6 +93,11 @@ export function CheckoutFlow() {
         };
         placeOrder(order);
         clearCart();
+        notifyOrderPlaced(
+          locale === "fa"
+            ? `سفارش ${order.id} ثبت شد`
+            : `Order ${order.id} placed`,
+        );
       },
       "circle",
       1100,

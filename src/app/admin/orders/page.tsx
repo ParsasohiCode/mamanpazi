@@ -1,12 +1,13 @@
 "use client";
 
-import { toast } from "sonner";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { formatPrice } from "@/lib/products";
+import { notify } from "@/lib/notify";
 import { useAdminStore } from "@/stores/adminStore";
 import type { OrderStatus } from "@/types/admin";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { AdminPageHeader } from "@/components/admin/AdminCard";
+import { AnimatedSelect } from "@/components/ui/animated-select";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
@@ -66,21 +67,19 @@ export default function AdminOrdersPage() {
                     )}
                   >
                     <StatusBadge status={order.status} />
-                    <select
-                      className="h-8 rounded-md border border-border/60 bg-bg-cream px-2 text-xs"
+                    <AnimatedSelect
                       value={order.status}
-                      onChange={(e) => {
-                        setOrderStatus(order.id, e.target.value as OrderStatus);
-                        toast.success(t.admin.orders.statusUpdated);
+                      options={STATUSES.map((s) => ({
+                        value: s,
+                        label: t.admin.orderStatus[s],
+                      }))}
+                      onChange={(v) => {
+                        setOrderStatus(order.id, v as OrderStatus);
+                        notify("success", t.admin.orders.statusUpdated);
                       }}
-                      aria-label={t.admin.orders.cols.status}
-                    >
-                      {STATUSES.map((s) => (
-                        <option key={s} value={s}>
-                          {t.admin.orderStatus[s]}
-                        </option>
-                      ))}
-                    </select>
+                      className="text-xs [&_button]:h-8 [&_button]:min-w-[7.5rem] [&_button]:rounded-lg [&_button]:px-2.5 [&_button]:text-xs"
+                      align={dir === "rtl" ? "end" : "start"}
+                    />
                   </div>
                 </TD>
                 <TD className="tabular-nums text-limoo/60">

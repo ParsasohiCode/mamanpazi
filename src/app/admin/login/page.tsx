@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { useAdminAuthStore } from "@/stores/adminAuthStore";
+import { notifyAuthFail, notifyAuthOk } from "@/lib/notify";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,9 +29,15 @@ export default function AdminLoginPage() {
     if (!result.ok) {
       setError(t.admin.auth.errors[result.error as keyof typeof t.admin.auth.errors]);
       setShake((n) => n + 1);
+      notifyAuthFail(
+        t.admin.auth.errors[result.error as keyof typeof t.admin.auth.errors],
+      );
       return;
     }
     setError(null);
+    notifyAuthOk(
+      locale === "fa" ? "ورود موفق" : "Signed in successfully",
+    );
     router.replace("/admin");
   }
 

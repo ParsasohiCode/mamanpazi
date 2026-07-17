@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { motion } from "framer-motion";
-import { toast } from "sonner";
 import type { Product } from "@/types";
-import { formatPrice } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useCartStore } from "@/stores/cartStore";
 import { useAdminStore } from "@/stores/adminStore";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
+import { notify } from "@/lib/notify";
 import { ProductViewer } from "@/components/three/product/ProductViewer";
+import { ProductPrice } from "./ProductPrice";
+import { ProductReviews } from "./ProductReviews";
+import { RatingStars } from "./RatingStars";
 import { useFlyToCart } from "./useFlyToCart";
 
 export function ProductDetailClient({ product }: { product: Product }) {
@@ -51,7 +53,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
       qty,
     );
 
-    toast.success(t.shop.addedToCart, {
+    notify("cart-add", liveProduct.name[locale], {
+      description: t.shop.addedToCart,
       action: { label: t.cart.viewCart, onClick: () => openCart() },
     });
     setAdding(false);
@@ -93,12 +96,26 @@ export function ProductDetailClient({ product }: { product: Product }) {
           <h1 className="mt-2 font-display text-4xl text-bg-charcoal md:text-5xl">
             {liveProduct.name[locale]}
           </h1>
+          {liveProduct.rating ? (
+            <div className="mt-3">
+              <RatingStars
+                value={liveProduct.rating.average}
+                count={liveProduct.rating.count}
+                size="md"
+                className={dir === "rtl" ? "justify-end" : "justify-start"}
+              />
+            </div>
+          ) : null}
           <p className="mt-4 text-base leading-relaxed text-limoo/75">
             {liveProduct.description[locale]}
           </p>
-          <p className="mt-5 text-2xl font-medium tabular-nums text-bg-charcoal">
-            {formatPrice(liveProduct.price, locale)}
-          </p>
+          <ProductPrice
+            price={liveProduct.price}
+            compareAtPrice={liveProduct.compareAtPrice}
+            locale={locale}
+            size="lg"
+            className="mt-5"
+          />
 
           {liveProduct.variants.length > 0 ? (
             <div className="mt-8">
@@ -115,7 +132,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     key={v}
                     type="button"
                     onClick={() => setVariant(v)}
-                    className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
+                    className={`pressable rounded-full px-3.5 py-1.5 text-sm transition-colors ${
                       variant === v
                         ? "bg-bg-charcoal text-bg-cream"
                         : "bg-muted text-limoo hover:bg-limoo/15"
@@ -136,7 +153,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             <div className="flex items-center rounded-full border border-border/60">
               <button
                 type="button"
-                className="flex h-11 w-11 items-center justify-center"
+                className="pressable flex h-11 w-11 items-center justify-center"
                 aria-label={t.cart.decrease}
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
               >
@@ -145,7 +162,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <span className="w-8 text-center tabular-nums">{qty}</span>
               <button
                 type="button"
-                className="flex h-11 w-11 items-center justify-center"
+                className="pressable flex h-11 w-11 items-center justify-center"
                 aria-label={t.cart.increase}
                 onClick={() => setQty((q) => q + 1)}
               >
@@ -159,13 +176,15 @@ export function ProductDetailClient({ product }: { product: Product }) {
               whileTap={
                 reduced || !liveProduct.inStock ? undefined : { scale: 0.97 }
               }
-              className="h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90 disabled:opacity-40"
+              className="pressable h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90 disabled:opacity-40"
             >
               {liveProduct.inStock ? t.shop.addToCart : t.shop.outOfStock}
             </motion.button>
           </div>
         </motion.div>
       </div>
+
+      <ProductReviews product={liveProduct} />
     </>
   );
 }
