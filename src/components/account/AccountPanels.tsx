@@ -118,7 +118,11 @@ export function ReviewsPanel({ dir, locale }: { dir: "ltr" | "rtl"; locale: "en"
     return products.flatMap((p) =>
       getReviewsForProduct(p.id)
         .filter((r) => r.id.startsWith("rev-local-"))
-        .filter((r) => r.author.en.trim().toLowerCase() === name)
+        .filter((r) => {
+          const en = r.author.en.trim().toLowerCase();
+          const fa = r.author.fa.trim().toLowerCase();
+          return en === name || fa === name;
+        })
         .map((r) => ({ review: r, product: p })),
     );
   }, [products, profile.displayName]);

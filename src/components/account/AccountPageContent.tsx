@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -18,6 +17,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { notifyAuthOk } from "@/lib/notify";
 import { DEFAULT_AVATAR, useAccountStore } from "@/stores/accountStore";
+import { usePersistHydrated } from "@/hooks/usePersistHydrated";
 import { AccountAuthGate } from "./AccountAuthGate";
 import {
   AddressesPanel,
@@ -63,8 +63,7 @@ export function AccountPageContent() {
   const favorites = useAccountStore((s) => s.favorites);
   const recentlyViewed = useAccountStore((s) => s.recentlyViewed);
 
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  const hydrated = usePersistHydrated([useAccountStore.persist]);
 
   if (!hydrated) {
     return (

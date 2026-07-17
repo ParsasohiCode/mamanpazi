@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { CheckCheck, MailOpen, Trash2 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useAdminStore } from "@/stores/adminStore";
@@ -73,7 +73,8 @@ export default function AdminMessagesPage() {
                     variant="soft"
                     onClick={() => {
                       markMessageRead(msg.id, !msg.read);
-                      toast.success(
+                      notify(
+                        "success",
                         msg.read
                           ? t.admin.messages.markedUnread
                           : t.admin.messages.markedRead,
@@ -94,7 +95,7 @@ export default function AdminMessagesPage() {
                     variant="danger"
                     onClick={() => {
                       deleteMessage(msg.id);
-                      toast.success(t.admin.deleted);
+                      notify("success", t.admin.deleted);
                     }}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

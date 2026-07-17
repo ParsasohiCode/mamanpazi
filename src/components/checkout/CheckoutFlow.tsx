@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   SHIPPING_RATES,
   type DeliveryForm,
@@ -22,6 +22,7 @@ import { SuccessScreen } from "./SuccessScreen";
 import { withRequest } from "@/stores/uiStore";
 import { notifyOrderPlaced } from "@/lib/notify";
 import { ProductVisual } from "@/components/shop/ProductVisual";
+import { usePersistHydrated } from "@/hooks/usePersistHydrated";
 
 function makeOrderId() {
   const n = Math.floor(100000 + Math.random() * 900000);
@@ -48,8 +49,10 @@ export function CheckoutFlow() {
     resetCheckout,
   } = useCheckoutStore();
 
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  const ready = usePersistHydrated([
+    useCartStore.persist,
+    useCheckoutStore.persist,
+  ]);
 
   const subtotal = useMemo(
     () => items.reduce((sum, i) => sum + i.price * i.quantity, 0),
@@ -104,7 +107,7 @@ export function CheckoutFlow() {
     );
   }
 
-  if (!hydrated) {
+  if (!ready) {
     return (
       <div className="mx-auto max-w-6xl px-6 py-32">
         <div className="h-10 w-48 animate-pulse rounded bg-limoo/10" />

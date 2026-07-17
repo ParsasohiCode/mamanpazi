@@ -32,6 +32,12 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 type LocaleSnapshot = { locale: Locale; chosen: boolean };
 
+/** Stable server snapshot — must be referentially equal across calls. */
+const SERVER_SNAPSHOT: LocaleSnapshot = Object.freeze({
+  locale: "en",
+  chosen: true,
+});
+
 let memorySnap: LocaleSnapshot = { locale: "en", chosen: true };
 const listeners = new Set<() => void>();
 
@@ -60,20 +66,24 @@ function subscribe(onStoreChange: () => void) {
     ) {
       memorySnap = readStorage();
       applyDocumentLocale(memorySnap.locale);
-      onStoreChange();
+      emit();
     }
   };
   window.addEventListener("storage", onStorage);
-  // Hydrate from storage on first subscribe (client only)
-  const next = readStorage();
-  if (
-    next.locale !== memorySnap.locale ||
-    next.chosen !== memorySnap.chosen
-  ) {
-    memorySnap = next;
-    applyDocumentLocale(next.locale);
-    queueMicrotask(onStoreChange);
+
+  // One-time hydrate from storage when the first subscriber mounts
+  if (listeners.size === 1) {
+    const next = readStorage();
+    if (
+      next.locale !== memorySnap.locale ||
+      next.chosen !== memorySnap.chosen
+    ) {
+      memorySnap = next;
+      applyDocumentLocale(next.locale);
+      queueMicrotask(() => emit());
+    }
   }
+
   return () => {
     listeners.delete(onStoreChange);
     window.removeEventListener("storage", onStorage);
@@ -85,7 +95,7 @@ function getSnapshot(): LocaleSnapshot {
 }
 
 function getServerSnapshot(): LocaleSnapshot {
-  return { locale: "en", chosen: true };
+  return SERVER_SNAPSHOT;
 }
 
 function applyDocumentLocale(locale: Locale) {

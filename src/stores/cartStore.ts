@@ -85,6 +85,9 @@ export const useCartStore = create<CartState>()(
         }),
       clearCart: () => set({ items: [], lastRemoved: null }),
     }),
-    { name: "mamanpazi-cart" },
+    {
+      name: "mamanpazi-cart",
+      partialize: (s) => ({ items: s.items }),
+    },
   ),
 );

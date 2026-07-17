@@ -108,6 +108,50 @@ type ToastNoticeProps = {
   onDismiss: () => void;
 };
 
+/** Tween-only icon motion — springs cannot use 3+ keyframes in Motion v12+. */
+function iconMotion(kind: ToastKind) {
+  const ease = [0.16, 1, 0.3, 1] as const;
+  switch (kind) {
+    case "cart-add":
+      return {
+        animate: { y: [0, -3, 0], rotate: [0, -8, 8, 0] },
+        transition: { duration: 0.55, ease },
+      };
+    case "cart-remove":
+      return {
+        animate: { x: [0, -3, 3, -2, 0], rotate: [0, -6, 6, 0] },
+        transition: { duration: 0.45, ease },
+      };
+    case "email-sent":
+      return {
+        animate: { y: [4, -2, 0], x: [0, 2, 0], opacity: [0.6, 1, 1] },
+        transition: { duration: 0.5, ease },
+      };
+    case "order-placed":
+      return {
+        animate: { scale: [0.85, 1.08, 1], rotate: [0, -4, 0] },
+        transition: { duration: 0.5, ease },
+      };
+    case "rating-saved":
+      return {
+        animate: { scale: [0.7, 1.15, 1], rotate: [0, -18, 18, 0] },
+        transition: { duration: 0.55, ease },
+      };
+    case "alert":
+    case "auth-error":
+    case "error":
+      return {
+        animate: { scale: [1, 1.12, 1], rotate: [0, -8, 8, 0] },
+        transition: { duration: 0.4, ease },
+      };
+    default:
+      return {
+        animate: { scale: [0.78, 1.08, 1] },
+        transition: { duration: 0.4, ease },
+      };
+  }
+}
+
 function AnimatedToastIcon({
   kind,
   className,
@@ -118,53 +162,7 @@ function AnimatedToastIcon({
   const reduced = useReducedMotion();
   const { Icon, grade } = TOAST_META[kind];
   const theme = GRADE_THEME[grade];
-
-  const motionProps = reduced
-    ? {}
-    : kind === "cart-add"
-      ? {
-          animate: { y: [0, -3, 0], rotate: [0, -8, 8, 0] },
-          transition: { duration: 0.55, ease: "easeOut" as const },
-        }
-      : kind === "cart-remove"
-        ? {
-            animate: { x: [0, -3, 3, -2, 0], rotate: [0, -6, 6, 0] },
-            transition: { duration: 0.45 },
-          }
-        : kind === "email-sent"
-          ? {
-              animate: { y: [4, -2, 0], x: [0, 2, 0], opacity: [0.6, 1] },
-              transition: { duration: 0.5 },
-            }
-          : kind === "order-placed"
-            ? {
-                animate: { scale: [0.85, 1.08, 1], rotate: [0, -4, 0] },
-                transition: {
-                  duration: 0.5,
-                  type: "spring" as const,
-                  stiffness: 280,
-                },
-              }
-            : kind === "rating-saved"
-              ? {
-                  animate: { scale: [0.7, 1.2, 1], rotate: [0, -20, 20, 0] },
-                  transition: { duration: 0.55 },
-                }
-              : kind === "alert" ||
-                  kind === "auth-error" ||
-                  kind === "error"
-                ? {
-                    animate: { scale: [1, 1.12, 1], rotate: [0, -8, 8, 0] },
-                    transition: { duration: 0.4 },
-                  }
-                : {
-                    animate: { scale: [0.75, 1.1, 1] },
-                    transition: {
-                      type: "spring" as const,
-                      stiffness: 360,
-                      damping: 16,
-                    },
-                  };
+  const motionProps = reduced ? {} : iconMotion(kind);
 
   return (
     <motion.span

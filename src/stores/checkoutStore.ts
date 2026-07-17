@@ -60,7 +60,6 @@ export const useCheckoutStore = create<CheckoutState>()(
       partialize: (s) => ({
         lastOrder: s.lastOrder,
         orders: s.orders,
-        step: s.step >= 3 ? 3 : 0,
       }),
     },
   ),

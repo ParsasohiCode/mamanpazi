@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { toast } from "sonner";
+import { notify, notifyAlert } from "@/lib/notify";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { formatPrice } from "@/lib/products";
@@ -60,14 +60,14 @@ export default function AdminProductsPage() {
   function save() {
     if (!editing) return;
     if (!editing.name.en.trim() || !editing.slug.trim()) {
-      toast.error(t.admin.products.validation);
+      notifyAlert(t.admin.products.validation);
       return;
     }
     upsertProduct({
       ...editing,
       slug: editing.slug.trim(),
     });
-    toast.success(t.admin.products.saved);
+    notify("success", t.admin.products.saved);
     setOpen(false);
     setEditing(null);
   }
@@ -182,7 +182,7 @@ export default function AdminProductsPage() {
                       aria-label={t.admin.delete}
                       onClick={() => {
                         deleteProduct(p.id);
-                        toast.success(t.admin.deleted);
+                        notify("success", t.admin.deleted);
                       }}
                     >
                       <Trash2 className="h-4 w-4 text-sumac" />

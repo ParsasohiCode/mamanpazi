@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { Check, Trash2, X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useAdminStore } from "@/stores/adminStore";
@@ -74,7 +74,7 @@ export default function AdminCommentsPage() {
                     variant="soft"
                     onClick={() => {
                       setCommentApproved(c.id, !c.approved);
-                      toast.success(t.admin.comments.updated);
+                      notify("success", t.admin.comments.updated);
                     }}
                   >
                     {c.approved ? (
@@ -91,7 +91,7 @@ export default function AdminCommentsPage() {
                     variant="danger"
                     onClick={() => {
                       deleteComment(c.id);
-                      toast.success(t.admin.deleted);
+                      notify("success", t.admin.deleted);
                     }}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

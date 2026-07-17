@@ -15,7 +15,7 @@ import {
   LogOut,
   Languages,
 } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useAdminStore } from "@/stores/adminStore";
 import { useAdminAuthStore } from "@/stores/adminAuthStore";
@@ -115,7 +115,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => {
                 logout();
-                toast.success(t.admin.auth.loggedOut);
+                notify("auth-success", t.admin.auth.loggedOut);
               }}
               className={cn(
                 "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs text-bg-cream/70 hover:bg-white/8",
@@ -154,7 +154,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               className="shrink-0 shadow-warm"
               onClick={() => {
                 resetToSeed();
-                toast.success(t.admin.resetDone);
+                notify("success", t.admin.resetDone);
               }}
             >
               <RotateCcw className="h-3.5 w-3.5" />
