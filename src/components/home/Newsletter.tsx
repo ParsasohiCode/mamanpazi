@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { FOOD_IMAGES } from "@/lib/foodImages";
+import { withRequest } from "@/stores/uiStore";
 
 export function Newsletter() {
   const { t, dir } = useLanguage();
@@ -15,14 +16,21 @@ export function Newsletter() {
   const reduced = usePrefersReducedMotion();
   const [email, setEmail] = useState("");
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!email.includes("@")) {
       toast.error(dir === "rtl" ? "ایمیل معتبر وارد کنید" : "Enter a valid email");
       return;
     }
-    toast.success(t.newsletter.success);
-    setEmail("");
+    await withRequest(
+      t.common.working,
+      async () => {
+        toast.success(t.newsletter.success);
+        setEmail("");
+      },
+      "dots",
+      600,
+    );
   }
 
   return (

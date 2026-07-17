@@ -128,9 +128,17 @@ export const dictionaries = {
     },
     common: {
       loading: "Warming the kitchen…",
+      working: "Just a moment…",
       language: "زبان / Language",
       close: "Close",
       menu: "Menu",
+    },
+    languageGate: {
+      eyebrow: "Welcome",
+      title: "Choose your language",
+      body: "Pick how you’d like to browse Mamanpazi. You can switch anytime from the header.",
+      enHint: "Browse in English",
+      faHint: "مشاهده به فارسی",
     },
     shop: {
       title: "The pantry",
@@ -588,9 +596,17 @@ export const dictionaries = {
     },
     common: {
       loading: "آشپزخانه گرم می‌شود…",
+      working: "لطفاً کمی صبر کنید…",
       language: "Language / زبان",
       close: "بستن",
       menu: "منو",
+    },
+    languageGate: {
+      eyebrow: "خوش آمدید",
+      title: "زبان را انتخاب کنید",
+      body: "چطور دوست دارید مامان‌پزی را ببینید؟ هر وقت بخواهید از هدر عوضش می‌کنید.",
+      enHint: "Browse in English",
+      faHint: "مشاهده به فارسی",
     },
     shop: {
       title: "انبار",

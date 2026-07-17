@@ -12,18 +12,14 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <div className="content-auto">
-        <ServicesIntro />
-      </div>
+      <ServicesIntro />
       <StickyCuisine />
-      <div className="content-auto">
-        <Occasions />
-        <CategoryTeasers />
-        <HowItWorks />
-        <MadeWithLove />
-        <Testimonials />
-        <Newsletter />
-      </div>
+      <Occasions />
+      <CategoryTeasers />
+      <HowItWorks />
+      <MadeWithLove />
+      <Testimonials />
+      <Newsletter />
     </>
   );
 }

@@ -19,6 +19,7 @@ import { DeliveryStep } from "./DeliveryStep";
 import { PaymentStep } from "./PaymentStep";
 import { ShippingStep } from "./ShippingStep";
 import { SuccessScreen } from "./SuccessScreen";
+import { withRequest } from "@/stores/uiStore";
 import { ProductVisual } from "@/components/shop/ProductVisual";
 
 function makeOrderId() {
@@ -68,26 +69,33 @@ export function CheckoutFlow() {
     setStep(2);
   }
 
-  function onPayment(data: PaymentForm) {
+  async function onPayment(data: PaymentForm) {
     if (!shipping || !delivery) return;
-    setPayment(data);
-    const ship = SHIPPING_RATES[delivery.method];
-    const order = {
-      id: makeOrderId(),
-      createdAt: new Date().toISOString(),
-      items: [...items],
-      subtotal,
-      shipping: ship,
-      total: subtotal + ship,
-      shippingInfo: shipping,
-      delivery,
-      payment: {
-        cardName: data.cardName,
-        last4: data.cardNumber.replace(/\s+/g, "").slice(-4),
+    await withRequest(
+      t.common.working,
+      async () => {
+        setPayment(data);
+        const ship = SHIPPING_RATES[delivery.method];
+        const order = {
+          id: makeOrderId(),
+          createdAt: new Date().toISOString(),
+          items: [...items],
+          subtotal,
+          shipping: ship,
+          total: subtotal + ship,
+          shippingInfo: shipping,
+          delivery,
+          payment: {
+            cardName: data.cardName,
+            last4: data.cardNumber.replace(/\s+/g, "").slice(-4),
+          },
+        };
+        placeOrder(order);
+        clearCart();
       },
-    };
-    placeOrder(order);
-    clearCart();
+      "circle",
+      1100,
+    );
   }
 
   if (!hydrated) {

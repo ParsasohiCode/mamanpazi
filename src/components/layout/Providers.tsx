@@ -8,6 +8,8 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { BrandLoader } from "./BrandLoader";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { LanguageGate } from "./LanguageGate";
+import { RequestOverlay } from "./RequestOverlay";
 import { SmoothScroll } from "./SmoothScroll";
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -27,13 +29,18 @@ function ProvidersInner({ children }: { children: ReactNode }) {
       {!isAdmin ? (
         <>
           <BrandLoader />
+          <LanguageGate />
+          <RequestOverlay />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
         </>
       ) : (
-        <div className="flex-1">{children}</div>
+        <>
+          <RequestOverlay />
+          <div className="flex-1">{children}</div>
+        </>
       )}
       <Toaster
         position="bottom-center"

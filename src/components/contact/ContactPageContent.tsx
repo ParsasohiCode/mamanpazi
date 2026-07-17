@@ -9,6 +9,7 @@ import { z } from "zod";
 import { CheckoutField } from "@/components/checkout/CheckoutField";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
+import { withRequest } from "@/stores/uiStore";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "name"),
@@ -55,23 +56,29 @@ export function ContactPageContent() {
     );
   }
 
-  function onSubmit(data: ContactForm) {
-    const existing = JSON.parse(
-      window.localStorage.getItem("mamanpazi-messages") ?? "[]",
-    ) as unknown[];
-    existing.unshift({
-      id: `MSG-${Date.now()}`,
-      ...data,
-      createdAt: new Date().toISOString(),
-      read: false,
-    });
-    window.localStorage.setItem(
-      "mamanpazi-messages",
-      JSON.stringify(existing.slice(0, 50)),
+  async function onSubmit(data: ContactForm) {
+    await withRequest(
+      t.common.working,
+      async () => {
+        const existing = JSON.parse(
+          window.localStorage.getItem("mamanpazi-messages") ?? "[]",
+        ) as unknown[];
+        existing.unshift({
+          id: `MSG-${Date.now()}`,
+          ...data,
+          createdAt: new Date().toISOString(),
+          read: false,
+        });
+        window.localStorage.setItem(
+          "mamanpazi-messages",
+          JSON.stringify(existing.slice(0, 50)),
+        );
+        setSent(true);
+        toast.success(t.contact.success);
+        reset();
+      },
+      "bar",
     );
-    setSent(true);
-    toast.success(t.contact.success);
-    reset();
   }
 
   return (
