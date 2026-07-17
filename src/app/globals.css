@@ -284,28 +284,7 @@
   }
 }
 
-/* Sonner: shrinking dismiss progress bar */
-[data-sonner-toast] {
-  position: relative;
-  overflow: hidden;
-}
-
-[data-sonner-toast]::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 2px;
-  background: color-mix(in srgb, var(--saffron) 85%, white);
-  transform-origin: left center;
-  animation: mamanpazi-toast-progress linear forwards;
-  animation-duration: var(--toast-duration, 4000ms);
-}
-
-[dir="rtl"] [data-sonner-toast]::after {
-  transform-origin: right center;
-}
-
+/* Toast progress keyframes (ToastNotice + legacy sonner) */
 @keyframes mamanpazi-toast-progress {
   from {
     transform: scaleX(1);
@@ -313,6 +292,14 @@
   to {
     transform: scaleX(0);
   }
+}
+
+[data-sonner-toast] {
+  --width: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -334,10 +321,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  [data-sonner-toast]::after {
-    animation: none;
-    transform: scaleX(0);
   }
 }

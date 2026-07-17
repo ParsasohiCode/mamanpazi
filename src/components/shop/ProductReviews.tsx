@@ -13,6 +13,7 @@ import {
 } from "@/lib/reviews";
 import { notifyAlert, notifyRatingSaved } from "@/lib/notify";
 import { withRequest } from "@/stores/uiStore";
+import { useAccountStore } from "@/stores/accountStore";
 import { RatingStars } from "./RatingStars";
 import { cn } from "@/lib/utils";
 
@@ -29,10 +30,15 @@ export function ProductReviews({ product }: Props) {
   const [hover, setHover] = useState(0);
   const [author, setAuthor] = useState("");
   const [body, setBody] = useState("");
+  const profileName = useAccountStore((s) => s.profile.displayName);
 
   useEffect(() => {
     setReviews(getReviewsForProduct(product.id));
   }, [product.id]);
+
+  useEffect(() => {
+    if (profileName && !author) setAuthor(profileName);
+  }, [profileName, author]);
 
   const live = useMemo(() => {
     const fromReviews = averageFromReviews(reviews);

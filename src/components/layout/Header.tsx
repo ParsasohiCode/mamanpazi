@@ -93,14 +93,10 @@ export function Header() {
             className={cn(
               "relative flex items-center justify-between gap-2 px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 md:px-4",
             )}
+            dir={dir}
           >
             {/* Mobile: menu + brand */}
-            <div
-              className={cn(
-                "flex min-w-0 flex-1 items-center gap-1.5 md:hidden",
-                dir === "rtl" && "flex-row-reverse",
-              )}
-            >
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 md:hidden">
               <button
                 type="button"
                 className="pressable iphone-tint-chip touch-manipulation flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-bg-charcoal"
@@ -124,12 +120,7 @@ export function Header() {
             </div>
 
             {/* Desktop: brand + nav */}
-            <div
-              className={cn(
-                "hidden min-w-0 flex-1 items-center gap-3 lg:gap-5 md:flex",
-                dir === "rtl" && "flex-row-reverse",
-              )}
-            >
+            <div className="hidden min-w-0 flex-1 items-center gap-3 lg:gap-5 md:flex">
               <Link
                 href="/"
                 className="font-display shrink-0 text-xl text-bg-charcoal lg:text-2xl"
@@ -140,12 +131,7 @@ export function Header() {
             </div>
 
             {/* Lang + cart chip — inside glass, like before */}
-            <div
-              className={cn(
-                "iphone-tint-chip flex shrink-0 items-center gap-0.5 rounded-full p-0.5 sm:p-1",
-                dir === "rtl" && "flex-row-reverse",
-              )}
-            >
+            <div className="iphone-tint-chip flex shrink-0 items-center gap-0.5 rounded-full p-0.5 sm:p-1">
               <button
                 type="button"
                 onClick={toggleLocale}

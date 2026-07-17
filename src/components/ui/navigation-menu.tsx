@@ -32,7 +32,7 @@ function NavigationMenuList({
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
       className={cn(
-        "group flex flex-1 list-none items-center justify-center gap-0.5",
+        "group flex flex-1 list-none flex-row items-center justify-center gap-0.5",
         className,
       )}
       {...props}
@@ -67,8 +67,11 @@ const navigationMenuTriggerStyle = cva(
 function NavigationMenuTrigger({
   className,
   children,
+  hideChevron = false,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>) {
+}: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger> & {
+  hideChevron?: boolean;
+}) {
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
@@ -76,10 +79,12 @@ function NavigationMenuTrigger({
       {...props}
     >
       {children}
-      <ChevronDown
-        className="relative top-px ms-1 size-3.5 opacity-70 transition duration-300 group-data-[state=open]:rotate-180"
-        aria-hidden
-      />
+      {!hideChevron ? (
+        <ChevronDown
+          className="relative top-px ms-1 size-3.5 opacity-70 transition duration-300 group-data-[state=open]:rotate-180"
+          aria-hidden
+        />
+      ) : null}
     </NavigationMenuPrimitive.Trigger>
   );
 }
@@ -133,9 +138,8 @@ function NavigationMenuViewport({
         data-slot="navigation-menu-viewport"
         className={cn(
           "origin-top-center relative mt-2.5 h-[var(--radix-navigation-menu-viewport-height)]",
-          "w-full overflow-hidden rounded-2xl border border-white/40",
-          "bg-[color-mix(in_srgb,var(--bg-cream)_88%,transparent)] shadow-lift",
-          "backdrop-blur-xl backdrop-saturate-150",
+          "w-full overflow-hidden rounded-2xl border border-saffron/20",
+          "bg-bg-cream shadow-lift",
           "transition-[width,height,opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
           "data-[state=closed]:scale-95 data-[state=closed]:opacity-0",
           "data-[state=open]:scale-100 data-[state=open]:opacity-100",

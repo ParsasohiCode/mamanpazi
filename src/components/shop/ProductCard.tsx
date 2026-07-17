@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Eye } from "lucide-react";
+import { Eye, Heart } from "lucide-react";
 import type { Product } from "@/types";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
+import { notify } from "@/lib/notify";
+import { useAccountStore } from "@/stores/accountStore";
 import { ProductVisual } from "./ProductVisual";
 import { ProductPrice } from "./ProductPrice";
 import { RatingStars } from "./RatingStars";
+import { cn } from "@/lib/utils";
 
 type Props = {
   product: Product;
@@ -24,6 +27,9 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
   const onSale =
     typeof product.compareAtPrice === "number" &&
     product.compareAtPrice > product.price;
+  const favorites = useAccountStore((s) => s.favorites);
+  const toggleFavorite = useAccountStore((s) => s.toggleFavorite);
+  const fav = favorites.includes(product.id);
 
   return (
     <motion.article
@@ -50,6 +56,38 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
             className="aspect-[4/5] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         </Link>
+
+        <button
+          type="button"
+          onClick={() => {
+            toggleFavorite(product.id);
+            notify(
+              fav ? "cart-remove" : "success",
+              fav
+                ? locale === "fa"
+                  ? "از علاقه‌مندی‌ها حذف شد"
+                  : "Removed from favorites"
+                : locale === "fa"
+                  ? "به علاقه‌مندی‌ها اضافه شد"
+                  : "Saved to favorites",
+            );
+          }}
+          className={cn(
+            "pressable absolute top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-bg-cream/92 text-bg-charcoal shadow-warm backdrop-blur-sm",
+            dir === "rtl" ? "left-3" : "right-3",
+          )}
+          aria-label={
+            locale === "fa" ? "علاقه‌مندی" : "Favorite"
+          }
+        >
+          <Heart
+            className={cn(
+              "h-4 w-4",
+              fav ? "fill-sumac text-sumac" : "text-limoo/50",
+            )}
+            strokeWidth={1.75}
+          />
+        </button>
 
         <button
           type="button"

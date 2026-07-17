@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Leaf, Sparkles, UtensilsCrossed, Wheat } from "lucide-react";
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { FOOD_IMAGES } from "@/lib/foodImages";
 import { cn } from "@/lib/utils";
@@ -72,21 +71,19 @@ const SIMPLE_LINKS = [
 export function HeaderNav() {
   const { t, locale, dir } = useLanguage();
   const pathname = usePathname();
-  const [menuValue, setMenuValue] = useState("");
+  const router = useRouter();
+  const shopActive = pathname.startsWith("/shop");
 
   return (
-    <NavigationMenu
-      className="hidden md:flex"
-      dir={dir}
-      delayDuration={80}
-      value={menuValue}
-      onValueChange={setMenuValue}
-    >
-      <NavigationMenuList>
+    <NavigationMenu className="hidden md:flex" delayDuration={80}>
+      <NavigationMenuList
+        dir="ltr"
+        className={cn(dir === "rtl" && "flex-row-reverse")}
+      >
         {SIMPLE_LINKS.filter((l) => l.href === "/").map((link) => {
           const active = pathname === "/";
           return (
-            <NavigationMenuItem key={link.href} value={link.href}>
+            <NavigationMenuItem key={link.href}>
               <NavigationMenuLink asChild active={active}>
                 <Link
                   href={link.href}
@@ -110,54 +107,39 @@ export function HeaderNav() {
           );
         })}
 
-        <NavigationMenuItem value="shop" className="relative">
-          <div
-            className="flex items-center"
-            onPointerEnter={() => setMenuValue("shop")}
+        <NavigationMenuItem>
+          <NavigationMenuTrigger
+            hideChevron
+            className={cn(
+              "pressable relative",
+              shopActive && "bg-saffron/25 text-bg-charcoal",
+            )}
+            onClick={(e) => {
+              e.preventDefault();
+              router.push("/shop");
+            }}
           >
-            <NavigationMenuLink asChild active={pathname.startsWith("/shop")}>
-              <Link
-                href="/shop"
-                className={cn(
-                  navigationMenuTriggerStyle(),
-                  "pressable relative pe-1",
-                  pathname.startsWith("/shop") && "text-bg-charcoal",
-                )}
-              >
-                {pathname.startsWith("/shop") ? (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-saffron/30"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                ) : null}
-                <span className="relative z-10">{t.nav.shop}</span>
-              </Link>
-            </NavigationMenuLink>
-            <NavigationMenuTrigger
-              className={cn(
-                "pressable h-9 w-8 px-0",
-                pathname.startsWith("/shop") && "bg-saffron/25 text-bg-charcoal",
-              )}
-              aria-label={
-                locale === "fa" ? "دسته‌های فروشگاه" : "Shop categories"
-              }
-            >
-              <span className="sr-only">{t.nav.shop}</span>
-            </NavigationMenuTrigger>
-          </div>
+            {shopActive ? (
+              <motion.span
+                layoutId="nav-pill"
+                className="absolute inset-0 rounded-full bg-saffron/30"
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+              />
+            ) : null}
+            <span className="relative z-10">{t.nav.shop}</span>
+          </NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul
               className={cn(
-                "grid gap-2 p-2 md:w-[480px] lg:w-[560px] lg:grid-cols-[0.9fr_1fr]",
-                dir === "rtl" && "text-right",
+                "grid gap-2 bg-bg-cream p-2 md:w-[480px] lg:w-[560px] lg:grid-cols-[0.9fr_1fr]",
+                dir === "rtl" && "text-right [direction:rtl]",
               )}
             >
               <li className="row-span-4">
                 <NavigationMenuLink asChild>
                   <Link
                     href="/shop"
-                    className="pressable relative flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-xl p-5 no-underline outline-none"
+                    className="pressable relative flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-xl bg-bg-cream p-5 no-underline outline-none"
                   >
                     <Image
                       src={FOOD_IMAGES.jeweledRice}
@@ -170,7 +152,7 @@ export function HeaderNav() {
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(to top, rgba(42,24,16,0.9) 0%, rgba(42,24,16,0.28) 55%, transparent 100%)",
+                          "linear-gradient(to top, rgba(42,24,16,0.92) 0%, rgba(42,24,16,0.35) 55%, transparent 100%)",
                       }}
                       aria-hidden
                     />
@@ -222,7 +204,7 @@ export function HeaderNav() {
         {SIMPLE_LINKS.filter((l) => l.href !== "/").map((link) => {
           const active = pathname.startsWith(link.href);
           return (
-            <NavigationMenuItem key={link.href} value={link.href}>
+            <NavigationMenuItem key={link.href}>
               <NavigationMenuLink asChild active={active}>
                 <Link
                   href={link.href}

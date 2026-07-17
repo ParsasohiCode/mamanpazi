@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import type { Product } from "@/types";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useCartStore } from "@/stores/cartStore";
+import { useAccountStore } from "@/stores/accountStore";
 import { useAdminStore } from "@/stores/adminStore";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { notify } from "@/lib/notify";
@@ -23,6 +24,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
     product;
   const addItem = useCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
+  const trackView = useAccountStore((s) => s.trackView);
   const [variant, setVariant] = useState(liveProduct.variants[0] ?? "");
   const [qty, setQty] = useState(1);
   const [adding, setAdding] = useState(false);
@@ -32,6 +34,10 @@ export function ProductDetailClient({ product }: { product: Product }) {
   useEffect(() => {
     setVariant(liveProduct.variants[0] ?? "");
   }, [liveProduct.id, liveProduct.variants]);
+
+  useEffect(() => {
+    trackView(liveProduct.id);
+  }, [liveProduct.id, trackView]);
 
   async function handleAdd() {
     if (!liveProduct.inStock || adding) return;

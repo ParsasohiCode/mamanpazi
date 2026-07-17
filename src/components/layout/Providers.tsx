@@ -44,18 +44,13 @@ function ProvidersInner({ children }: { children: ReactNode }) {
       )}
       <Toaster
         position="bottom-center"
-        duration={4000}
+        duration={4200}
+        visibleToasts={4}
+        gap={10}
         toastOptions={{
-          duration: 4000,
-          style: {
-            ["--toast-duration" as string]: "4000ms",
-          },
+          unstyled: true,
           classNames: {
-            toast:
-              "bg-bg-charcoal text-bg-cream border-none shadow-lift rounded-xl overflow-hidden",
-            title: "text-bg-cream",
-            description: "text-bg-cream/70",
-            actionButton: "bg-saffron text-bg-charcoal font-medium rounded-lg",
+            toast: "bg-transparent border-none shadow-none p-0",
           },
         }}
       />
