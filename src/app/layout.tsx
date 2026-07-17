@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Vazirmatn } from "next/font/google";
 import { Providers } from "@/components/layout/Providers";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -22,12 +23,46 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Mamanpazi — Homemade Persian Flavor",
-    template: "%s · Mamanpazi",
+    default: `${siteName} — Homemade Persian Flavor`,
+    template: `%s · ${siteName}`,
   },
-  description:
-    "Storytelling e-commerce for Iranian home-cooked food and pantry ingredients, shipping across Canada.",
+  description: siteDescription,
+  applicationName: siteName,
+  openGraph: {
+    type: "website",
+    locale: "en_CA",
+    alternateLocale: "fa_IR",
+    url: siteUrl,
+    siteName,
+    title: `${siteName} — Homemade Persian Flavor`,
+    description: siteDescription,
+  },
+  keywords: [
+    "Persian food",
+    "Iranian pantry",
+    "saffron",
+    "homemade",
+    "Canada",
+    "Mamanpazi",
+  ],
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteName} — Homemade Persian Flavor`,
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f1e6d3",
 };
 
 export default function RootLayout({
@@ -42,7 +77,11 @@ export default function RootLayout({
       className={`${fraunces.variable} ${inter.variable} ${vazirmatn.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-bg-cream text-foreground">
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla cz-shortcut-listen) mutate <body> before React hydrates — harmless, not a deploy blocker */}
+      <body
+        className="flex min-h-full flex-col bg-bg-cream text-foreground"
+        suppressHydrationWarning
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

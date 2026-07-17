@@ -5,11 +5,13 @@ export type FoodDishId =
   | "herbKitchen";
 
 export const FOOD_IMAGES: Record<FoodDishId, string> = {
-  jeweledRice: "/images/food/jeweled-rice.png",
-  ghormehSabzi: "/images/food/ghormeh-sabzi.png",
-  saffronChicken: "/images/food/saffron-chicken.png",
-  herbKitchen: "/images/food/herb-kitchen.png",
+  jeweledRice: "/images/food/jeweled-rice.svg",
+  ghormehSabzi: "/images/food/ghormeh-sabzi.svg",
+  saffronChicken: "/images/food/saffron-chicken.svg",
+  herbKitchen: "/images/food/herb-kitchen.svg",
 };
+
+export const PRODUCT_PLACEHOLDER = "/images/products/placeholder.svg";
 
 export const LANDING_DISHES: {
   id: FoodDishId;

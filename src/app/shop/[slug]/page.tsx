@@ -15,7 +15,15 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return { title: "Product" };
-  return { title: product.name.en };
+  return {
+    title: product.name.en,
+    description: product.short.en,
+    openGraph: {
+      title: product.name.en,
+      description: product.short.en,
+      type: "website",
+    },
+  };
 }
 
 export default async function ProductPage({ params }: Props) {

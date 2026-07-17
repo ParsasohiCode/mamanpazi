@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandImage } from "@/components/ui/BrandImage";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -35,7 +35,10 @@ export function Testimonials() {
   const reduced = usePrefersReducedMotion();
 
   return (
-    <section ref={ref} className="px-6 py-24 md:px-12 md:py-32">
+    <section
+      ref={ref}
+      className="px-4 py-16 sm:px-6 sm:py-24 md:px-12 md:py-32"
+    >
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 24 }}
@@ -43,15 +46,15 @@ export function Testimonials() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className={dir === "rtl" ? "text-right" : "text-left"}
         >
-          <h2 className="font-display text-4xl text-bg-charcoal md:text-5xl">
+          <h2 className="font-display text-3xl text-bg-charcoal sm:text-4xl md:text-5xl">
             {t.testimonials.title}
           </h2>
-          <p className="mt-4 max-w-xl text-base text-limoo/75">
+          <p className="mt-3 max-w-xl text-sm text-limoo/75 sm:mt-4 sm:text-base">
             {t.testimonials.subtitle}
           </p>
         </motion.div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
+        <div className="mt-10 grid gap-10 sm:mt-14 md:grid-cols-3 md:gap-8">
           {QUOTES.map((q, i) => (
             <motion.blockquote
               key={q.name.en}
@@ -64,19 +67,20 @@ export function Testimonials() {
               }}
               className={dir === "rtl" ? "text-right" : "text-left"}
             >
-              <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-2xl shadow-warm">
-                <Image
+              <div className="relative mb-5 aspect-[16/10] overflow-hidden sm:mb-6">
+                <BrandImage
                   src={q.image}
                   alt=""
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 33vw"
+                  loading="lazy"
                 />
               </div>
-              <p className="font-display text-xl leading-snug text-bg-charcoal text-balance">
+              <p className="font-display text-lg leading-snug text-bg-charcoal text-balance sm:text-xl md:text-2xl">
                 “{locale === "fa" ? q.fa : q.en}”
               </p>
-              <footer className="mt-4 text-sm text-limoo/70">
+              <footer className="mt-4 text-sm tracking-wide text-limoo/70 sm:mt-5">
                 {locale === "fa" ? q.name.fa : q.name.en}
               </footer>
             </motion.blockquote>

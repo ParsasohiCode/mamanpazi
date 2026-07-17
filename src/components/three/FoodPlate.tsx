@@ -384,8 +384,8 @@ export function FoodDish3D({ dish, focus = 0, reducedMotion }: Props) {
 export const FoodPlate = FoodDish3D;
 
 export const FOOD_TEXTURES: Record<FoodDishId, string> = {
-  jeweledRice: "/images/food/jeweled-rice.png",
-  ghormehSabzi: "/images/food/ghormeh-sabzi.png",
-  saffronChicken: "/images/food/saffron-chicken.png",
-  herbKitchen: "/images/food/herb-kitchen.png",
+  jeweledRice: "/images/food/jeweled-rice.svg",
+  ghormehSabzi: "/images/food/ghormeh-sabzi.svg",
+  saffronChicken: "/images/food/saffron-chicken.svg",
+  herbKitchen: "/images/food/herb-kitchen.svg",
 };

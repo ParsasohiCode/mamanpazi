@@ -6,7 +6,7 @@
     "name": { "en": "Negin Saffron", "fa": "زعفران نگین" },
     "price": 28,
     "currency": "CAD",
-    "image": "/images/products/saffron.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#E2A227",
     "short": {
       "en": "Hand-picked threads for ghormeh and rice.",
@@ -27,7 +27,7 @@
     "name": { "en": "Sargol Saffron", "fa": "زعفران سرگل" },
     "price": 22,
     "currency": "CAD",
-    "image": "/images/products/saffron-sargol.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#d4921c",
     "short": {
       "en": "Bright tips for everyday polo and tea.",
@@ -48,7 +48,7 @@
     "name": { "en": "Aged Basmati", "fa": "برنج باسماتی کهنه" },
     "price": 18,
     "currency": "CAD",
-    "image": "/images/products/rice.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#c4a574",
     "short": {
       "en": "Long-grain, aromatic, ready for jeweled polo.",
@@ -69,7 +69,7 @@
     "name": { "en": "Hashemi Rice", "fa": "برنج هاشمی" },
     "price": 24,
     "currency": "CAD",
-    "image": "/images/products/hashemi.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#b8956a",
     "short": {
       "en": "Northern Iranian classic for fluffy white rice.",
@@ -90,7 +90,7 @@
     "name": { "en": "Dried Limes", "fa": "لیمو عمانی" },
     "price": 9,
     "currency": "CAD",
-    "image": "/images/products/limoo.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#4A3B2A",
     "short": {
       "en": "Whole limoo for khoresh and teas.",
@@ -111,7 +111,7 @@
     "name": { "en": "Advieh Polo Blend", "fa": "ادویه پلو" },
     "price": 12,
     "currency": "CAD",
-    "image": "/images/products/advieh.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#7C8B5E",
     "short": {
       "en": "Warm spice blend for Friday rice.",
@@ -132,7 +132,7 @@
     "name": { "en": "Ground Sumac", "fa": "سماق سابیده" },
     "price": 8,
     "currency": "CAD",
-    "image": "/images/products/sumac.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#9C3B2E",
     "short": {
       "en": "Bright, lemony dust for kabab and salads.",
@@ -153,7 +153,7 @@
     "name": { "en": "Dried Mint", "fa": "نعناع خشک" },
     "price": 6,
     "currency": "CAD",
-    "image": "/images/products/mint.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#6f8154",
     "short": {
       "en": "For mast-o-khiar, soups, and last-minute garnish.",
@@ -174,7 +174,7 @@
     "name": { "en": "Pistachio Gaz", "fa": "گز پسته" },
     "price": 16,
     "currency": "CAD",
-    "image": "/images/products/gaz.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#8a9a6e",
     "short": {
       "en": "Isfahani nougat studded with green pistachios.",
@@ -195,7 +195,7 @@
     "name": { "en": "Saffron Noghl", "fa": "نقل زعفرانی" },
     "price": 14,
     "currency": "CAD",
-    "image": "/images/products/noghl.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#E2A227",
     "short": {
       "en": "Sugar-coated almonds kissed with saffron.",
@@ -216,7 +216,7 @@
     "name": { "en": "Dried Barberries", "fa": "زرشک خشک" },
     "price": 11,
     "currency": "CAD",
-    "image": "/images/products/barberry.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#9C3B2E",
     "short": {
       "en": "Ruby berries for zereshk polo and jeweled rice.",
@@ -237,7 +237,7 @@
     "name": { "en": "Rosewater", "fa": "گلاب" },
     "price": 10,
     "currency": "CAD",
-    "image": "/images/products/rosewater.jpg",
+    "image": "/images/products/placeholder.svg",
     "accent": "#c9a0a8",
     "short": {
       "en": "Floral finish for sweets, sholehzard, and drinks.",

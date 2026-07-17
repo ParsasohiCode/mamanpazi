@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandImage } from "@/components/ui/BrandImage";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -20,22 +20,23 @@ export function HowItWorks() {
     >
       <div className="grid md:grid-cols-2">
         <motion.div
-          className="relative min-h-[360px] md:min-h-full"
+          className="relative min-h-[240px] sm:min-h-[320px] md:min-h-full"
           initial={reduced ? false : { opacity: 0 }}
           animate={inView ? { opacity: 1 } : undefined}
           transition={{ duration: 0.8 }}
         >
-          <Image
+                <BrandImage
             src={FOOD_IMAGES.ghormehSabzi}
             alt=""
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 50vw"
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-bg-charcoal/25" aria-hidden />
         </motion.div>
 
-        <div className="relative px-6 py-20 md:px-12 md:py-28">
+        <div className="relative px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-28">
           <div
             className="pointer-events-none absolute inset-0 opacity-30"
             style={{
@@ -50,15 +51,15 @@ export function HowItWorks() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className={`relative ${dir === "rtl" ? "text-right" : "text-left"}`}
           >
-            <h2 className="font-display text-4xl md:text-5xl">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl">
               {t.howItWorks.title}
             </h2>
-            <p className="mt-4 max-w-xl text-base text-bg-cream/70">
+            <p className="mt-3 max-w-xl text-sm text-bg-cream/70 sm:mt-4 sm:text-base">
               {t.howItWorks.subtitle}
             </p>
           </motion.div>
 
-          <ol className="relative mt-14 space-y-10">
+          <ol className="relative mt-10 space-y-8 sm:mt-14 sm:space-y-10">
             {t.howItWorks.steps.map((step, i) => (
               <motion.li
                 key={step.title}
@@ -71,10 +72,12 @@ export function HowItWorks() {
                 }}
                 className={dir === "rtl" ? "text-right" : "text-left"}
               >
-                <span className="font-display text-4xl text-saffron/90 tabular-nums">
+                <span className="font-display text-3xl text-saffron/90 tabular-nums sm:text-4xl">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 font-display text-2xl">{step.title}</h3>
+                <h3 className="mt-2 font-display text-xl sm:text-2xl">
+                  {step.title}
+                </h3>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-bg-cream/65">
                   {step.body}
                 </p>

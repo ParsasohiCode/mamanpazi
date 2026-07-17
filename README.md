@@ -6,11 +6,13 @@ Storytelling-driven e-commerce for Iranian home-cooked food and pantry ingredien
 
 Next.js (App Router) · TypeScript · Tailwind CSS · Framer Motion · React Three Fiber + drei · Lenis · Zustand · Zod · React Hook Form
 
-## Phase 1 (this repo so far)
+## Features
 
 - Design tokens, bilingual EN/FA + RTL/LTR context
 - Site shell (header, footer, Lenis, branded loader, toasts)
 - Home page with scroll-driven 3D pantry hero + marketing sections
+- Shop catalog, cart, mock checkout (localStorage / Zustand — no backend)
+- Admin dashboard with mock auth (preview credentials in `adminAuthStore.ts`)
 
 ## Develop
 
@@ -20,6 +22,29 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+Optional: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` for correct sitemap/OG URLs in local previews.
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm start` | Serve production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check |
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub (or connect your Git provider in Vercel).
+2. In [Vercel](https://vercel.com/new), **Import** the repository.
+3. Framework preset: **Next.js** (auto-detected). Build command: `npm run build`. Output: default.
+4. Environment variable (optional but recommended):
+   - `NEXT_PUBLIC_SITE_URL` — your production URL, e.g. `https://your-domain.vercel.app` (no trailing slash). Used for sitemap, Open Graph, and canonical metadata.
+5. Deploy. No database, API keys, or auth provider required — shop, checkout, and admin run client-side with mock data.
+
+**Admin preview login** (mock only, not secure): see `MOCK_PASSWORDS` in `src/stores/adminAuthStore.ts`.
 
 ## Scroll-driven hero (how it works)
 

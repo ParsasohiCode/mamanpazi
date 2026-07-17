@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandImage } from "@/components/ui/BrandImage";
 import { dishForCategory, FOOD_IMAGES } from "@/lib/foodImages";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export function ProductVisual({
       aria-label={name}
       aria-hidden={!name}
     >
-      <Image
+      <BrandImage
         src={src}
         alt={name ?? ""}
         fill

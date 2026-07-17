@@ -15,7 +15,10 @@ export const dictionaries = {
       cart: "Cart",
     },
     hero: {
-      scrollHint: "Scroll to taste the pantry",
+      discover: "Discover",
+      scrollHint: "Scroll to taste the kitchen",
+      primaryCta: "Shop the pantry",
+      secondaryCta: "Plan your table",
       moments: {
         rice: {
           title: "Jeweled Rice",
@@ -34,6 +37,56 @@ export const dictionaries = {
           body: "Fresh greens, warm stews, and the quiet craft of homemade Persian food.",
         },
       },
+    },
+    services: {
+      eyebrow: "Our kitchen",
+      title: "We cook for every kind of table",
+      body: "From a quiet Friday dinner to a house full of guests — spices, ready dishes, and pantry staples packed the way a mother would send them.",
+      cta: "Reserve your order",
+    },
+    occasions: {
+      eyebrow: "How we serve you",
+      title: "Occasions large and small",
+      items: [
+        {
+          title: "Friday tables",
+          body: "The weekly feast — fragrant rice, slow stews, and the comfort of a familiar pot waiting at your door.",
+          cta: "See Friday menus",
+        },
+        {
+          title: "Gatherings",
+          body: "Birthdays, Nowruz, and nights when everyone comes home. We cook so you can stay with your guests.",
+          cta: "Plan a gathering",
+        },
+        {
+          title: "Pantry & spices",
+          body: "Saffron, limoo, aged rice, and herbs labeled in Farsi & English — a drawer that still smells like Iran.",
+          cta: "Browse the pantry",
+        },
+        {
+          title: "Gifts that travel",
+          body: "Care packages and corporate gifts that arrive still speaking Persian — for someone who misses that steam.",
+          cta: "Send a gift",
+        },
+      ],
+    },
+    cuisineStory: {
+      eyebrow: "The menu",
+      title: "Fresh & inspired",
+      body: "Culinary care and quiet craft are the cornerstone of Mamanpazi. Choose a dish — or let us help you build a table that feels like home.",
+    },
+    promise: {
+      eyebrow: "Our promise",
+      title: "Made with love",
+      body: "Whether it is a small family gathering or a holiday feast, we want you to enjoy the day with the people you love — and leave the cooking to us.",
+      cta: "Taste the kitchen",
+    },
+    planCta: {
+      eyebrow: "We are here to serve you",
+      title: "Plan your table",
+      body: "Tell us about your city, your guests, and the meal you miss. We will help you choose a package — from a few jars of spice to a full Friday spread.",
+      primary: "Write to the kitchen",
+      secondary: "Shop now",
     },
     categories: {
       title: "From the pantry",
@@ -422,7 +475,10 @@ export const dictionaries = {
       cart: "سبد خرید",
     },
     hero: {
-      scrollHint: "اسکرول کنید تا مزه انبار را ببینید",
+      discover: "کشف کنید",
+      scrollHint: "اسکرول کنید تا مزهٔ آشپزخانه را ببینید",
+      primaryCta: "خرید از انبار",
+      secondaryCta: "میزتان را بچینید",
       moments: {
         rice: {
           title: "برنج جواهری",
@@ -441,6 +497,56 @@ export const dictionaries = {
           body: "سبزی تازه، خورش گرم، و هنر آرام غذای خونگی ایرانی.",
         },
       },
+    },
+    services: {
+      eyebrow: "آشپزخانهٔ ما",
+      title: "برای هر جور میزی می‌پزمیم",
+      body: "از شام آرام جمعه تا خانه‌ای پر از مهمان — ادویه، غذای آماده، و مواد انبار، همان‌طور که مامان می‌فرستاد.",
+      cta: "سفارش را رزرو کنید",
+    },
+    occasions: {
+      eyebrow: "چطور خدمت می‌کنیم",
+      title: "مراسم بزرگ و کوچک",
+      items: [
+        {
+          title: "میزهای جمعه",
+          body: "ضیافت هفتگی — برنج معطر، خورش آرام، و راحتی قابلمه‌ای آشنا پشت در خانه‌تان.",
+          cta: "منوی جمعه",
+        },
+        {
+          title: "دورهمی‌ها",
+          body: "تولد، نوروز، و شب‌هایی که همه به خانه برمی‌گردند. ما می‌پزمیم تا شما کنار مهمان‌ها بمانید.",
+          cta: "برنامه‌ریزی دورهمی",
+        },
+        {
+          title: "انبار و ادویه",
+          body: "زعفران، لیمو عمانی، برنج کهنه، و گیاهان با برچسب فارسی و انگلیسی — کشویی که هنوز بوی ایران می‌دهد.",
+          cta: "مرور انبار",
+        },
+        {
+          title: "هدایایی که سفر می‌کنند",
+          body: "بسته‌های محبت و هدایای سازمانی که هنوز به فارسی حرف می‌زنند — برای کسی که دلش هوای آن بخار را کرده.",
+          cta: "ارسال هدیه",
+        },
+      ],
+    },
+    cuisineStory: {
+      eyebrow: "منو",
+      title: "تازه و الهام‌گرفته",
+      body: "مراقبت آشپزی و هنر آرام، ستون مامان‌پزی است. یک غذا انتخاب کنید — یا بگذارید میزی بچینیم که حس خانه بدهد.",
+    },
+    promise: {
+      eyebrow: "قول ما",
+      title: "با عشق پخته شده",
+      body: "چه دورهمی کوچک خانوادگی باشد چه جشن تعطیلات، می‌خواهیم روز را با عزیزانتان بگذرانید — و پختن را به ما بسپارید.",
+      cta: "مزهٔ آشپزخانه",
+    },
+    planCta: {
+      eyebrow: "اینجا هستیم تا خدمت کنیم",
+      title: "میزتان را بچینید",
+      body: "از شهرتان، مهمان‌ها، و غذایی که دلتنگش هستید بگویید. کمک می‌کنیم بستهٔ مناسب را انتخاب کنید — از چند شیشه ادویه تا سفرهٔ کامل جمعه.",
+      primary: "بنویسید به آشپزخانه",
+      secondary: "همین حالا خرید",
     },
     categories: {
       title: "از انبار خانه",

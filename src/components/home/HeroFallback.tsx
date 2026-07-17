@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandImage } from "@/components/ui/BrandImage";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -15,7 +15,7 @@ export function HeroFallback() {
   return (
     <div>
       <section className="relative flex min-h-[100dvh] items-end overflow-hidden">
-        <Image
+        <BrandImage
           src={FOOD_IMAGES.jeweledRice}
           alt=""
           fill
@@ -40,12 +40,24 @@ export function HeroFallback() {
             {t.brand}
           </p>
           <p className="mt-4 max-w-md text-lg text-bg-cream/80">{t.tagline}</p>
-          <Link
-            href="/shop"
-            className="mt-8 inline-flex h-12 items-center rounded-full bg-saffron px-7 text-sm font-medium text-bg-charcoal"
+          <div
+            className={`mt-8 flex flex-wrap gap-3 ${
+              dir === "rtl" ? "flex-row-reverse" : ""
+            }`}
           >
-            {t.nav.shop}
-          </Link>
+            <Link
+              href="/shop"
+              className="inline-flex h-12 items-center rounded-full bg-saffron px-7 text-sm font-medium text-bg-charcoal"
+            >
+              {t.hero.primaryCta}
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex h-12 items-center rounded-full border border-bg-cream/35 px-7 text-sm font-medium text-bg-cream"
+            >
+              {t.hero.secondaryCta}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -58,10 +70,10 @@ export function HeroFallback() {
               initial={reduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.06 * i }}
-              className="overflow-hidden rounded-2xl shadow-warm"
+              className="overflow-hidden"
             >
               <div className="relative h-48">
-                <Image
+                <BrandImage
                   src={FOOD_IMAGES[dish.id]}
                   alt={copy.title}
                   fill
