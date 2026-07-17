@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cmt-001",
+    "productId": "saffron-negin",
+    "productName": { "en": "Negin Saffron", "fa": "زعفران نگین" },
+    "author": "Niloufar",
+    "body": { "en": "Color bloomed beautifully in the rice.", "fa": "رنگ در برنج عالی باز شد." },
+    "rating": 5,
+    "approved": true,
+    "createdAt": "2026-06-20T12:00:00.000Z"
+  },
+  {
+    "id": "cmt-002",
+    "productId": "gaz-pistachio",
+    "productName": { "en": "Pistachio Gaz", "fa": "گز پسته" },
+    "author": "Arman",
+    "body": { "en": "Arrived soft — perfect with tea.", "fa": "نرم رسید — عالی با چای." },
+    "rating": 5,
+    "approved": true,
+    "createdAt": "2026-07-02T12:00:00.000Z"
+  },
+  {
+    "id": "cmt-003",
+    "productId": "advieh-polo",
+    "productName": { "en": "Advieh Polo Blend", "fa": "ادویه پلو" },
+    "author": "Guest",
+    "body": { "en": "A bit strong for my taste — still lovely.", "fa": "برای ذائقه من کمی تند — ولی زیبا." },
+    "rating": 4,
+    "approved": false,
+    "createdAt": "2026-07-14T12:00:00.000Z"
+  }
+]

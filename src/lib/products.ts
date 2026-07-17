@@ -1,0 +1,73 @@
+import productsJson from "@/data/products.json";
+import type { Product, ProductCategory, SortOption } from "@/types";
+
+export const products = productsJson as Product[];
+
+export const SHOP_CATEGORIES: { id: ProductCategory | "all"; en: string; fa: string }[] =
+  [
+    { id: "all", en: "All", fa: "همه" },
+    { id: "saffron", en: "Saffron", fa: "زعفران" },
+    { id: "rice", en: "Rice", fa: "برنج" },
+    { id: "spices", en: "Spices & herbs", fa: "ادویه و گیاهان" },
+    { id: "sweets", en: "Sweets", fa: "شیرینی" },
+    { id: "pantry", en: "Pantry", fa: "انبار" },
+  ];
+
+export function getProductBySlug(slug: string) {
+  return products.find((p) => p.slug === slug);
+}
+
+export function getProductById(id: string) {
+  return products.find((p) => p.id === id);
+}
+
+export function filterAndSortProducts(opts: {
+  category?: string;
+  sort?: SortOption;
+  query?: string;
+  source?: Product[];
+}) {
+  const category = opts.category && opts.category !== "all" ? opts.category : null;
+  const sort = opts.sort ?? "featured";
+  const query = opts.query?.trim().toLowerCase() ?? "";
+
+  let list = [...(opts.source ?? products)];
+
+  if (category) {
+    list = list.filter((p) => p.category === category);
+  }
+
+  if (query) {
+    list = list.filter(
+      (p) =>
+        p.name.en.toLowerCase().includes(query) ||
+        p.name.fa.includes(query) ||
+        p.short.en.toLowerCase().includes(query) ||
+        p.short.fa.includes(query),
+    );
+  }
+
+  list.sort((a, b) => {
+    switch (sort) {
+      case "price-asc":
+        return a.price - b.price;
+      case "price-desc":
+        return b.price - a.price;
+      case "name":
+        return a.name.en.localeCompare(b.name.en);
+      case "featured":
+      default:
+        return Number(b.featured) - Number(a.featured) || a.name.en.localeCompare(b.name.en);
+    }
+  });
+
+  return list;
+}
+
+export function formatPrice(price: number, locale: "en" | "fa" = "en") {
+  return new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-CA", {
+    style: "currency",
+    currency: "CAD",
+    maximumFractionDigits: 0,
+  }).format(price);
+}

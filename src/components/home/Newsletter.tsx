@@ -1,0 +1,84 @@
+"use client";
+
+import Image from "next/image";
+import { motion, useInView } from "framer-motion";
+import { FormEvent, useRef, useState } from "react";
+import { toast } from "sonner";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
+import { FOOD_IMAGES } from "@/lib/foodImages";
+
+export function Newsletter() {
+  const { t, dir } = useLanguage();
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const reduced = usePrefersReducedMotion();
+  const [email, setEmail] = useState("");
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!email.includes("@")) {
+      toast.error(dir === "rtl" ? "ایمیل معتبر وارد کنید" : "Enter a valid email");
+      return;
+    }
+    toast.success(t.newsletter.success);
+    setEmail("");
+  }
+
+  return (
+    <section ref={ref} className="relative px-6 pb-28 pt-8 md:px-12 md:pb-36">
+      <motion.div
+        initial={reduced ? false : { opacity: 0, y: 28 }}
+        animate={inView ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="mx-auto grid max-w-5xl overflow-hidden rounded-[1.75rem] shadow-lift md:grid-cols-2"
+      >
+        <div className="relative min-h-[240px] md:min-h-full">
+          <Image
+            src={FOOD_IMAGES.saffronChicken}
+            alt=""
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        </div>
+        <div className="bg-[linear-gradient(145deg,#E2A227_0%,#c47a1c_45%,#9C3B2E_100%)] px-8 py-12 text-bg-cream md:px-12 md:py-16">
+          <div className={dir === "rtl" ? "text-right" : "text-left"}>
+            <h2 className="font-display text-3xl md:text-4xl">
+              {t.newsletter.title}
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-bg-cream/80 md:text-base">
+              {t.newsletter.subtitle}
+            </p>
+          </div>
+
+          <form
+            onSubmit={onSubmit}
+            className={`mt-8 flex flex-col gap-3 sm:flex-row ${
+              dir === "rtl" ? "sm:flex-row-reverse" : ""
+            }`}
+          >
+            <label className="sr-only" htmlFor="newsletter-email">
+              {t.newsletter.placeholder}
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={t.newsletter.placeholder}
+              className="h-12 flex-1 rounded-xl border-0 bg-bg-cream/95 px-4 text-bg-charcoal placeholder:text-limoo/45 focus:outline-none focus:ring-2 focus:ring-bg-cream"
+              dir="ltr"
+            />
+            <button
+              type="submit"
+              className="h-12 rounded-xl bg-bg-charcoal px-6 text-sm font-medium text-bg-cream transition-colors hover:bg-limoo"
+            >
+              {t.newsletter.cta}
+            </button>
+          </form>
+        </div>
+      </motion.div>
+    </section>
+  );
+}

@@ -1,0 +1,266 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import {
+  SHIPPING_RATES,
+  type DeliveryForm,
+  type PaymentForm,
+  type ShippingForm,
+} from "@/lib/checkoutSchema";
+import { formatPrice } from "@/lib/products";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
+import { useCartStore } from "@/stores/cartStore";
+import { useCheckoutStore } from "@/stores/checkoutStore";
+import { CheckoutProgress } from "./CheckoutProgress";
+import { DeliveryStep } from "./DeliveryStep";
+import { PaymentStep } from "./PaymentStep";
+import { ShippingStep } from "./ShippingStep";
+import { SuccessScreen } from "./SuccessScreen";
+import { ProductVisual } from "@/components/shop/ProductVisual";
+
+function makeOrderId() {
+  const n = Math.floor(100000 + Math.random() * 900000);
+  return `MP-${n}`;
+}
+
+export function CheckoutFlow() {
+  const { t, locale, dir } = useLanguage();
+  const reduced = usePrefersReducedMotion();
+  const items = useCartStore((s) => s.items);
+  const clearCart = useCartStore((s) => s.clearCart);
+
+  const {
+    step,
+    setStep,
+    shipping,
+    delivery,
+    payment,
+    lastOrder,
+    setShipping,
+    setDelivery,
+    setPayment,
+    placeOrder,
+    resetCheckout,
+  } = useCheckoutStore();
+
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+
+  const subtotal = useMemo(
+    () => items.reduce((sum, i) => sum + i.price * i.quantity, 0),
+    [items],
+  );
+  const shippingCost = delivery
+    ? SHIPPING_RATES[delivery.method]
+    : SHIPPING_RATES.standard;
+  const total = subtotal + (step >= 1 && delivery ? shippingCost : 0);
+
+  function onShipping(data: ShippingForm) {
+    setShipping(data);
+    setStep(1);
+  }
+
+  function onDelivery(data: DeliveryForm) {
+    setDelivery(data);
+    setStep(2);
+  }
+
+  function onPayment(data: PaymentForm) {
+    if (!shipping || !delivery) return;
+    setPayment(data);
+    const ship = SHIPPING_RATES[delivery.method];
+    const order = {
+      id: makeOrderId(),
+      createdAt: new Date().toISOString(),
+      items: [...items],
+      subtotal,
+      shipping: ship,
+      total: subtotal + ship,
+      shippingInfo: shipping,
+      delivery,
+      payment: {
+        cardName: data.cardName,
+        last4: data.cardNumber.replace(/\s+/g, "").slice(-4),
+      },
+    };
+    placeOrder(order);
+    clearCart();
+  }
+
+  if (!hydrated) {
+    return (
+      <div className="mx-auto max-w-6xl px-6 py-32">
+        <div className="h-10 w-48 animate-pulse rounded bg-limoo/10" />
+      </div>
+    );
+  }
+
+  // Success step
+  if (step >= 3 && lastOrder) {
+    return (
+      <div className="mx-auto max-w-xl px-6 pb-24 pt-28 md:px-8 md:pt-32">
+        <CheckoutProgress current={3} />
+        <div className="mt-10">
+          <SuccessScreen
+            order={lastOrder}
+            onContinue={() => {
+              resetCheckout();
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <div className="mx-auto max-w-lg px-6 py-32 text-center">
+        <h1 className="font-display text-3xl text-bg-charcoal">
+          {t.cart.emptyTitle}
+        </h1>
+        <p className="mt-3 text-limoo/65">{t.checkout.emptyCart}</p>
+        <Link
+          href="/shop"
+          className="mt-8 inline-flex h-11 items-center rounded-full bg-bg-charcoal px-6 text-sm text-bg-cream"
+        >
+          {t.cart.browseShop}
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-8 md:pt-32">
+      <header className={dir === "rtl" ? "text-right" : "text-left"}>
+        <h1 className="font-display text-4xl text-bg-charcoal md:text-5xl">
+          {t.checkout.title}
+        </h1>
+        <p className="mt-2 text-sm text-limoo/60">{t.checkout.subtitle}</p>
+      </header>
+
+      <div className="mt-8">
+        <CheckoutProgress current={step} />
+      </div>
+
+      <div
+        className={`mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 ${
+          dir === "rtl" ? "lg:[&>*:first-child]:order-2" : ""
+        }`}
+      >
+        <div className="min-h-[420px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step}
+              initial={reduced ? false : { opacity: 0, x: dir === "rtl" ? -24 : 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={
+                reduced
+                  ? { opacity: 0 }
+                  : { opacity: 0, x: dir === "rtl" ? 24 : -24 }
+              }
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {step === 0 ? (
+                <ShippingStep
+                  defaultValues={shipping ?? undefined}
+                  onSubmit={onShipping}
+                />
+              ) : null}
+              {step === 1 ? (
+                <DeliveryStep
+                  defaultValues={delivery ?? undefined}
+                  onSubmit={onDelivery}
+                  onBack={() => setStep(0)}
+                />
+              ) : null}
+              {step === 2 ? (
+                <PaymentStep
+                  defaultValues={payment ?? undefined}
+                  onSubmit={onPayment}
+                  onBack={() => setStep(1)}
+                />
+              ) : null}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <aside className="h-fit rounded-3xl border border-border/40 bg-muted/30 p-5 md:p-6 lg:sticky lg:top-28">
+          <h2
+            className={`font-display text-xl text-bg-charcoal ${
+              dir === "rtl" ? "text-right" : "text-left"
+            }`}
+          >
+            {t.checkout.orderSummary}
+          </h2>
+          <ul className="mt-4 space-y-3">
+            {items.map((item) => (
+              <li
+                key={item.id}
+                className={`flex gap-3 ${
+                  dir === "rtl" ? "flex-row-reverse text-right" : ""
+                }`}
+              >
+                <ProductVisual
+                  accent={item.accent ?? "#E2A227"}
+                  category={item.category ?? ""}
+                  slug={item.slug}
+                  className="h-14 w-14 shrink-0 rounded-xl"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-bg-charcoal">
+                    {item.name[locale]}
+                  </p>
+                  <p className="text-xs text-limoo/55">
+                    {item.variant ? `${item.variant} · ` : ""}×{item.quantity}
+                  </p>
+                </div>
+                <p className="shrink-0 text-sm tabular-nums text-bg-charcoal">
+                  {formatPrice(item.price * item.quantity, locale)}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 space-y-2 border-t border-border/40 pt-4 text-sm">
+            <div
+              className={`flex justify-between tabular-nums ${
+                dir === "rtl" ? "flex-row-reverse" : ""
+              }`}
+            >
+              <span className="text-limoo/60">{t.cart.subtotal}</span>
+              <span>{formatPrice(subtotal, locale)}</span>
+            </div>
+            <div
+              className={`flex justify-between tabular-nums ${
+                dir === "rtl" ? "flex-row-reverse" : ""
+              }`}
+            >
+              <span className="text-limoo/60">{t.checkout.shipping}</span>
+              <span>
+                {delivery
+                  ? formatPrice(shippingCost, locale)
+                  : t.checkout.shippingPending}
+              </span>
+            </div>
+            <div
+              className={`flex justify-between pt-2 text-base font-medium tabular-nums ${
+                dir === "rtl" ? "flex-row-reverse" : ""
+              }`}
+            >
+              <span>{t.checkout.total}</span>
+              <span className="font-display text-xl">
+                {formatPrice(
+                  delivery ? total : subtotal,
+                  locale,
+                )}
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

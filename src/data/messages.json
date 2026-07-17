@@ -1,0 +1,29 @@
+[
+  {
+    "id": "msg-001",
+    "name": "Niloufar Karimi",
+    "email": "niloufar@example.com",
+    "subject": "Limoo restock?",
+    "message": "Do you expect dried limes back before Nowruz shipping peaks?",
+    "createdAt": "2026-07-11T16:20:00.000Z",
+    "read": true
+  },
+  {
+    "id": "msg-002",
+    "name": "James Park",
+    "email": "james@example.com",
+    "subject": "Gift wrapping",
+    "message": "Can gaz boxes be gift-wrapped for a Friday dinner host gift?",
+    "createdAt": "2026-07-13T10:05:00.000Z",
+    "read": false
+  },
+  {
+    "id": "msg-003",
+    "name": "Sara Mousavi",
+    "email": "sara@example.com",
+    "subject": "Advieh intensity",
+    "message": "Is the polo blend on the milder side? Cooking for kids this week.",
+    "createdAt": "2026-07-15T08:44:00.000Z",
+    "read": false
+  }
+]

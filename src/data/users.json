@@ -1,0 +1,23 @@
+[
+  {
+    "id": "usr-admin",
+    "name": { "en": "Kitchen Admin", "fa": "ادمین آشپزخانه" },
+    "email": "admin@mamanpazi.ca",
+    "role": "admin",
+    "active": true
+  },
+  {
+    "id": "usr-editor",
+    "name": { "en": "Pantry Editor", "fa": "ویراستار انبار" },
+    "email": "editor@mamanpazi.ca",
+    "role": "editor",
+    "active": true
+  },
+  {
+    "id": "usr-viewer",
+    "name": { "en": "Ops Viewer", "fa": "ناظر عملیات" },
+    "email": "ops@mamanpazi.ca",
+    "role": "viewer",
+    "active": false
+  }
+]
