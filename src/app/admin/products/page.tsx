@@ -28,7 +28,7 @@ const emptyProduct = (): AdminProduct => ({
   name: { en: "", fa: "" },
   price: 0,
   currency: "CAD",
-  image: "/images/products/placeholder.svg",
+  image: "/images/food/herb-kitchen.png",
   accent: "#E2A227",
   short: { en: "", fa: "" },
   description: { en: "", fa: "" },

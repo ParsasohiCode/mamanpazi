@@ -5,13 +5,23 @@ export type FoodDishId =
   | "herbKitchen";
 
 export const FOOD_IMAGES: Record<FoodDishId, string> = {
-  jeweledRice: "/images/food/jeweled-rice.svg",
-  ghormehSabzi: "/images/food/ghormeh-sabzi.svg",
-  saffronChicken: "/images/food/saffron-chicken.svg",
-  herbKitchen: "/images/food/herb-kitchen.svg",
+  jeweledRice: "/images/food/jeweled-rice.png",
+  ghormehSabzi: "/images/food/ghormeh-sabzi.png",
+  saffronChicken: "/images/food/saffron-chicken.png",
+  herbKitchen: "/images/food/herb-kitchen.png",
 };
 
 export const PRODUCT_PLACEHOLDER = "/images/products/placeholder.svg";
+
+/** Resolve a product image — prefer category photography over generic placeholders. */
+export function resolveProductImage(
+  category: string,
+  slug = "",
+  fallback?: string,
+) {
+  if (fallback && !fallback.endsWith("placeholder.svg")) return fallback;
+  return FOOD_IMAGES[dishForCategory(category, slug)];
+}
 
 export const LANDING_DISHES: {
   id: FoodDishId;

@@ -6,6 +6,7 @@ import customersJson from "@/data/customers.json";
 import messagesJson from "@/data/messages.json";
 import usersJson from "@/data/users.json";
 import commentsJson from "@/data/comments.json";
+import { resolveProductImage } from "@/lib/foodImages";
 import type {
   AdminComment,
   AdminCustomer,
@@ -36,8 +37,15 @@ type AdminState = {
   resetToSeed: () => void;
 };
 
+function withResolvedImages(list: AdminProduct[]) {
+  return list.map((p) => ({
+    ...p,
+    image: resolveProductImage(p.category, p.slug, p.image),
+  }));
+}
+
 const seed = {
-  products: productsJson as AdminProduct[],
+  products: withResolvedImages(productsJson as AdminProduct[]),
   orders: ordersJson as AdminOrder[],
   customers: customersJson as AdminCustomer[],
   messages: messagesJson as AdminMessage[],

@@ -1,7 +1,12 @@
 import productsJson from "@/data/products.json";
+import { resolveProductImage } from "@/lib/foodImages";
 import type { Product, ProductCategory, SortOption } from "@/types";
 
-export const products = productsJson as Product[];
+/** Seed catalog with category photography (placeholders resolve to food PNGs). */
+export const products = (productsJson as Product[]).map((p) => ({
+  ...p,
+  image: resolveProductImage(p.category, p.slug, p.image),
+}));
 
 export const SHOP_CATEGORIES: { id: ProductCategory | "all"; en: string; fa: string }[] =
   [
