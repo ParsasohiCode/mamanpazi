@@ -28,11 +28,17 @@ export function ShopCatalog() {
   const sort = (searchParams.get("sort") as SortOption) || "featured";
 
   const [loading, setLoading] = useState(true);
+  const [reveal, setReveal] = useState(true);
   const [quickView, setQuickView] = useState<Product | null>(null);
 
   useEffect(() => {
     setLoading(true);
-    const id = window.setTimeout(() => setLoading(false), reduced ? 120 : 650);
+    setReveal(true);
+    const id = window.setTimeout(() => {
+      setLoading(false);
+      // Entrance animation only once per filter change — not when Quick View opens
+      window.setTimeout(() => setReveal(false), reduced ? 200 : 700);
+    }, reduced ? 120 : 450);
     return () => window.clearTimeout(id);
   }, [category, sort, reduced]);
 
@@ -158,6 +164,7 @@ export function ShopCatalog() {
                 key={product.id}
                 product={product}
                 index={i}
+                reveal={reveal}
                 onQuickView={setQuickView}
               />
             ))}

@@ -16,10 +16,17 @@ import { cn } from "@/lib/utils";
 type Props = {
   product: Product;
   index?: number;
+  /** Only true on the first catalog paint — avoids re-animating when Quick View opens. */
+  reveal?: boolean;
   onQuickView: (product: Product) => void;
 };
 
-export function ProductCard({ product, index = 0, onQuickView }: Props) {
+export function ProductCard({
+  product,
+  index = 0,
+  reveal = false,
+  onQuickView,
+}: Props) {
   const { locale, t, dir } = useLanguage();
   const reduced = usePrefersReducedMotion();
   const name = product.name[locale];
@@ -30,15 +37,15 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
   const favorites = useAccountStore((s) => s.favorites);
   const toggleFavorite = useAccountStore((s) => s.toggleFavorite);
   const fav = favorites.includes(product.id);
+  const animateIn = Boolean(reveal && !reduced);
 
   return (
     <motion.article
-      layout
-      initial={reduced ? false : { opacity: 0, y: 24 }}
+      initial={animateIn ? { opacity: 0, y: 20 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        delay: reduced ? 0 : Math.min(index * 0.04, 0.32),
-        duration: 0.55,
+        delay: animateIn ? Math.min(index * 0.035, 0.28) : 0,
+        duration: animateIn ? 0.45 : 0,
         ease: [0.16, 1, 0.3, 1],
       }}
       className="group flex h-full flex-col"
@@ -59,7 +66,9 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
 
         <button
           type="button"
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
             toggleFavorite(product.id);
             notify(
               fav ? "cart-remove" : "success",
@@ -76,9 +85,7 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
             "pressable absolute top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-bg-cream/92 text-bg-charcoal shadow-warm backdrop-blur-sm",
             dir === "rtl" ? "left-3" : "right-3",
           )}
-          aria-label={
-            locale === "fa" ? "علاقه‌مندی" : "Favorite"
-          }
+          aria-label={locale === "fa" ? "علاقه‌مندی" : "Favorite"}
         >
           <Heart
             className={cn(
@@ -91,7 +98,11 @@ export function ProductCard({ product, index = 0, onQuickView }: Props) {
 
         <button
           type="button"
-          onClick={() => onQuickView(product)}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onQuickView(product);
+          }}
           className={[
             "pressable absolute bottom-3 z-10 flex items-center gap-1.5 rounded-full bg-bg-cream/92 px-3 py-2 text-xs font-medium text-bg-charcoal shadow-warm backdrop-blur-sm",
             "opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0",

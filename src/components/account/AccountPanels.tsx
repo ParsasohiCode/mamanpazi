@@ -10,11 +10,16 @@ import { getReviewsForProduct } from "@/lib/reviews";
 import type { SavedAddress } from "@/stores/accountStore";
 import { useAccountStore } from "@/stores/accountStore";
 import { useAdminStore } from "@/stores/adminStore";
-import { useCheckoutStore } from "@/stores/checkoutStore";
+import {
+  type PlacedOrder,
+  useCheckoutStore,
+} from "@/stores/checkoutStore";
 import { cn } from "@/lib/utils";
 import { ProductVisual } from "@/components/shop/ProductVisual";
 import { ProductPrice } from "@/components/shop/ProductPrice";
 import { RatingStars } from "@/components/shop/RatingStars";
+import { FloatingInput } from "@/components/ui/floating-field";
+import { OrderDetailsModal } from "./OrderDetailsModal";
 
 export function OrdersPanel({
   dir,
@@ -25,6 +30,7 @@ export function OrdersPanel({
 }) {
   const { t } = useLanguage();
   const orders = useCheckoutStore((s) => s.orders);
+  const [detail, setDetail] = useState<PlacedOrder | null>(null);
 
   if (orders.length === 0) {
     return (
@@ -39,71 +45,81 @@ export function OrdersPanel({
   }
 
   return (
-    <ul className="space-y-4">
-      {orders.map((order) => (
-        <li
-          key={order.id}
-          className="rounded-2xl border border-border/40 bg-[color-mix(in_srgb,var(--bg-cream)_92%,white)] p-4 md:p-5"
-        >
-          <div
-            className={cn(
-              "flex flex-wrap items-baseline justify-between gap-2",
-              dir === "rtl" && "flex-row-reverse",
-            )}
+    <>
+      <ul className="space-y-4">
+        {orders.map((order) => (
+          <li
+            key={order.id}
+            className="rounded-2xl border border-border/40 bg-[color-mix(in_srgb,var(--bg-cream)_92%,white)] p-4 md:p-5"
           >
-            <p className="font-medium tabular-nums text-bg-charcoal">
-              {order.id}
-            </p>
-            <p className="text-sm tabular-nums text-limoo/55">
-              {new Date(order.createdAt).toLocaleDateString(
-                locale === "fa" ? "fa-IR" : "en-CA",
-              )}
-            </p>
-          </div>
-          <div
-            className={cn(
-              "mt-3 flex gap-2 overflow-x-auto pb-1",
-              dir === "rtl" && "flex-row-reverse",
-            )}
-          >
-            {order.items.slice(0, 4).map((item) => (
-              <ProductVisual
-                key={item.id}
-                accent={item.accent ?? "#E2A227"}
-                category={item.category ?? ""}
-                slug={item.slug}
-                className="h-14 w-14 shrink-0 rounded-xl"
-              />
-            ))}
-          </div>
-          <div
-            className={cn(
-              "mt-3 flex justify-between text-sm",
-              dir === "rtl" && "flex-row-reverse",
-            )}
-          >
-            <span className="text-limoo/60">
-              {order.items.reduce((n, i) => n + i.quantity, 0)}{" "}
-              {t.account.items}
-            </span>
-            <span className="font-medium tabular-nums text-bg-charcoal">
-              {formatPrice(order.total, locale)}
-            </span>
-          </div>
-          {order.shippingInfo ? (
-            <p
+            <div
               className={cn(
-                "mt-2 text-xs text-limoo/50",
-                dir === "rtl" && "text-right",
+                "flex flex-wrap items-baseline justify-between gap-2",
+                dir === "rtl" && "flex-row-reverse",
               )}
             >
-              <MapPin className="me-1 inline h-3 w-3" />
-              {order.shippingInfo.city}, {order.shippingInfo.province}
-            </p>
-          ) : null}
-        </li>
-      ))}
-    </ul>
+              <p className="font-medium tabular-nums text-bg-charcoal">
+                {order.id}
+              </p>
+              <p className="text-sm tabular-nums text-limoo/55">
+                {new Date(order.createdAt).toLocaleDateString(
+                  locale === "fa" ? "fa-IR" : "en-CA",
+                )}
+              </p>
+            </div>
+            <div
+              className={cn(
+                "mt-3 flex gap-2 overflow-x-auto pb-1",
+                dir === "rtl" && "flex-row-reverse",
+              )}
+            >
+              {order.items.slice(0, 4).map((item) => (
+                <ProductVisual
+                  key={item.id}
+                  accent={item.accent ?? "#E2A227"}
+                  category={item.category ?? ""}
+                  slug={item.slug}
+                  className="h-14 w-14 shrink-0 rounded-xl"
+                />
+              ))}
+            </div>
+            <div
+              className={cn(
+                "mt-3 flex justify-between text-sm",
+                dir === "rtl" && "flex-row-reverse",
+              )}
+            >
+              <span className="text-limoo/60">
+                {order.items.reduce((n, i) => n + i.quantity, 0)}{" "}
+                {t.account.items}
+              </span>
+              <span className="font-medium tabular-nums text-bg-charcoal">
+                {formatPrice(order.total, locale)}
+              </span>
+            </div>
+            {order.shippingInfo ? (
+              <p
+                className={cn(
+                  "mt-2 text-xs text-limoo/50",
+                  dir === "rtl" && "text-right",
+                )}
+              >
+                <MapPin className="me-1 inline h-3 w-3" />
+                {order.shippingInfo.city}, {order.shippingInfo.province}
+              </p>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => setDetail(order)}
+              className="pressable mt-3 h-10 w-full rounded-full border border-saffron/35 text-sm font-medium text-bg-charcoal hover:bg-saffron/10"
+            >
+              {t.account.seeOrderDetails}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <OrderDetailsModal order={detail} onClose={() => setDetail(null)} />
+    </>
   );
 }
 
@@ -244,17 +260,17 @@ export function AddressesPanel({ dir }: { dir: "ltr" | "rtl" }) {
               ["postal", t.account.addresses.postal],
             ] as const
           ).map(([key, label]) => (
-            <label key={key} className="block">
-              <span className="mb-1 block text-xs text-limoo/65">{label}</span>
-              <input
-                value={form[key]}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, [key]: e.target.value }))
-                }
-                dir={key === "postal" || key === "province" ? "ltr" : dir}
-                className="h-10 w-full rounded-xl border border-border/50 bg-bg-cream px-3 text-sm outline-none focus:ring-2 focus:ring-saffron"
-              />
-            </label>
+            <FloatingInput
+              key={key}
+              label={label}
+              value={form[key]}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, [key]: e.target.value }))
+              }
+              dir={key === "postal" || key === "province" ? "ltr" : dir}
+              labelBgClassName="bg-bg-cream"
+              className="h-11 border-border/50 pt-3.5 pb-1"
+            />
           ))}
           <div className={cn("flex gap-2", dir === "rtl" && "flex-row-reverse")}>
             <button
@@ -501,25 +517,16 @@ export function SettingsPanel({
             ["city", t.account.fields.city, dir],
           ] as const
         ).map(([key, label, inputDir]) => (
-          <label key={key} className="block">
-            <span
-              className={cn(
-                "mb-1.5 block text-xs font-medium text-limoo/65",
-                dir === "rtl" && "text-right",
-              )}
-            >
-              {label}
-            </span>
-            <input
-              type={key === "email" ? "email" : "text"}
-              value={draft[key]}
-              dir={inputDir}
-              onChange={(e) =>
-                setDraft((d) => ({ ...d, [key]: e.target.value }))
-              }
-              className="h-11 w-full rounded-xl border border-border/70 bg-bg-cream px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron/25"
-            />
-          </label>
+          <FloatingInput
+            key={key}
+            type={key === "email" ? "email" : "text"}
+            label={label}
+            value={draft[key]}
+            dir={inputDir}
+            onChange={(e) =>
+              setDraft((d) => ({ ...d, [key]: e.target.value }))
+            }
+          />
         ))}
         <button
           type="submit"

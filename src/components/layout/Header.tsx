@@ -130,12 +130,17 @@ export function Header() {
               <HeaderNav />
             </div>
 
-            {/* Lang + cart chip — inside glass, like before */}
-            <div className="iphone-tint-chip flex shrink-0 items-center gap-0.5 rounded-full p-0.5 sm:p-1">
+            {/* Lang + cart — separate controls */}
+            <div
+              className={cn(
+                "flex shrink-0 items-center gap-2",
+                dir === "rtl" && "flex-row-reverse",
+              )}
+            >
               <button
                 type="button"
                 onClick={toggleLocale}
-                className="pressable touch-manipulation rounded-full px-3 py-2.5 text-xs font-medium text-limoo transition-colors hover:bg-white/30"
+                className="pressable iphone-tint-chip touch-manipulation rounded-full px-3.5 py-2.5 text-xs font-medium text-limoo transition-colors hover:bg-white/35"
                 aria-label={t.common.language}
               >
                 {locale === "en" ? "فا" : "EN"}
@@ -147,7 +152,7 @@ export function Header() {
                   setMobileOpen(false);
                   openCart();
                 }}
-                className="pressable touch-manipulation relative flex h-11 w-11 items-center justify-center rounded-full text-bg-charcoal transition-colors hover:bg-white/30"
+                className="pressable iphone-tint-chip touch-manipulation relative flex h-11 w-11 items-center justify-center rounded-full text-bg-charcoal transition-colors hover:bg-white/35"
                 aria-label={t.nav.cart}
                 id="cart-icon"
               >

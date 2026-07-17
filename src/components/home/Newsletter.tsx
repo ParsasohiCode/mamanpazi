@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandImage } from "@/components/ui/BrandImage";
+import { FloatingInput } from "@/components/ui/floating-field";
 import { motion, useInView } from "framer-motion";
 import { FormEvent, useRef, useState } from "react";
 import { notifyAlert, notifyEmailSent } from "@/lib/notify";
@@ -70,18 +71,17 @@ export function Newsletter() {
               dir === "rtl" ? "sm:flex-row-reverse" : ""
             }`}
           >
-            <label className="sr-only" htmlFor="newsletter-email">
-              {t.newsletter.placeholder}
-            </label>
-            <input
+            <FloatingInput
               id="newsletter-email"
               type="email"
               inputMode="email"
               autoComplete="email"
+              label={t.newsletter.placeholder}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={t.newsletter.placeholder}
-              className="h-12 flex-1 rounded-xl border-0 bg-bg-cream/95 px-4 text-base text-bg-charcoal placeholder:text-limoo/45 focus:outline-none focus:ring-2 focus:ring-bg-cream"
+              containerClassName="flex-1"
+              labelBgClassName="bg-bg-cream"
+              className="border-0 bg-bg-cream/95 focus:ring-bg-cream"
               dir="ltr"
             />
             <button

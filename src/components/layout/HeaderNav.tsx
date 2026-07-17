@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Leaf, Sparkles, UtensilsCrossed, Wheat } from "lucide-react";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { FOOD_IMAGES } from "@/lib/foodImages";
 import { cn } from "@/lib/utils";
@@ -21,43 +22,35 @@ import {
 const SHOP_ITEMS = [
   {
     href: "/shop?category=rice",
-    titleKey: "rice" as const,
     en: "Rice & grains",
     fa: "برنج و غلات",
     enDesc: "Aged basmati, Hashemi, and jeweled polo staples.",
     faDesc: "باسماتی کهنه، هاشمی و پایهٔ پلو جواهری.",
     icon: Wheat,
-    image: FOOD_IMAGES.jeweledRice,
   },
   {
     href: "/shop?category=saffron",
-    titleKey: "saffron" as const,
     en: "Saffron kitchen",
     fa: "آشپزخانه زعفران",
     enDesc: "Negin and Sargol threads for Friday tables.",
     faDesc: "رشته‌های نگین و سرگل برای میز جمعه.",
     icon: Sparkles,
-    image: FOOD_IMAGES.saffronChicken,
   },
   {
     href: "/shop?category=spices",
-    titleKey: "spices" as const,
     en: "Spices & herbs",
     fa: "ادویه و گیاهان",
     enDesc: "Limoo, advieh, sumac — labeled in two languages.",
     faDesc: "لیمو عمانی، ادویه، سماق — با برچسب دو زبانه.",
     icon: Leaf,
-    image: FOOD_IMAGES.herbKitchen,
   },
   {
     href: "/shop?category=sweets",
-    titleKey: "sweets" as const,
     en: "Homemade table",
     fa: "سفره خونگی",
     enDesc: "Sweets and ready comfort from the home kitchen.",
     faDesc: "شیرینی و آرامش آماده از آشپزخانهٔ خانه.",
     icon: UtensilsCrossed,
-    image: FOOD_IMAGES.ghormehSabzi,
   },
 ] as const;
 
@@ -68,14 +61,44 @@ const SIMPLE_LINKS = [
   { href: "/account", key: "account" as const },
 ] as const;
 
+function NavActivePill({ active }: { active: boolean }) {
+  if (!active) return null;
+  // Local fade/scale only — shared layoutId jumped vertically with the sticky header
+  return (
+    <motion.span
+      className="absolute inset-0 rounded-full bg-saffron/30"
+      initial={{ opacity: 0, scale: 0.92 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+      aria-hidden
+    />
+  );
+}
+
 export function HeaderNav() {
   const { t, locale, dir } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
   const shopActive = pathname.startsWith("/shop");
+  const [menuValue, setMenuValue] = useState("");
+
+  // Close mega-menu on any route change (e.g. Shop click → /shop)
+  useEffect(() => {
+    setMenuValue("");
+  }, [pathname]);
+
+  function goShop() {
+    setMenuValue("");
+    router.push("/shop");
+  }
 
   return (
-    <NavigationMenu className="hidden md:flex" delayDuration={80}>
+    <NavigationMenu
+      className="hidden md:flex"
+      delayDuration={80}
+      value={menuValue}
+      onValueChange={setMenuValue}
+    >
       <NavigationMenuList
         dir="ltr"
         className={cn(dir === "rtl" && "flex-row-reverse")}
@@ -83,23 +106,18 @@ export function HeaderNav() {
         {SIMPLE_LINKS.filter((l) => l.href === "/").map((link) => {
           const active = pathname === "/";
           return (
-            <NavigationMenuItem key={link.href}>
+            <NavigationMenuItem key={link.href} value={link.href}>
               <NavigationMenuLink asChild active={active}>
                 <Link
                   href={link.href}
                   className={cn(
                     navigationMenuTriggerStyle(),
-                    "pressable relative",
+                    "pressable relative h-9",
                     active && "text-bg-charcoal",
                   )}
+                  onClick={() => setMenuValue("")}
                 >
-                  {active ? (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-saffron/30"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  ) : null}
+                  <NavActivePill active={active} />
                   <span className="relative z-10">{t.nav[link.key]}</span>
                 </Link>
               </NavigationMenuLink>
@@ -107,25 +125,19 @@ export function HeaderNav() {
           );
         })}
 
-        <NavigationMenuItem>
+        <NavigationMenuItem value="shop">
           <NavigationMenuTrigger
             hideChevron
             className={cn(
-              "pressable relative",
-              shopActive && "bg-saffron/25 text-bg-charcoal",
+              "pressable relative h-9",
+              shopActive && "text-bg-charcoal",
             )}
             onClick={(e) => {
               e.preventDefault();
-              router.push("/shop");
+              goShop();
             }}
           >
-            {shopActive ? (
-              <motion.span
-                layoutId="nav-pill"
-                className="absolute inset-0 rounded-full bg-saffron/30"
-                transition={{ type: "spring", stiffness: 380, damping: 32 }}
-              />
-            ) : null}
+            <NavActivePill active={shopActive} />
             <span className="relative z-10">{t.nav.shop}</span>
           </NavigationMenuTrigger>
           <NavigationMenuContent>
@@ -139,6 +151,7 @@ export function HeaderNav() {
                 <NavigationMenuLink asChild>
                   <Link
                     href="/shop"
+                    onClick={() => setMenuValue("")}
                     className="pressable relative flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-xl bg-bg-cream p-5 no-underline outline-none"
                   >
                     <Image
@@ -176,6 +189,7 @@ export function HeaderNav() {
                     <NavigationMenuLink asChild>
                       <Link
                         href={item.href}
+                        onClick={() => setMenuValue("")}
                         className={cn(
                           "pressable flex flex-row items-start gap-3 rounded-xl p-3",
                           dir === "rtl" && "flex-row-reverse",
@@ -204,23 +218,18 @@ export function HeaderNav() {
         {SIMPLE_LINKS.filter((l) => l.href !== "/").map((link) => {
           const active = pathname.startsWith(link.href);
           return (
-            <NavigationMenuItem key={link.href}>
+            <NavigationMenuItem key={link.href} value={link.href}>
               <NavigationMenuLink asChild active={active}>
                 <Link
                   href={link.href}
                   className={cn(
                     navigationMenuTriggerStyle(),
-                    "pressable relative",
+                    "pressable relative h-9",
                     active && "text-bg-charcoal",
                   )}
+                  onClick={() => setMenuValue("")}
                 >
-                  {active ? (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-saffron/30"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  ) : null}
+                  <NavActivePill active={active} />
                   <span className="relative z-10">{t.nav[link.key]}</span>
                 </Link>
               </NavigationMenuLink>
