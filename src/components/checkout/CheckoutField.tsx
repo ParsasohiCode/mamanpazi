@@ -17,7 +17,6 @@ type Props = {
   valid?: boolean;
   type?: string;
   autoComplete?: string;
-  /** Ignored — floating label replaces placeholder. Kept for call-site compat. */
   placeholder?: string;
   dir?: "ltr" | "rtl";
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
@@ -32,6 +31,7 @@ export function CheckoutField({
   valid,
   type = "text",
   autoComplete,
+  placeholder,
   dir,
   inputMode,
   className,
@@ -49,17 +49,23 @@ export function CheckoutField({
       }
       transition={{ duration: 0.45 }}
     >
+      <label
+        htmlFor={id}
+        className="mb-1.5 block text-xs font-medium tracking-wide text-limoo/65"
+      >
+        {label}
+      </label>
       <div className="relative">
         <input
           id={id}
           type={type}
           autoComplete={autoComplete}
-          placeholder=" "
+          placeholder={placeholder}
           inputMode={inputMode}
           dir={dir}
           aria-invalid={hasError}
           className={cn(
-            "peer h-12 w-full rounded-xl border bg-bg-cream px-3.5 pe-10 pt-4 pb-1.5 text-sm text-bg-charcoal outline-none transition-[border,box-shadow]",
+            "h-11 w-full rounded-xl border bg-bg-cream px-3.5 pe-10 text-sm text-bg-charcoal outline-none transition-[border,box-shadow]",
             hasError
               ? "border-sumac focus:ring-2 focus:ring-sumac/30"
               : valid
@@ -68,26 +74,10 @@ export function CheckoutField({
           )}
           {...registration}
         />
-        <label
-          htmlFor={id}
-          className={cn(
-            "pointer-events-none absolute start-3.5 z-[1] bg-bg-cream px-1 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            "top-1/2 -translate-y-1/2 text-sm text-limoo/50",
-            "peer-focus:top-0 peer-focus:text-[11px] peer-focus:font-medium",
-            "peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-medium",
-            hasError
-              ? "peer-focus:text-sumac peer-[:not(:placeholder-shown)]:text-sumac"
-              : valid
-                ? "peer-focus:text-pistachio peer-[:not(:placeholder-shown)]:text-pistachio"
-                : "peer-focus:text-saffron peer-[:not(:placeholder-shown)]:text-saffron",
-          )}
-        >
-          {label}
-        </label>
         <AnimatePresence>
           {valid && !hasError ? (
             <motion.span
-              className="pointer-events-none absolute top-1/2 end-3 z-[1] -translate-y-1/2 text-pistachio"
+              className="pointer-events-none absolute top-1/2 end-3 -translate-y-1/2 text-pistachio"
               initial={reduced ? false : { scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}

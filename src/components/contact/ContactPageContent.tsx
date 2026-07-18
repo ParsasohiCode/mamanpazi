@@ -7,7 +7,6 @@ import { useForm } from "react-hook-form";
 import { notifyEmailSent } from "@/lib/notify";
 import { z } from "zod";
 import { CheckoutField } from "@/components/checkout/CheckoutField";
-import { FloatingTextarea } from "@/components/ui/floating-field";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { withRequest } from "@/stores/uiStore";
@@ -244,18 +243,23 @@ export function ContactPageContent() {
                 valid={isValid("subject")}
               />
               <div>
-                <FloatingTextarea
+                <label
+                  htmlFor="contact-message"
+                  className="mb-1.5 block text-xs font-medium tracking-wide text-limoo/65"
+                >
+                  {t.contact.fields.message}
+                </label>
+                <textarea
                   id="contact-message"
-                  label={t.contact.fields.message}
                   rows={5}
-                  aria-invalid={Boolean(errors.message)}
-                  className={
+                  className={`w-full rounded-xl border bg-bg-cream px-3.5 py-3 text-sm outline-none transition-[border,box-shadow] ${
                     errors.message
                       ? "border-sumac focus:ring-2 focus:ring-sumac/30"
                       : isValid("message")
                         ? "border-pistachio/70 focus:ring-2 focus:ring-pistachio/25"
-                        : undefined
-                  }
+                        : "border-border/70 focus:border-saffron focus:ring-2 focus:ring-saffron/25"
+                  }`}
+                  aria-invalid={Boolean(errors.message)}
                   {...register("message")}
                 />
                 {errors.message ? (

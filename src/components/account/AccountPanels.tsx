@@ -18,7 +18,6 @@ import { cn } from "@/lib/utils";
 import { ProductVisual } from "@/components/shop/ProductVisual";
 import { ProductPrice } from "@/components/shop/ProductPrice";
 import { RatingStars } from "@/components/shop/RatingStars";
-import { FloatingInput } from "@/components/ui/floating-field";
 import { OrderDetailsModal } from "./OrderDetailsModal";
 
 export function OrdersPanel({
@@ -260,17 +259,19 @@ export function AddressesPanel({ dir }: { dir: "ltr" | "rtl" }) {
               ["postal", t.account.addresses.postal],
             ] as const
           ).map(([key, label]) => (
-            <FloatingInput
-              key={key}
-              label={label}
-              value={form[key]}
-              onChange={(e) =>
-                setForm((f) => ({ ...f, [key]: e.target.value }))
-              }
-              dir={key === "postal" || key === "province" ? "ltr" : dir}
-              labelBgClassName="bg-bg-cream"
-              className="h-11 border-border/50 pt-3.5 pb-1"
-            />
+            <label key={key} className="block">
+              <span className="mb-1.5 block text-xs font-medium text-limoo/65">
+                {label}
+              </span>
+              <input
+                value={form[key]}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, [key]: e.target.value }))
+                }
+                dir={key === "postal" || key === "province" ? "ltr" : dir}
+                className="h-11 w-full rounded-xl border border-border/50 bg-bg-cream px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+              />
+            </label>
           ))}
           <div className={cn("flex gap-2", dir === "rtl" && "flex-row-reverse")}>
             <button
@@ -517,16 +518,20 @@ export function SettingsPanel({
             ["city", t.account.fields.city, dir],
           ] as const
         ).map(([key, label, inputDir]) => (
-          <FloatingInput
-            key={key}
-            type={key === "email" ? "email" : "text"}
-            label={label}
-            value={draft[key]}
-            dir={inputDir}
-            onChange={(e) =>
-              setDraft((d) => ({ ...d, [key]: e.target.value }))
-            }
-          />
+          <label key={key} className="block">
+            <span className="mb-1.5 block text-xs font-medium text-limoo/65">
+              {label}
+            </span>
+            <input
+              type={key === "email" ? "email" : "text"}
+              value={draft[key]}
+              dir={inputDir}
+              onChange={(e) =>
+                setDraft((d) => ({ ...d, [key]: e.target.value }))
+              }
+              className="h-11 w-full rounded-xl border border-border/70 bg-bg-cream px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+            />
+          </label>
         ))}
         <button
           type="submit"

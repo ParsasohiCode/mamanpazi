@@ -12,11 +12,21 @@ export type ProductRating = {
   count: number;
 };
 
+/** Size / pack option — price & stock come from the server (mocked in JSON). */
+export type ProductVariant = {
+  id: string;
+  label: string;
+  price: number;
+  compareAtPrice?: number;
+  inStock: boolean;
+};
+
 export type Product = {
   id: string;
   slug: string;
   category: ProductCategory | string;
   name: LocaleString;
+  /** Display / sort price — typically the cheapest in-stock variant. */
   price: number;
   /** Original price before discount — when set and > price, show strike + sale. */
   compareAtPrice?: number;
@@ -25,8 +35,9 @@ export type Product = {
   accent: string;
   short: LocaleString;
   description: LocaleString;
-  variants: string[];
+  variants: ProductVariant[];
   featured?: boolean;
+  /** True if at least one variant is in stock. */
   inStock?: boolean;
   rating?: ProductRating;
 };

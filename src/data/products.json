@@ -7,7 +7,7 @@
       "en": "Negin Saffron",
       "fa": "زعفران نگین"
     },
-    "price": 28,
+    "price": 51.8,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
     "accent": "#E2A227",
@@ -20,13 +20,31 @@
       "fa": "رشته‌های قرمز عمیق نگین با عطر عسلی. کافی برای چند قابلمهٔ برنج یا خورش خانوادگی."
     },
     "variants": [
-      "1g",
-      "2g",
-      "5g"
+      {
+        "id": "1g",
+        "label": "1g",
+        "price": 28,
+        "compareAtPrice": 35,
+        "inStock": false
+      },
+      {
+        "id": "2g",
+        "label": "2g",
+        "price": 51.8,
+        "compareAtPrice": 64.75,
+        "inStock": true
+      },
+      {
+        "id": "5g",
+        "label": "5g",
+        "price": 75.6,
+        "compareAtPrice": 94.5,
+        "inStock": true
+      }
     ],
     "featured": true,
     "inStock": true,
-    "compareAtPrice": 35,
+    "compareAtPrice": 64.75,
     "rating": {
       "average": 4.6,
       "count": 7
@@ -53,8 +71,18 @@
       "fa": "زعفران روزمرهٔ آشپزخانه — رنگ تمیز، عطر ملایم، راحت برای پیمانه کردن."
     },
     "variants": [
-      "1g",
-      "2g"
+      {
+        "id": "1g",
+        "label": "1g",
+        "price": 22,
+        "inStock": true
+      },
+      {
+        "id": "2g",
+        "label": "2g",
+        "price": 40.7,
+        "inStock": true
+      }
     ],
     "featured": false,
     "inStock": true,
@@ -71,7 +99,7 @@
       "en": "Aged Basmati",
       "fa": "برنج باسماتی کهنه"
     },
-    "price": 18,
+    "price": 33.3,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
     "accent": "#c4a574",
@@ -84,9 +112,24 @@
       "fa": "دانه‌های کهنه که نرم از هم جدا می‌شوند. مناسب پلو جواهری، کته و تهچین."
     },
     "variants": [
-      "1kg",
-      "2kg",
-      "5kg"
+      {
+        "id": "1kg",
+        "label": "1kg",
+        "price": 18,
+        "inStock": false
+      },
+      {
+        "id": "2kg",
+        "label": "2kg",
+        "price": 33.3,
+        "inStock": true
+      },
+      {
+        "id": "5kg",
+        "label": "5kg",
+        "price": 48.6,
+        "inStock": true
+      }
     ],
     "featured": true,
     "inStock": true,
@@ -116,8 +159,20 @@
       "fa": "اصل سفره‌های مهمانی — معطر، کشیده، و بخشنده در بخارپز."
     },
     "variants": [
-      "2kg",
-      "5kg"
+      {
+        "id": "2kg",
+        "label": "2kg",
+        "price": 24,
+        "compareAtPrice": 30,
+        "inStock": true
+      },
+      {
+        "id": "5kg",
+        "label": "5kg",
+        "price": 44.4,
+        "compareAtPrice": 55.5,
+        "inStock": true
+      }
     ],
     "featured": false,
     "inStock": true,
@@ -135,7 +190,7 @@
       "en": "Dried Limes",
       "fa": "لیمو عمانی"
     },
-    "price": 9,
+    "price": 16.65,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
     "accent": "#4A3B2A",
@@ -148,8 +203,18 @@
       "fa": "لیموهای خشک‌شده در آفتاب با ترشی خاکی آشنا. بشکنید و در قابلمه بیندازید."
     },
     "variants": [
-      "100g",
-      "250g"
+      {
+        "id": "100g",
+        "label": "100g",
+        "price": 9,
+        "inStock": false
+      },
+      {
+        "id": "250g",
+        "label": "250g",
+        "price": 16.65,
+        "inStock": true
+      }
     ],
     "featured": true,
     "inStock": true,
@@ -166,7 +231,7 @@
       "en": "Advieh Polo Blend",
       "fa": "ادویه پلو"
     },
-    "price": 12,
+    "price": 22.2,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
     "accent": "#7C8B5E",
@@ -179,8 +244,18 @@
       "fa": "دارچین، گل محمدی، هل — عطر آرامی که یعنی کسی در خانه دارد غذا می‌پزد."
     },
     "variants": [
-      "50g",
-      "100g"
+      {
+        "id": "50g",
+        "label": "50g",
+        "price": 12,
+        "inStock": false
+      },
+      {
+        "id": "100g",
+        "label": "100g",
+        "price": 22.2,
+        "inStock": true
+      }
     ],
     "featured": false,
     "inStock": true,
@@ -197,7 +272,7 @@
       "en": "Ground Sumac",
       "fa": "سماق سابیده"
     },
-    "price": 8,
+    "price": 14.8,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
     "accent": "#9C3B2E",
@@ -210,12 +285,24 @@
       "fa": "سماق بورگوندی عمیق با پایان مرکباتی تمیز. کنار میز نگه دارید."
     },
     "variants": [
-      "100g",
-      "200g"
+      {
+        "id": "100g",
+        "label": "100g",
+        "price": 8,
+        "compareAtPrice": 11,
+        "inStock": false
+      },
+      {
+        "id": "200g",
+        "label": "200g",
+        "price": 14.8,
+        "compareAtPrice": 20.35,
+        "inStock": true
+      }
     ],
     "featured": true,
     "inStock": true,
-    "compareAtPrice": 11,
+    "compareAtPrice": 20.35,
     "rating": {
       "average": 4.1,
       "count": 68
@@ -229,7 +316,7 @@
       "en": "Dried Mint",
       "fa": "نعناع خشک"
     },
-    "price": 6,
+    "price": 11.1,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
     "accent": "#6f8154",
@@ -242,8 +329,18 @@
       "fa": "برگ‌های سبز نرم و خشک‌شده با دقت — قبل از سرو بین انگشتان خرد کنید."
     },
     "variants": [
-      "40g",
-      "80g"
+      {
+        "id": "40g",
+        "label": "40g",
+        "price": 6,
+        "inStock": false
+      },
+      {
+        "id": "80g",
+        "label": "80g",
+        "price": 11.1,
+        "inStock": true
+      }
     ],
     "featured": false,
     "inStock": true,
@@ -273,13 +370,23 @@
       "fa": "جویدنی و گل‌دار، مناسب هدیه — یا چای نیمه‌شب."
     },
     "variants": [
-      "250g",
-      "500g"
+      {
+        "id": "250g",
+        "label": "250g",
+        "price": 16,
+        "inStock": true
+      },
+      {
+        "id": "500g",
+        "label": "500g",
+        "price": 29.6,
+        "inStock": true
+      }
     ],
     "featured": true,
     "inStock": true,
     "rating": {
-      "average": 4.0,
+      "average": 4,
       "count": 73
     }
   },
@@ -291,7 +398,7 @@
       "en": "Saffron Noghl",
       "fa": "نقل زعفرانی"
     },
-    "price": 14,
+    "price": 25.9,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
     "accent": "#E2A227",
@@ -304,12 +411,24 @@
       "fa": "شیرینی عقد برای هر سه‌شنبه. با چای سیاه سرو کنید."
     },
     "variants": [
-      "200g",
-      "400g"
+      {
+        "id": "200g",
+        "label": "200g",
+        "price": 14,
+        "compareAtPrice": 18,
+        "inStock": false
+      },
+      {
+        "id": "400g",
+        "label": "400g",
+        "price": 25.9,
+        "compareAtPrice": 33.3,
+        "inStock": true
+      }
     ],
     "featured": false,
     "inStock": true,
-    "compareAtPrice": 18,
+    "compareAtPrice": 33.3,
     "rating": {
       "average": 4.3,
       "count": 61
@@ -323,7 +442,7 @@
       "en": "Dried Barberries",
       "fa": "زرشک خشک"
     },
-    "price": 11,
+    "price": 20.35,
     "currency": "CAD",
     "image": "/images/products/placeholder.svg",
     "accent": "#9C3B2E",
@@ -336,8 +455,18 @@
       "fa": "بشویید، در کره با کمی شکر تفت دهید — جواهر سینی."
     },
     "variants": [
-      "150g",
-      "300g"
+      {
+        "id": "150g",
+        "label": "150g",
+        "price": 11,
+        "inStock": false
+      },
+      {
+        "id": "300g",
+        "label": "300g",
+        "price": 20.35,
+        "inStock": true
+      }
     ],
     "featured": true,
     "inStock": true,
@@ -367,8 +496,18 @@
       "fa": "گلاب نرم و تمیز — یک قاشق، فرنی و شربت را عوض می‌کند."
     },
     "variants": [
-      "250ml",
-      "500ml"
+      {
+        "id": "250ml",
+        "label": "250ml",
+        "price": 10,
+        "inStock": false
+      },
+      {
+        "id": "500ml",
+        "label": "500ml",
+        "price": 18.5,
+        "inStock": false
+      }
     ],
     "featured": false,
     "inStock": false,

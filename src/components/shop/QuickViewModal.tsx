@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Minus, Plus, X } from "lucide-react";
+import { X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Product } from "@/types";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
@@ -11,9 +11,16 @@ import { useCartStore } from "@/stores/cartStore";
 import { notify } from "@/lib/notify";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
+import {
+  findVariant,
+  getDefaultVariant,
+  getProductVariants,
+} from "@/lib/variants";
 import { ProductVisual } from "./ProductVisual";
 import { ProductPrice } from "./ProductPrice";
+import { QuantityStepper } from "./QuantityStepper";
 import { RatingStars } from "./RatingStars";
+import { VariantPicker } from "./VariantPicker";
 
 type Props = {
   product: Product | null;
@@ -28,15 +35,23 @@ export function QuickViewModal({ product, onClose }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const open = Boolean(product);
 
-  const [variant, setVariant] = useState("");
+  const variants = useMemo(
+    () => (product ? getProductVariants(product) : []),
+    [product],
+  );
+  const [variantId, setVariantId] = useState("");
   const [qty, setQty] = useState(1);
+
+  const selected = product
+    ? (findVariant(product, variantId) ?? getDefaultVariant(product))
+    : null;
 
   useFocusTrap(open, panelRef);
   useLockBodyScroll(open);
 
   useEffect(() => {
     if (!product) return;
-    setVariant(product.variants[0] ?? "");
+    setVariantId(getDefaultVariant(product).id);
     setQty(1);
   }, [product]);
 
@@ -50,15 +65,15 @@ export function QuickViewModal({ product, onClose }: Props) {
   }, [open, onClose]);
 
   function handleAdd() {
-    if (!product || !product.inStock) return;
+    if (!product || !selected?.inStock) return;
     addItem(
       {
-        id: `${product.id}:${variant}`,
+        id: `${product.id}:${selected.id}`,
         slug: product.slug,
         name: product.name,
-        price: product.price,
+        price: selected.price,
         image: product.image,
-        variant,
+        variant: selected.label,
         accent: product.accent,
         category: product.category,
       },
@@ -76,7 +91,7 @@ export function QuickViewModal({ product, onClose }: Props) {
 
   return (
     <AnimatePresence>
-      {product ? (
+      {product && selected ? (
         <motion.div
           className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-6"
           role="dialog"
@@ -161,74 +176,39 @@ export function QuickViewModal({ product, onClose }: Props) {
                 </div>
               ) : null}
               <ProductPrice
-                price={product.price}
-                compareAtPrice={product.compareAtPrice}
+                price={selected.price}
+                compareAtPrice={selected.compareAtPrice}
                 locale={locale}
                 className="mt-4"
               />
 
-              {product.variants.length > 0 ? (
-                <div className="mt-6">
-                  <p className="mb-2 text-xs font-medium tracking-wide text-limoo/60 uppercase">
-                    {t.shop.variant}
-                  </p>
-                  <div
-                    className={`flex flex-wrap gap-2 ${
-                      dir === "rtl" ? "flex-row-reverse justify-end" : ""
-                    }`}
-                  >
-                    {product.variants.map((v) => (
-                      <button
-                        key={v}
-                        type="button"
-                        onClick={() => setVariant(v)}
-                        className={`pressable rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-                          variant === v
-                            ? "bg-bg-charcoal text-bg-cream"
-                            : "bg-muted text-limoo hover:bg-limoo/15"
-                        }`}
-                      >
-                        {v}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
+              <VariantPicker
+                variants={variants}
+                value={variantId}
+                onChange={setVariantId}
+                className="mt-6"
+              />
 
               <div
                 className={`mt-6 flex items-center gap-4 ${
                   dir === "rtl" ? "flex-row-reverse" : ""
                 }`}
               >
-                <div className="flex items-center rounded-full border border-border/60 bg-bg-cream">
-                  <button
-                    type="button"
-                    className="pressable flex h-10 w-10 items-center justify-center text-limoo hover:text-bg-charcoal"
-                    onClick={() => setQty((q) => Math.max(1, q - 1))}
-                    aria-label={t.cart.decrease}
-                  >
-                    <Minus className="h-3.5 w-3.5" />
-                  </button>
-                  <span className="w-8 text-center text-sm tabular-nums">
-                    {qty}
-                  </span>
-                  <button
-                    type="button"
-                    className="pressable flex h-10 w-10 items-center justify-center text-limoo hover:text-bg-charcoal"
-                    onClick={() => setQty((q) => q + 1)}
-                    aria-label={t.cart.increase}
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                <QuantityStepper
+                  value={qty}
+                  onChange={setQty}
+                  size="sm"
+                  decreaseLabel={t.cart.decrease}
+                  increaseLabel={t.cart.increase}
+                />
 
                 <button
                   type="button"
-                  disabled={!product.inStock}
+                  disabled={!selected.inStock}
                   onClick={handleAdd}
                   className="pressable h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {product.inStock ? t.shop.addToCart : t.shop.outOfStock}
+                  {selected.inStock ? t.shop.addToCart : t.shop.outOfStock}
                 </button>
               </div>
 

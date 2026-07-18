@@ -32,7 +32,14 @@ const emptyProduct = (): AdminProduct => ({
   accent: "#E2A227",
   short: { en: "", fa: "" },
   description: { en: "", fa: "" },
-  variants: ["1"],
+  variants: [
+    {
+      id: "default",
+      label: "1",
+      price: 0,
+      inStock: true,
+    },
+  ],
   featured: false,
   inStock: true,
 });

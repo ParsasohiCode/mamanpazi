@@ -123,22 +123,6 @@ export function HeroSection() {
           </motion.div>
         </div>
       </motion.div>
-
-      <a
-        href="#cuisine"
-        className={`absolute z-20 hidden flex-col items-center gap-2 text-bg-cream/75 transition-colors hover:text-bg-cream sm:inline-flex ${
-          dir === "rtl" ? "bottom-8 left-6 md:left-12" : "bottom-8 right-6 md:right-12"
-        }`}
-      >
-        <span className="text-[0.65rem] font-medium tracking-[0.28em] uppercase">
-          {t.hero.discover}
-        </span>
-        <span
-          aria-hidden
-          className="block h-10 w-px bg-gradient-to-b from-saffron to-transparent"
-        />
-        <span className="sr-only">{t.hero.scrollHint}</span>
-      </a>
     </section>
   );
 }

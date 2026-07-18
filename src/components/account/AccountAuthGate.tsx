@@ -7,7 +7,6 @@ import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { notifyAuthFail, notifyAuthOk } from "@/lib/notify";
 import { useAccountStore } from "@/stores/accountStore";
 import { cn } from "@/lib/utils";
-import { FloatingInput } from "@/components/ui/floating-field";
 
 export function AccountAuthGate() {
   const { t, locale, dir } = useLanguage();
@@ -68,37 +67,46 @@ export function AccountAuthGate() {
 
         <form onSubmit={onSubmit} className="mt-6 space-y-3.5" noValidate>
           {mode === "signup" ? (
-            <FloatingInput
-              label={t.account.fields.displayName}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              labelBgClassName="bg-[color-mix(in_srgb,var(--bg-cream)_90%,white)]"
-              className="border-border/60 bg-bg-cream/80"
-            />
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-medium text-limoo/65">
+                {t.account.fields.displayName}
+              </span>
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+                required
+              />
+            </label>
           ) : null}
-          <FloatingInput
-            type="email"
-            dir="ltr"
-            label={t.account.fields.email}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoComplete="username"
-            labelBgClassName="bg-[color-mix(in_srgb,var(--bg-cream)_90%,white)]"
-            className="border-border/60 bg-bg-cream/80"
-          />
-          <FloatingInput
-            type="password"
-            dir="ltr"
-            label={t.account.auth.password}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete={mode === "signin" ? "current-password" : "new-password"}
-            labelBgClassName="bg-[color-mix(in_srgb,var(--bg-cream)_90%,white)]"
-            className="border-border/60 bg-bg-cream/80"
-          />
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-medium text-limoo/65">
+              {t.account.fields.email}
+            </span>
+            <input
+              type="email"
+              dir="ltr"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+              required
+              autoComplete="username"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-medium text-limoo/65">
+              {t.account.auth.password}
+            </span>
+            <input
+              type="password"
+              dir="ltr"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+              required
+              autoComplete={mode === "signin" ? "current-password" : "new-password"}
+            />
+          </label>
           <button
             type="submit"
             className="pressable mt-2 h-11 w-full rounded-full bg-sumac text-sm font-medium text-bg-cream hover:bg-sumac/90"

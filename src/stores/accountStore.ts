@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useCartStore } from "@/stores/cartStore";
 
 export type AccountProfile = {
   displayName: string;
@@ -140,12 +141,14 @@ export const useAccountStore = create<AccountState>()(
         return { ok: true };
       },
 
-      logout: () =>
+      logout: () => {
+        // Guest cart is device-local until a real backend owns per-user carts.
+        useCartStore.getState().clearCart();
         set((s) => ({
           loggedIn: false,
-          // Keep profile/favorites/addresses on device for next sign-in
           profile: s.profile,
-        })),
+        }));
+      },
 
       addAddress: (address) =>
         set((s) => {

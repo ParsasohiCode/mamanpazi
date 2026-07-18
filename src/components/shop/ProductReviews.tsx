@@ -15,7 +15,6 @@ import { notifyAlert, notifyRatingSaved } from "@/lib/notify";
 import { withRequest } from "@/stores/uiStore";
 import { useAccountStore } from "@/stores/accountStore";
 import { RatingStars } from "./RatingStars";
-import { FloatingInput, FloatingTextarea } from "@/components/ui/floating-field";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -183,25 +182,25 @@ export function ProductReviews({ product }: Props) {
           })}
         </div>
 
-        <FloatingInput
-          label={locale === "fa" ? "نام" : "Name"}
-          value={author}
-          onChange={(e) => setAuthor(e.target.value)}
-          required
-          containerClassName="mt-4"
-          labelBgClassName="bg-bg-cream"
-          className="border-border/50 bg-bg-cream/80"
-        />
-        <FloatingTextarea
-          label={locale === "fa" ? "نظر" : "Review"}
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-          rows={3}
-          required
-          containerClassName="mt-3"
-          labelBgClassName="bg-bg-cream"
-          className="resize-none border-border/50 bg-bg-cream/80"
-        />
+        <label className="mt-4 block text-xs font-medium text-limoo/70">
+          {locale === "fa" ? "نام" : "Name"}
+          <input
+            value={author}
+            onChange={(e) => setAuthor(e.target.value)}
+            className="mt-1.5 h-11 w-full rounded-xl border border-border/50 bg-bg-cream/80 px-3 text-sm text-bg-charcoal outline-none focus:ring-2 focus:ring-saffron"
+            required
+          />
+        </label>
+        <label className="mt-3 block text-xs font-medium text-limoo/70">
+          {locale === "fa" ? "نظر" : "Review"}
+          <textarea
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            rows={3}
+            className="mt-1.5 w-full resize-none rounded-xl border border-border/50 bg-bg-cream/80 px-3 py-2.5 text-sm text-bg-charcoal outline-none focus:ring-2 focus:ring-saffron"
+            required
+          />
+        </label>
         <button
           type="submit"
           className="pressable mt-4 h-11 rounded-full bg-sumac px-6 text-sm font-medium text-bg-cream hover:bg-sumac/90"

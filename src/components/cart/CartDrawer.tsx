@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { Minus, Plus, Trash2, X } from "lucide-react";
+import { Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -13,6 +13,7 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { EmptyCartIllustration } from "./EmptyCartIllustration";
 import { ProductVisual } from "@/components/shop/ProductVisual";
+import { QuantityStepper } from "@/components/shop/QuantityStepper";
 
 export function CartDrawer() {
   const { t, locale, dir } = useLanguage();
@@ -171,41 +172,21 @@ export function CartDrawer() {
                                 dir === "rtl" ? "flex-row-reverse" : ""
                               }`}
                             >
-                              <div className="flex items-center rounded-full border border-border/50">
-                                <button
-                                  type="button"
-                                  className="flex h-8 w-8 items-center justify-center"
-                                  aria-label={t.cart.decrease}
-                                  onClick={() => {
-                                    if (item.quantity <= 1) handleRemove(item.id);
-                                    else setQuantity(item.id, item.quantity - 1);
-                                  }}
-                                >
-                                  <Minus className="h-3 w-3" />
-                                </button>
-                                <motion.span
-                                  key={item.quantity}
-                                  initial={reduced ? false : { scale: 0.8 }}
-                                  animate={{ scale: 1 }}
-                                  className="w-6 text-center text-xs tabular-nums"
-                                >
-                                  {item.quantity}
-                                </motion.span>
-                                <button
-                                  type="button"
-                                  className="flex h-8 w-8 items-center justify-center"
-                                  aria-label={t.cart.increase}
-                                  onClick={() =>
-                                    setQuantity(item.id, item.quantity + 1)
-                                  }
-                                >
-                                  <Plus className="h-3 w-3" />
-                                </button>
-                              </div>
+                              <QuantityStepper
+                                value={item.quantity}
+                                size="sm"
+                                min={0}
+                                decreaseLabel={t.cart.decrease}
+                                increaseLabel={t.cart.increase}
+                                onChange={(next) => {
+                                  if (next <= 0) handleRemove(item.id);
+                                  else setQuantity(item.id, next);
+                                }}
+                              />
                               <button
                                 type="button"
                                 onClick={() => handleRemove(item.id)}
-                                className="flex h-8 w-8 items-center justify-center rounded-full text-sumac/80 hover:bg-sumac/10"
+                                className="flex h-10 w-10 items-center justify-center rounded-full text-sumac/80 hover:bg-sumac/10"
                                 aria-label={t.cart.remove}
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
