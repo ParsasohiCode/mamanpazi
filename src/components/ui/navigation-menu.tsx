@@ -55,7 +55,7 @@ function NavigationMenuItem({
 
 const navigationMenuTriggerStyle = cva(
   [
-    "group inline-flex h-9 w-max items-center justify-center rounded-full px-3.5 py-2 text-sm",
+    "group inline-flex h-8 w-max items-center justify-center rounded-full px-2.5 py-1.5 text-xs",
     "bg-transparent text-limoo/70 transition-colors outline-none",
     "hover:bg-saffron/20 hover:text-bg-charcoal",
     "focus-visible:ring-2 focus-visible:ring-saffron/50",

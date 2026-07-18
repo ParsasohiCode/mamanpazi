@@ -54,7 +54,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         >
           <div className="border-b border-white/10 px-5 py-5">
             <p className="font-display text-xl tracking-tight">{t.brand}</p>
-            <p className="mt-1 text-[11px] tracking-[0.18em] text-saffron uppercase">
+            <p className="mt-1 text-micro tracking-[0.18em] text-saffron uppercase">
               {t.admin.shell}
             </p>
           </div>
@@ -95,7 +95,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <p className="text-xs font-medium text-bg-cream/90">
                   {user.name[locale]}
                 </p>
-                <p className="mt-0.5 text-[11px] text-bg-cream/45" dir="ltr">
+                <p className="mt-0.5 text-micro text-bg-cream/45" dir="ltr">
                   {user.email}
                 </p>
               </div>

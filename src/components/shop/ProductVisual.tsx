@@ -10,6 +10,7 @@ type Props = {
   slug?: string;
   className?: string;
   name?: string;
+  sizes?: string;
 };
 
 /** Food photography for product cards, cart, and PDP. */
@@ -19,6 +20,7 @@ export function ProductVisual({
   slug = "",
   className,
   name,
+  sizes = "(max-width: 768px) 50vw, 280px",
 }: Props) {
   const dish = dishForCategory(category, slug);
   const src = FOOD_IMAGES[dish];
@@ -35,7 +37,7 @@ export function ProductVisual({
         alt={name ?? ""}
         fill
         className="object-cover"
-        sizes="(max-width: 768px) 50vw, 280px"
+        sizes={sizes}
       />
       <div
         className="pointer-events-none absolute inset-0 opacity-20 mix-blend-multiply"

@@ -48,24 +48,24 @@ export function CategoryTeasers() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden bg-limoo/[0.06] px-4 py-16 sm:px-6 sm:py-24 md:px-12 md:py-32"
+      className="mf-section relative overflow-x-clip bg-limoo/[0.06]"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mf-section-inner">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className={dir === "rtl" ? "text-right" : "text-left"}
         >
-          <h2 className="font-display text-3xl text-bg-charcoal sm:text-4xl md:text-5xl">
+          <h2 className="font-display text-bg-charcoal">
             {t.categories.title}
           </h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-limoo/75 sm:mt-4 sm:text-base">
+          <p className="mt-3 max-w-xl leading-relaxed text-limoo/75">
             {t.categories.subtitle}
           </p>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-2 gap-2 sm:mt-14 sm:gap-3 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-[var(--site-gap)] sm:mt-14 lg:grid-cols-4">
           {CATEGORIES.map((cat, i) => (
             <motion.div
               key={cat.id}

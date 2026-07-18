@@ -36,30 +36,28 @@ export function Newsletter() {
   return (
     <section
       ref={ref}
-      className="relative px-4 pb-20 pt-6 sm:px-6 sm:pb-28 sm:pt-8 md:px-12 md:pb-36"
+      className="mf-section !pt-6"
     >
       <motion.div
         initial={reduced ? false : { opacity: 0, y: 28 }}
         animate={inView ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl shadow-lift sm:rounded-[1.75rem] md:grid-cols-2"
+        className="mf-section-inner grid overflow-x-clip rounded-2xl shadow-lift sm:rounded-[1.75rem] lg:grid-cols-2"
       >
-        <div className="relative min-h-[200px] sm:min-h-[240px] md:min-h-full">
+        <div className="relative min-h-[12.5rem] sm:min-h-[15rem] lg:min-h-full">
           <BrandImage
             src={FOOD_IMAGES.saffronChicken}
             alt=""
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             loading="lazy"
           />
         </div>
-        <div className="bg-[linear-gradient(145deg,#E2A227_0%,#c47a1c_45%,#9C3B2E_100%)] px-5 py-10 text-bg-cream sm:px-8 sm:py-12 md:px-12 md:py-16">
+        <div className="bg-[linear-gradient(145deg,#E2A227_0%,#c47a1c_45%,#9C3B2E_100%)] px-5 py-10 text-bg-cream sm:px-8 sm:py-12 lg:px-12 lg:py-16">
           <div className={dir === "rtl" ? "text-right" : "text-left"}>
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">
-              {t.newsletter.title}
-            </h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-bg-cream/80 md:text-base">
+            <h2 className="font-display">{t.newsletter.title}</h2>
+            <p className="mt-3 max-w-lg leading-relaxed text-bg-cream/80">
               {t.newsletter.subtitle}
             </p>
           </div>
@@ -81,12 +79,12 @@ export function Newsletter() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={t.newsletter.placeholder}
-              className="h-12 flex-1 rounded-xl border-0 bg-bg-cream/95 px-4 text-base text-bg-charcoal placeholder:text-limoo/45 focus:outline-none focus:ring-2 focus:ring-bg-cream"
+              className="min-h-12 flex-1 rounded-xl border-0 bg-bg-cream/95 px-4 text-base text-bg-charcoal placeholder:text-limoo/45 focus:outline-none focus:ring-2 focus:ring-bg-cream"
               dir="ltr"
             />
             <button
               type="submit"
-              className="touch-manipulation h-12 rounded-xl bg-bg-charcoal px-6 text-sm font-medium text-bg-cream transition-colors hover:bg-limoo"
+              className="min-h-12 rounded-xl bg-bg-charcoal px-6 text-sm font-medium text-bg-cream transition-colors hover:bg-limoo active:bg-limoo/90"
             >
               {t.newsletter.cta}
             </button>

@@ -85,7 +85,7 @@ export function ContactPageContent() {
     <div>
       <section
         ref={heroRef}
-        className="relative overflow-hidden px-6 pb-16 pt-32 md:px-12 md:pb-20 md:pt-36"
+        className="mf-section relative overflow-x-clip pt-site-header"
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-60"
@@ -96,27 +96,27 @@ export function ContactPageContent() {
           aria-hidden
         />
         <motion.div
-          className={`relative mx-auto max-w-3xl ${
+          className={`relative mf-section-inner max-w-3xl ${
             dir === "rtl" ? "text-right" : "text-left"
           }`}
           initial={reduced ? false : { opacity: 0, y: 20 }}
           animate={heroInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="text-xs font-medium tracking-[0.2em] text-saffron uppercase">
+          <p className="text-caption font-medium tracking-[0.2em] text-saffron uppercase">
             {t.contact.eyebrow}
           </p>
-          <h1 className="mt-3 font-display text-4xl text-bg-charcoal md:text-6xl">
+          <h1 className="mt-3 font-display text-bg-charcoal">
             {t.contact.title}
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-limoo/75 md:text-lg">
+          <p className="mt-5 max-w-xl leading-relaxed text-limoo/75">
             {t.contact.lede}
           </p>
         </motion.div>
       </section>
 
-      <section className="px-6 pb-16 md:px-12">
-        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-3 md:gap-8">
+      <section className="mf-section !pt-0">
+        <div className="mf-section-inner grid gap-[var(--site-gap)] lg:grid-cols-3">
           {t.contact.channels.map((ch, i) => (
             <motion.div
               key={ch.label}

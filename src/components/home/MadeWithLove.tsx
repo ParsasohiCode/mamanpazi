@@ -31,7 +31,7 @@ export function MadeWithLove() {
     <>
       <section
         ref={sectionRef}
-        className="relative min-h-[70svh] overflow-hidden sm:min-h-[80svh] md:min-h-[85dvh]"
+        className="relative min-h-[70svh] overflow-x-clip sm:min-h-[80svh] lg:min-h-[85dvh]"
       >
         <motion.div className="absolute inset-0" style={{ y: imageY }}>
           <div className="absolute inset-0 scale-110">
@@ -55,15 +55,16 @@ export function MadeWithLove() {
         />
 
         <div
-          className={`relative z-10 mx-auto flex min-h-[70svh] max-w-4xl flex-col justify-end px-4 py-16 sm:min-h-[80svh] sm:px-6 sm:py-24 md:min-h-[85dvh] md:px-12 md:py-32 ${
+          className={`relative z-10 mx-auto flex min-h-[70svh] w-full max-w-[var(--site-max)] flex-col justify-end py-[clamp(3rem,8vw,6rem)] sm:min-h-[80svh] lg:min-h-[85dvh] ${
             dir === "rtl" ? "items-end text-right" : "items-start text-left"
           }`}
+          style={{ paddingInline: "var(--site-gutter)" }}
         >
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs font-medium tracking-[0.22em] text-saffron uppercase sm:tracking-[0.28em]"
+            className="text-caption font-medium tracking-[0.22em] text-saffron uppercase"
           >
             {t.promise.eyebrow}
           </motion.p>
@@ -71,7 +72,8 @@ export function MadeWithLove() {
             initial={reduced ? false : { opacity: 0, y: 28 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 0.08, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 font-display text-4xl leading-[1.08] text-bg-cream text-balance sm:text-5xl md:text-7xl"
+            className="mt-4 font-display leading-[1.08] text-bg-cream text-balance"
+            style={{ fontSize: "var(--text-display)" }}
           >
             {t.promise.title}
           </motion.h2>
@@ -79,7 +81,7 @@ export function MadeWithLove() {
             initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 0.16, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 max-w-xl text-sm leading-relaxed text-bg-cream/75 sm:mt-6 sm:text-base md:text-lg"
+            className="mt-5 max-w-xl leading-relaxed text-bg-cream/75"
           >
             {t.promise.body}
           </motion.p>
@@ -113,7 +115,7 @@ function PlanYourTable() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden bg-bg-charcoal px-4 py-16 text-bg-cream sm:px-6 sm:py-24 md:px-12 md:py-32"
+      className="mf-section relative overflow-x-clip bg-bg-charcoal text-bg-cream"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-35"
@@ -125,7 +127,7 @@ function PlanYourTable() {
       />
 
       <div
-        className={`relative mx-auto max-w-3xl ${
+        className={`relative mf-section-inner max-w-3xl ${
           dir === "rtl" ? "text-right" : "text-left"
         }`}
       >
@@ -133,7 +135,7 @@ function PlanYourTable() {
           initial={reduced ? false : { opacity: 0, y: 14 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-xs font-medium tracking-[0.22em] text-saffron uppercase sm:tracking-[0.28em]"
+          className="text-caption font-medium tracking-[0.22em] text-saffron uppercase"
         >
           {t.planCta.eyebrow}
         </motion.p>
@@ -141,7 +143,7 @@ function PlanYourTable() {
           initial={reduced ? false : { opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
           transition={{ delay: 0.06, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl"
+          className="mt-4 font-display"
         >
           {t.planCta.title}
         </motion.h2>

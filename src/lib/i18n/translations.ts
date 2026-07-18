@@ -162,6 +162,8 @@ export const dictionaries = {
       variant: "Size",
       viewDetails: "View full details",
       viewerHint: "Drag to rotate · scroll to zoom",
+      storyLabel: "From the pantry",
+      kitchenTip: "Kitchen note",
     },
     cart: {
       title: "Your basket",
@@ -704,6 +706,8 @@ export const dictionaries = {
       variant: "اندازه",
       viewDetails: "جزئیات کامل",
       viewerHint: "بکشید تا بچرخد · اسکرول برای زوم",
+      storyLabel: "از انبار خانه",
+      kitchenTip: "نکته آشپزخانه",
     },
     cart: {
       title: "سبد شما",

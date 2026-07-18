@@ -12,6 +12,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { useAdminStore } from "@/stores/adminStore";
 import { AnimatedSelect } from "@/components/ui/animated-select";
+import { cn } from "@/lib/utils";
 import { ProductCard } from "./ProductCard";
 import { ProductGridSkeleton } from "./ProductSkeleton";
 import { QuickViewModal } from "./QuickViewModal";
@@ -69,62 +70,70 @@ export function ShopCatalog() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6 md:px-8 md:pb-32 md:pt-32">
+    <div className="mf-page">
       <motion.header
         initial={reduced ? false : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className={dir === "rtl" ? "text-right" : "text-left"}
       >
-        <p className="text-xs font-medium tracking-[0.2em] text-saffron uppercase">
+        <p className="text-caption font-medium tracking-[0.2em] text-saffron uppercase">
           {t.brand}
         </p>
-        <h1 className="mt-2 font-display text-4xl text-bg-charcoal md:text-5xl">
+        <h1 className="mt-2 font-display text-bg-charcoal">
           {t.shop.title}
         </h1>
-        <p className="mt-3 max-w-xl text-base text-limoo/70">{t.shop.subtitle}</p>
+        <p className="mt-3 max-w-xl text-limoo/70">{t.shop.subtitle}</p>
       </motion.header>
 
       <div
-        className={`mt-10 flex flex-col gap-4 border-b border-border/40 pb-5 md:flex-row md:items-center md:justify-between ${
-          dir === "rtl" ? "md:flex-row-reverse" : ""
+        className={`mt-10 flex flex-col gap-4 border-b border-border/40 pb-5 lg:flex-row lg:items-center lg:justify-between ${
+          dir === "rtl" ? "lg:flex-row-reverse" : ""
         }`}
       >
-        <div
-          className={`flex flex-wrap gap-2 ${
-            dir === "rtl" ? "flex-row-reverse justify-end" : ""
-          }`}
-          role="tablist"
-          aria-label={t.shop.filterBy}
-        >
-          {SHOP_CATEGORIES.map((cat) => {
-            const active = category === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setParam("category", cat.id)}
-                className={`pressable relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-                  active
-                    ? "text-bg-charcoal"
-                    : "text-limoo/65 hover:text-bg-charcoal"
-                }`}
-              >
-                {active ? (
-                  <motion.span
-                    layoutId="shop-cat-pill"
-                    className="absolute inset-0 rounded-full bg-saffron/25"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                ) : null}
-                <span className="relative z-10">
-                  {locale === "fa" ? cat.fa : cat.en}
-                </span>
-              </button>
-            );
-          })}
+        <div className="min-w-0 flex-1 lg:min-w-0">
+          <div
+            className={cn(
+              "-mx-1 flex gap-1.5 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+              dir === "rtl" && "flex-row-reverse",
+            )}
+            role="tablist"
+            aria-label={t.shop.filterBy}
+          >
+            {SHOP_CATEGORIES.map((cat) => {
+              const active = category === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setParam("category", cat.id)}
+                  className={`pressable relative shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-xs transition-colors sm:min-h-[var(--touch)] sm:px-3.5 sm:text-sm ${
+                    active
+                      ? "text-bg-charcoal"
+                      : "text-limoo/65 hover:text-bg-charcoal active:text-bg-charcoal"
+                  }`}
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="shop-cat-pill"
+                      className="absolute inset-0 rounded-full bg-saffron/25"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  ) : null}
+                  <span className="relative z-10">
+                    {locale === "fa" ? cat.fa : cat.en}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {/* Swipe hint — mobile only */}
+          <div
+            className="mx-auto mt-2 h-0.5 w-10 rounded-full bg-limoo/25 lg:hidden"
+            aria-hidden
+          />
         </div>
 
         <AnimatedSelect
@@ -158,7 +167,7 @@ export function ShopCatalog() {
             {t.shop.empty}
           </p>
         ) : (
-          <div className="grid items-stretch gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-3 items-stretch gap-x-2 gap-y-4 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
             {list.map((product, i) => (
               <ProductCard
                 key={product.id}

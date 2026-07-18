@@ -72,3 +72,28 @@ export function dishForCategory(category: string, slug = ""): FoodDishId {
   }
   return "herbKitchen";
 }
+
+const ALL_DISHES: FoodDishId[] = [
+  "jeweledRice",
+  "ghormehSabzi",
+  "saffronChicken",
+  "herbKitchen",
+];
+
+/**
+ * Gallery for swipe UI — primary dish + two alternates.
+ * Uses product.images when provided; otherwise builds from food photography.
+ */
+export function getProductGallery(
+  category: string,
+  slug = "",
+  images?: string[] | null,
+): string[] {
+  if (images && images.length > 0) {
+    return images.filter(Boolean);
+  }
+  const primary = dishForCategory(category, slug);
+  const rest = ALL_DISHES.filter((d) => d !== primary);
+  return [FOOD_IMAGES[primary], FOOD_IMAGES[rest[0]!], FOOD_IMAGES[rest[1]!]];
+}
+

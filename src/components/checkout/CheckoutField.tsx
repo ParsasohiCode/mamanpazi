@@ -65,7 +65,7 @@ export function CheckoutField({
           dir={dir}
           aria-invalid={hasError}
           className={cn(
-            "h-11 w-full rounded-xl border bg-bg-cream px-3.5 pe-10 text-sm text-bg-charcoal outline-none transition-[border,box-shadow]",
+            "min-h-[var(--touch)] w-full rounded-xl border bg-bg-cream px-3.5 pe-10 text-base text-bg-charcoal outline-none transition-[border,box-shadow]",
             hasError
               ? "border-sumac focus:ring-2 focus:ring-sumac/30"
               : valid

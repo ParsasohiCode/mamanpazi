@@ -15,7 +15,7 @@ export function ServicesIntro() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden bg-bg-charcoal px-4 py-16 text-bg-cream sm:px-6 sm:py-24 md:px-12 md:py-32"
+      className="mf-section relative overflow-x-clip bg-bg-charcoal text-bg-cream"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-40"
@@ -31,7 +31,7 @@ export function ServicesIntro() {
       />
 
       <div
-        className={`relative mx-auto max-w-4xl ${
+        className={`relative mf-section-inner max-w-4xl ${
           dir === "rtl" ? "text-right" : "text-left"
         }`}
       >

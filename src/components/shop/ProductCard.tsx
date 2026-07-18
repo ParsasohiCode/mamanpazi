@@ -16,11 +16,11 @@ import { cn } from "@/lib/utils";
 type Props = {
   product: Product;
   index?: number;
-  /** Only true on the first catalog paint — avoids re-animating when Quick View opens. */
   reveal?: boolean;
   onQuickView: (product: Product) => void;
 };
 
+/** Shop grid card — first photo only; gallery lives on the product page. */
 export function ProductCard({
   product,
   index = 0,
@@ -41,26 +41,27 @@ export function ProductCard({
 
   return (
     <motion.article
-      initial={animateIn ? { opacity: 0, y: 20 } : false}
+      initial={animateIn ? { opacity: 0, y: 16 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        delay: animateIn ? Math.min(index * 0.035, 0.28) : 0,
-        duration: animateIn ? 0.45 : 0,
+        delay: animateIn ? Math.min(index * 0.03, 0.24) : 0,
+        duration: animateIn ? 0.4 : 0,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group flex h-full flex-col"
+      className="group/card flex h-full flex-col"
     >
       <div className="relative">
         <Link
           href={`/shop/${product.slug}`}
-          className="pressable block overflow-hidden rounded-2xl shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+          className="pressable block overflow-hidden rounded-xl shadow-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron sm:rounded-2xl"
         >
           <ProductVisual
             accent={product.accent}
             category={product.category}
             slug={product.slug}
             name={name}
-            className="aspect-[4/5] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+            className="aspect-square transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:aspect-[4/5] sm:group-hover/card:scale-[1.03]"
+            sizes="(max-width: 640px) 33vw, (max-width: 1024px) 40vw, 280px"
           />
         </Link>
 
@@ -82,15 +83,15 @@ export function ProductCard({
             );
           }}
           className={cn(
-            "pressable absolute top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-bg-cream/92 text-bg-charcoal shadow-warm backdrop-blur-sm",
-            dir === "rtl" ? "left-3" : "right-3",
+            "touch-exempt pressable absolute top-1 z-10 flex h-6 w-6 min-h-0 min-w-0 items-center justify-center rounded-full bg-bg-cream/90 text-bg-charcoal shadow-sm backdrop-blur-sm sm:top-2.5 sm:h-8 sm:w-8",
+            dir === "rtl" ? "left-1 sm:left-2.5" : "right-1 sm:right-2.5",
           )}
           aria-label={locale === "fa" ? "علاقه‌مندی" : "Favorite"}
         >
           <Heart
             className={cn(
-              "h-4 w-4",
-              fav ? "fill-sumac text-sumac" : "text-limoo/50",
+              "h-3 w-3 sm:h-3.5 sm:w-3.5",
+              fav ? "fill-sumac text-sumac" : "text-limoo/45",
             )}
             strokeWidth={1.75}
           />
@@ -103,62 +104,72 @@ export function ProductCard({
             e.stopPropagation();
             onQuickView(product);
           }}
-          className={[
-            "pressable absolute bottom-3 z-10 flex items-center gap-1.5 rounded-full bg-bg-cream/92 px-3 py-2 text-xs font-medium text-bg-charcoal shadow-warm backdrop-blur-sm",
-            "opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0",
-            "focus-visible:opacity-100 focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
-            dir === "rtl" ? "left-3" : "right-3",
-          ].join(" ")}
+          className={cn(
+            "touch-exempt pressable absolute bottom-2.5 z-20 hidden min-h-0 min-w-0 items-center gap-1 rounded-full bg-bg-cream/95 px-2.5 py-1.5 text-xs font-medium text-bg-charcoal shadow-warm backdrop-blur-sm sm:inline-flex",
+            "opacity-0 translate-y-1 pointer-events-none transition-all duration-200 ease-out",
+            "group-hover/card:pointer-events-auto group-hover/card:translate-y-0 group-hover/card:opacity-100",
+            "focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
+            dir === "rtl" ? "left-2.5" : "right-2.5",
+          )}
           aria-label={`${t.shop.quickView}: ${name}`}
         >
-          <Eye className="h-4 w-4" strokeWidth={1.75} />
-          <span className="hidden sm:inline">{t.shop.quickView}</span>
+          <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />
+          <span>{t.shop.quickView}</span>
         </button>
 
-        <div
-          className={`absolute top-3 z-10 flex flex-col gap-1.5 ${
-            dir === "rtl" ? "right-3 items-end" : "left-3 items-start"
-          }`}
-        >
-          {onSale ? (
-            <span className="rounded-full bg-persimmon px-2.5 py-1 text-[10px] font-semibold tracking-wide text-bg-cream uppercase">
-              {locale === "fa" ? "تخفیف" : "Sale"}
-            </span>
-          ) : null}
-          {!product.inStock ? (
-            <span className="rounded-full bg-bg-charcoal/85 px-2.5 py-1 text-[10px] tracking-wide text-bg-cream uppercase">
-              {t.shop.outOfStock}
-            </span>
-          ) : null}
-        </div>
+        {onSale || !product.inStock ? (
+          <div
+            className={cn(
+              "absolute top-1 z-10 flex flex-col gap-0.5 sm:top-2.5",
+              dir === "rtl"
+                ? "right-1 items-end sm:right-2.5"
+                : "left-1 items-start sm:left-2.5",
+            )}
+          >
+            {onSale ? (
+              <span className="rounded-full bg-persimmon px-1.5 py-0.5 text-[0.5rem] font-semibold tracking-wide text-bg-cream uppercase sm:px-2 sm:text-micro">
+                {locale === "fa" ? "تخفیف" : "Sale"}
+              </span>
+            ) : null}
+            {!product.inStock ? (
+              <span className="rounded-full bg-bg-charcoal/85 px-1.5 py-0.5 text-[0.5rem] tracking-wide text-bg-cream uppercase sm:px-2 sm:text-micro">
+                {t.shop.outOfStock}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       <div
-        className={`mt-4 flex flex-1 flex-col gap-2 ${
-          dir === "rtl" ? "text-right" : "text-left"
-        }`}
+        className={cn(
+          "mt-1.5 flex flex-1 flex-col gap-0.5 sm:mt-3 sm:gap-1",
+          dir === "rtl" ? "text-right" : "text-left",
+        )}
       >
         <Link
           href={`/shop/${product.slug}`}
-          className="font-display text-lg leading-snug text-bg-charcoal transition-colors hover:text-saffron sm:text-xl"
+          className="font-display text-[0.75rem] leading-tight text-bg-charcoal transition-colors hover:text-saffron sm:text-base lg:text-lg"
         >
           {name}
         </Link>
-        <p className="line-clamp-2 min-h-[2.5rem] text-sm leading-relaxed text-limoo/65">
+        <p className="line-clamp-2 hidden text-xs leading-relaxed text-limoo/65 sm:block">
           {short}
         </p>
         {product.rating ? (
           <RatingStars
             value={product.rating.average}
             count={product.rating.count}
-            className={dir === "rtl" ? "justify-end" : "justify-start"}
+            size="sm"
+            className={cn("hidden sm:flex", dir === "rtl" && "justify-end")}
           />
         ) : null}
-        <div className="mt-auto pt-1">
+
+        <div className="mt-auto pt-0.5">
           <ProductPrice
             price={product.price}
             compareAtPrice={product.compareAtPrice}
             locale={locale}
+            size="sm"
           />
         </div>
       </div>

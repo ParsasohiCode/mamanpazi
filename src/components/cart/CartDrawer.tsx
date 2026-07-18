@@ -14,6 +14,7 @@ import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { EmptyCartIllustration } from "./EmptyCartIllustration";
 import { ProductVisual } from "@/components/shop/ProductVisual";
 import { QuantityStepper } from "@/components/shop/QuantityStepper";
+import { cn } from "@/lib/utils";
 
 export function CartDrawer() {
   const { t, locale, dir } = useLanguage();
@@ -52,7 +53,8 @@ export function CartDrawer() {
     });
   }
 
-  const slideFrom = dir === "rtl" ? "-100%" : "100%";
+  /* Cart always slides from the right; burger menu owns the left. */
+  const slideFrom = "100%";
 
   return (
     <AnimatePresence>
@@ -81,14 +83,13 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={reduced ? { opacity: 0 } : { x: slideFrom }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className={`absolute top-0 flex h-full w-full max-w-md flex-col bg-bg-cream shadow-lift ${
-              dir === "rtl" ? "left-0" : "right-0"
-            }`}
+            className="absolute inset-y-0 right-0 flex h-full w-full max-w-md flex-col bg-bg-cream shadow-lift"
           >
             <div
-              className={`flex items-center justify-between border-b border-border/40 px-5 py-4 ${
-                dir === "rtl" ? "flex-row-reverse" : ""
-              }`}
+              className={cn(
+                "flex items-center justify-between border-b border-border/40 px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))]",
+                dir === "rtl" && "flex-row-reverse",
+              )}
             >
               <h2
                 id="cart-drawer-title"
@@ -99,7 +100,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={closeCart}
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
+                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-muted"
                 aria-label={t.common.close}
               >
                 <X className="h-4 w-4" />
@@ -119,7 +120,7 @@ export function CartDrawer() {
                   <Link
                     href="/shop"
                     onClick={closeCart}
-                    className="mt-2 rounded-full bg-bg-charcoal px-5 py-2.5 text-sm text-bg-cream"
+                    className="mt-2 inline-flex min-h-11 items-center rounded-full bg-bg-charcoal px-5 text-sm text-bg-cream"
                   >
                     {t.cart.browseShop}
                   </Link>
@@ -139,38 +140,49 @@ export function CartDrawer() {
                           exit={
                             reduced
                               ? { opacity: 0 }
-                              : { opacity: 0, x: dir === "rtl" ? -24 : 24, scale: 0.96 }
+                              : { opacity: 0, x: 24, scale: 0.96 }
                           }
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                          className={`flex gap-3 rounded-2xl border border-border/30 bg-bg-cream p-2 ${
-                            dir === "rtl" ? "flex-row-reverse" : ""
-                          }`}
+                          transition={{
+                            duration: 0.35,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className={cn(
+                            "flex gap-3 rounded-2xl border border-border/30 bg-bg-cream p-2",
+                            dir === "rtl" && "flex-row-reverse",
+                          )}
                         >
                           <ProductVisual
                             accent={item.accent ?? "#E2A227"}
                             category={item.category ?? ""}
                             slug={item.slug}
                             className="h-20 w-20 shrink-0 rounded-xl"
+                            sizes="80px"
                           />
                           <div
-                            className={`flex min-w-0 flex-1 flex-col ${
-                              dir === "rtl" ? "items-end text-right" : "text-left"
-                            }`}
+                            className={cn(
+                              "flex min-w-0 flex-1 flex-col",
+                              dir === "rtl"
+                                ? "items-end text-right"
+                                : "text-left",
+                            )}
                           >
                             <p className="truncate font-medium text-bg-charcoal">
                               {item.name[locale]}
                             </p>
                             {item.variant ? (
-                              <p className="text-xs text-limoo/55">{item.variant}</p>
+                              <p className="text-xs text-limoo/55">
+                                {item.variant}
+                              </p>
                             ) : null}
                             <p className="mt-0.5 text-sm tabular-nums text-limoo/80">
                               {formatPrice(item.price, locale)}
                             </p>
 
                             <div
-                              className={`mt-auto flex items-center gap-2 pt-2 ${
-                                dir === "rtl" ? "flex-row-reverse" : ""
-                              }`}
+                              className={cn(
+                                "mt-auto flex items-center gap-2 pt-2",
+                                dir === "rtl" && "flex-row-reverse",
+                              )}
                             >
                               <QuantityStepper
                                 value={item.quantity}
@@ -202,11 +214,12 @@ export function CartDrawer() {
             </div>
 
             {items.length > 0 ? (
-              <div className="border-t border-border/40 px-5 py-5">
+              <div className="safe-pb border-t border-border/40 px-5 py-5">
                 <div
-                  className={`mb-4 flex items-baseline justify-between ${
-                    dir === "rtl" ? "flex-row-reverse" : ""
-                  }`}
+                  className={cn(
+                    "mb-4 flex items-baseline justify-between",
+                    dir === "rtl" && "flex-row-reverse",
+                  )}
                 >
                   <span className="text-sm text-limoo/65">{t.cart.subtotal}</span>
                   <span className="font-display text-2xl tabular-nums text-bg-charcoal">
@@ -223,7 +236,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={closeCart}
-                  className="mt-2 w-full py-2 text-sm text-limoo/60 hover:text-bg-charcoal"
+                  className="mt-2 flex min-h-11 w-full items-center justify-center text-sm text-limoo/60 hover:text-bg-charcoal"
                 >
                   {t.cart.continueShopping}
                 </button>

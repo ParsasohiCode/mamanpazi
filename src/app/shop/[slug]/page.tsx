@@ -32,7 +32,7 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-8 md:pt-32">
+    <div className="mf-page max-lg:pt-[max(0.75rem,env(safe-area-inset-top))]">
       <ProductBackLink />
       <ProductDetailClient product={product} />
     </div>

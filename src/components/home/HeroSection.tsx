@@ -44,7 +44,7 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative h-[100svh] min-h-[520px] overflow-hidden md:h-[100dvh] md:min-h-[560px]"
+      className="relative min-h-[100svh] min-h-[32.5rem] overflow-x-clip lg:min-h-[100dvh]"
       aria-label={t.brand}
     >
       <motion.div
@@ -76,8 +76,12 @@ export function HeroSection() {
       />
 
       <motion.div
-        style={{ opacity: contentOpacity, y: contentY }}
-        className={`relative z-10 flex h-full flex-col justify-end px-4 pb-24 sm:px-6 sm:pb-28 md:px-12 md:pb-32 ${
+        style={{
+          opacity: contentOpacity,
+          y: contentY,
+          paddingInline: "var(--site-gutter)",
+        }}
+        className={`relative z-10 flex min-h-[inherit] flex-col justify-end pb-24 pt-site-header sm:pb-28 ${
           dir === "rtl" ? "items-end text-right" : "items-start text-left"
         }`}
       >
@@ -86,7 +90,8 @@ export function HeroSection() {
             initial={reduced ? false : { opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-4xl leading-[1.05] text-bg-cream sm:text-5xl md:text-7xl lg:text-8xl"
+            className="font-display leading-[1.05] text-bg-cream"
+            style={{ fontSize: "var(--text-display)" }}
           >
             {t.brand}
           </motion.p>
@@ -95,7 +100,8 @@ export function HeroSection() {
             initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.12, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 max-w-lg text-sm leading-relaxed text-bg-cream/80 sm:mt-5 sm:text-base md:text-lg lg:text-xl"
+            className="mt-4 max-w-lg leading-relaxed text-bg-cream/80"
+            style={{ fontSize: "var(--text-body)" }}
           >
             {t.tagline}
           </motion.p>
@@ -110,13 +116,13 @@ export function HeroSection() {
           >
             <Link
               href="/shop"
-              className="touch-manipulation inline-flex h-12 w-full items-center justify-center rounded-full bg-saffron px-7 text-sm font-medium text-bg-charcoal transition-colors duration-200 hover:bg-saffron/90 sm:w-auto"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-saffron px-7 text-sm font-medium text-bg-charcoal transition-colors duration-200 hover:bg-saffron/90 active:bg-saffron/80 sm:w-auto"
             >
               {t.hero.primaryCta}
             </Link>
             <Link
               href="/contact"
-              className="touch-manipulation inline-flex h-12 w-full items-center justify-center rounded-full border border-bg-cream/35 bg-bg-cream/10 px-7 text-sm font-medium text-bg-cream backdrop-blur-sm transition-colors duration-200 hover:bg-bg-cream/20 sm:w-auto"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-bg-cream/35 bg-bg-cream/10 px-7 text-sm font-medium text-bg-cream backdrop-blur-sm transition-colors duration-200 hover:bg-bg-cream/20 active:bg-bg-cream/25 sm:w-auto"
             >
               {t.hero.secondaryCta}
             </Link>

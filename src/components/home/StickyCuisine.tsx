@@ -28,7 +28,7 @@ export function StickyCuisine() {
     <div id="cuisine" className="scroll-mt-24 sm:scroll-mt-28">
       <section
         ref={introRef}
-        className="safe-px px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-28"
+        className="mf-section"
       >
         <div
           className={`mx-auto max-w-3xl ${
@@ -112,7 +112,7 @@ function StickyDishPanel({
   return (
     <section
       ref={ref}
-      className="sticky top-0 h-[100svh] min-h-[480px] overflow-hidden md:h-[100dvh] md:min-h-[520px]"
+      className="sticky top-0 min-h-[100svh] min-h-[30rem] overflow-x-clip lg:min-h-[100dvh]"
       style={{ zIndex: index + 1 }}
     >
       <motion.div

@@ -12,7 +12,7 @@ export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-8">
+        <div className="mf-page">
           <div className="mb-10 h-12 w-48 animate-pulse rounded bg-limoo/10" />
           <ProductGridSkeleton />
         </div>

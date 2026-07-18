@@ -48,6 +48,20 @@
     "rating": {
       "average": 4.6,
       "count": 7
+    },
+    "story": {
+      "hook": {
+        "en": "This is the saffron that makes the whole kitchen pause.",
+        "fa": "این زعفرانی است که کل آشپزخانه را لحظه‌ای ساکت می‌کند."
+      },
+      "body": {
+        "en": "Negin threads are the long, unbroken filaments — deep crimson with a honeyed edge. A pinch blooms into gold for polo, ghormeh, or a pot of tea that tastes like celebration.\n\nWe portion it the way home cooks do: enough for guests, never so much that the perfume turns bitter. Store cool and dark; bloom in warm water before it meets the rice.",
+        "fa": "رشته‌های نگین، بلند و پیوسته — قرمز عمیق با لبه‌ای عسلی. یک پنس، طلایی می‌شود برای پلو، قورمه‌سبزی، یا چایی که طعم جشن دارد.\n\nهمان‌طور که در خانه پیمانه می‌کنند: به اندازه مهمان، نه آن‌قدر که عطر تلخ شود. خنک و تاریک نگه دارید؛ قبل از برنج در آب گرم دم کنید."
+      },
+      "tip": {
+        "en": "Bloom 1/4 tsp in 2 tbsp warm water for 10 minutes — then fold into the pot, never the flame.",
+        "fa": "۱/۴ قاشق چای‌خوری را ۱۰ دقیقه در ۲ قاشق آب گرم دم کنید — بعد داخل قابلمه، نه روی شعله."
+      }
     }
   },
   {
@@ -89,6 +103,20 @@
     "rating": {
       "average": 4.7,
       "count": 35
+    },
+    "story": {
+      "hook": {
+        "en": "Everyday gold — the kind you reach for on a Tuesday.",
+        "fa": "طلای روزمره — همان که سه‌شنبه هم دستت می‌رود سراغش."
+      },
+      "body": {
+        "en": "Sargol is the bright tip of the stigma: clean color, gentle perfume, easy to portion for weeknight polo and morning tea. It is not lesser — it is the workhorse of a Persian pantry.\n\nKeep a small jar by the kettle. A few threads in hot water turn ordinary rice into something that smells like home before the lid even comes off.",
+        "fa": "سرگل نوک روشن کلاله است: رنگ تمیز، عطر ملایم، راحت برای پلو شبانه و چای صبح. کم‌ارزش نیست — اسب کاری انبار ایرانی است.\n\nیک شیشه کوچک کنار کتری بگذارید. چند رشته در آب داغ، برنج معمولی را قبل از برداشتن در، بوی خانه می‌کند."
+      },
+      "tip": {
+        "en": "For tea: 3–4 threads in the pot, steep 3 minutes, then pour. Soft, not loud.",
+        "fa": "برای چای: ۳–۴ رشته در قوری، ۳ دقیقه دم، بعد بریزید. نرم، نه بلند."
+      }
     }
   },
   {
@@ -136,6 +164,20 @@
     "rating": {
       "average": 4.1,
       "count": 17
+    },
+    "story": {
+      "hook": {
+        "en": "Grains that remember how to stand tall on the platter.",
+        "fa": "دانه‌هایی که بلدند روی سینی راست بایستند."
+      },
+      "body": {
+        "en": "Aged basmati has had time to dry and deepen — so each grain separates softly, with that nutty perfume jeweled rice is famous for. Ideal for kateh, tahchin, and Friday polo when the table is full.\n\nRinse until the water runs clearer, soak if you like extra length, and steam with patience. The reward is a mound that feels light under the spoon.",
+        "fa": "باسماتی کهنه وقت خشک‌شدن و عمق‌گرفتن داشته — پس هر دانه نرم جدا می‌شود، با عطر مغزدار پلو جواهری. مناسب کته، تهچین و پلو جمعه وقتی میز پر است.\n\nبشویید تا آب شفاف‌تر شود، اگر کشیده‌تر می‌خواهید خیس کنید، با حوصله بخار دهید. پاداش: تپه‌ای که زیر قاشق سبک است."
+      },
+      "tip": {
+        "en": "Soak 30 minutes, drain well, then steam — length and fluff without sticking.",
+        "fa": "۳۰ دقیقه خیس کنید، خوب آبکش کنید، بعد بخار — کشیده و پف‌دار بدون چسب."
+      }
     }
   },
   {
@@ -180,6 +222,20 @@
     "rating": {
       "average": 4.6,
       "count": 73
+    },
+    "story": {
+      "hook": {
+        "en": "Northern comfort — fluffy white rice that forgives a busy cook.",
+        "fa": "آرامش شمال — برنج سفید پف‌دار که آشپز شلوغ را می‌بخشد."
+      },
+      "body": {
+        "en": "Hashemi is the guest-table classic: fragrant, elongated, and steady in the steamer. It is the rice you serve when someone important is coming — and the rice you still cook when it is only you.\n\nA little oil or butter at the bottom builds a gentle tahdig. Keep the heat low after the boil; steam does the rest.",
+        "fa": "هاشمی کلاسیک سفره مهمانی است: معطر، کشیده، پایدار در بخارپز. برنجی که وقتی مهمان مهم می‌آید می‌پزید — و وقتی فقط خودتان هستید هم.\n\nکمی روغن یا کره ته قابلمه، تهدیگ ملایم می‌سازد. بعد از جوش حرارت را کم کنید؛ بخار کار را تمام می‌کند."
+      },
+      "tip": {
+        "en": "Salt the soaking water lightly — seasoning starts before the flame.",
+        "fa": "آب خیساندن را کمی نمک بزنید — طعم از قبل شعله شروع می‌شود."
+      }
     }
   },
   {
@@ -221,6 +277,20 @@
     "rating": {
       "average": 3.9,
       "count": 58
+    },
+    "story": {
+      "hook": {
+        "en": "That earthy tang you can smell before the lid lifts.",
+        "fa": "آن ترشی خاکی که قبل از برداشتن در هم به مشام می‌رسد."
+      },
+      "body": {
+        "en": "Sun-dried limes carry a fermented, citrus-earth perfume that defines khoresh-e ghormeh sabzi and many southern stews. Crack one, drop it in, and let it soften into the broth.\n\nWhole limoo also steep beautifully in black tea — a quiet, savory brightness that is not lemon, not vinegar, entirely itself.",
+        "fa": "لیموهای خشک‌شده در آفتاب عطر تخمیری و مرکباتی–خاکی دارند که قورمه‌سبزی و خیلی از خورش‌های جنوب را تعریف می‌کند. یکی را بشکنید، بیندازید، بگذارید در آب‌گوشت نرم شود.\n\nلیمو کامل در چای سیاه هم عالی دم می‌کشد — روشنی آرام و کمی شور که نه لیموست، نه سرکه، فقط خودش."
+      },
+      "tip": {
+        "en": "Pierce with a knife before adding — flavor opens faster without bitterness.",
+        "fa": "قبل از انداختن با چاقو سوراخ کنید — طعم زودتر باز می‌شود بدون تلخی."
+      }
     }
   },
   {
@@ -262,6 +332,20 @@
     "rating": {
       "average": 3.8,
       "count": 15
+    },
+    "story": {
+      "hook": {
+        "en": "The quiet perfume that means someone is cooking at home.",
+        "fa": "عطر آرامی که یعنی کسی در خانه دارد غذا می‌پزد."
+      },
+      "body": {
+        "en": "Cinnamon, rose, cardamom — advieh polo is the warm blend that rides on steam when rice is almost ready. A spoonful turns plain grains into Friday memory.\n\nSprinkle near the end of cooking so the florals stay bright. Too early and the heat dulls them; too late and they sit on top instead of marrying the rice.",
+        "fa": "دارچین، گل محمدی، هل — ادویه پلو ترکیبی گرم است که وقتی برنج تقریباً آماده است روی بخار سوار می‌شود. یک قاشق، دانه‌های ساده را خاطره جمعه می‌کند.\n\nنزدیک آخر بپاشید تا گل‌ها روشن بمانند. زود، حرارت کم‌رنگشان می‌کند؛ دیر، روی برنج می‌مانند به‌جای اینکه قاطی شوند."
+      },
+      "tip": {
+        "en": "1/2 tsp per cup of uncooked rice — fold gently after steaming.",
+        "fa": "۱/۲ قاشق چای‌خوری برای هر پیمانه برنج خام — بعد از بخار آرام هم بزنید."
+      }
     }
   },
   {
@@ -306,6 +390,20 @@
     "rating": {
       "average": 4.1,
       "count": 68
+    },
+    "story": {
+      "hook": {
+        "en": "Bright, lemony dust — keep it by the table, not buried in the cupboard.",
+        "fa": "پودر ترش و روشن — کنار میز نگه دارید، نه ته کابینت."
+      },
+      "body": {
+        "en": "Deep burgundy sumac finishes kabab, salad, and mast with a clean citrus snap. It is salt's playful cousin: you taste brightness before you taste heat.\n\nA pinch on warm bread with olive oil is enough of a snack. On grilled meat, it cuts through fat and makes every bite feel sharper, fresher.",
+        "fa": "سماق بورگوندی عمیق، کباب و سالاد و ماست را با تیزی مرکباتی تمیز تمام می‌کند. پسرخاله بازیگوش نمک است: روشنی را قبل از تندی می‌چشی.\n\nکمی روی نان گرم با روغن زیتون، خودش اسنک است. روی گوشت کبابی، چربی را می‌بُرد و هر لقمه را تیزتر و تازه‌تر می‌کند."
+      },
+      "tip": {
+        "en": "Add after cooking — heat softens sumac's sparkle.",
+        "fa": "بعد از پخت بزنید — حرارت درخشش سماق را کم می‌کند."
+      }
     }
   },
   {
@@ -347,6 +445,20 @@
     "rating": {
       "average": 4.5,
       "count": 75
+    },
+    "story": {
+      "hook": {
+        "en": "Crush between your fingers — the kitchen wakes up.",
+        "fa": "بین انگشتان خرد کنید — آشپزخانه بیدار می‌شود."
+      },
+      "body": {
+        "en": "Soft green leaves, carefully dried for mast-o-khiar, ash, and last-minute garnish. Dried mint is sweeter and rounder than fresh — it melts into yogurt and soups without turning bitter.\n\nKeep the jar sealed; mint fades fast in light and air. When the color dulls, it is time for a new pack.",
+        "fa": "برگ‌های سبز نرم، خشک‌شده با دقت برای ماست‌و‌خیار، آش و تزیین لحظه آخر. نعناع خشک شیرین‌تر و گردتر از تازه است — در ماست و سوپ حل می‌شود بدون تلخی.\n\nشیشه را بسته نگه دارید؛ نعناع در نور و هوا زود کم‌رنگ می‌شود. وقتی رنگ رفت، وقت بسته جدید است."
+      },
+      "tip": {
+        "en": "Rub mint in your palm before sprinkling — oils bloom on contact.",
+        "fa": "قبل از پاشیدن در کف دست بمالید — روغن‌ها با تماس بیدار می‌شوند."
+      }
     }
   },
   {
@@ -388,6 +500,20 @@
     "rating": {
       "average": 4,
       "count": 73
+    },
+    "story": {
+      "hook": {
+        "en": "Chewy, floral, made for tea at midnight — or a gift that says stay.",
+        "fa": "جویدنی و گل‌دار، برای چای نیمه‌شب — یا هدیه‌ای که می‌گوید بمان."
+      },
+      "body": {
+        "en": "Isfahani gaz studded with green pistachios: soft nougat, rose-honey perfume, and a gentle chew that slows the afternoon. Pack it for hosts, or keep it by the kettle for when the day softens.\n\nServe slightly cool so the pieces hold their shape. With black tea, the sweetness feels balanced, never loud.",
+        "fa": "گز اصفهانی با پسته سبز: نوقای نرم، عطر گل–عسل، جویدنی ملایم که عصر را آهسته می‌کند. برای میزبان ببرید، یا کنار کتری بگذارید وقتی روز نرم می‌شود.\n\nکمی خنک سرو کنید تا شکل بماند. با چای سیاه، شیرینی متعادل است، نه بلند."
+      },
+      "tip": {
+        "en": "Store airtight away from heat — humidity is gaz's only enemy.",
+        "fa": "در ظرف بسته دور از حرارت — رطوبت تنها دشمن گز است."
+      }
     }
   },
   {
@@ -432,6 +558,20 @@
     "rating": {
       "average": 4.3,
       "count": 61
+    },
+    "story": {
+      "hook": {
+        "en": "Wedding sweets for any Tuesday.",
+        "fa": "شیرینی عقد برای هر سه‌شنبه."
+      },
+      "body": {
+        "en": "Sugar-coated almonds kissed with saffron — festive enough for ceremonies, gentle enough for a quiet cup of tea. The crunch gives way to a soft nut, then a faint golden perfume.\n\nPour into a small bowl, not a bag on the table. Ritual makes even a snack feel like celebration.",
+        "fa": "بادام شکری با بوسه زعفران — به اندازه مراسم جشن، به اندازه یک فنجان چای آرام. تردی به مغز نرم می‌رسد، بعد عطر طلایی کم‌رنگ.\n\nدر کاسه کوچک بریزید، نه کیسه روی میز. آیین، حتی اسنک را جشن می‌کند."
+      },
+      "tip": {
+        "en": "Best with unsweetened tea — let the saffron sugar do the talking.",
+        "fa": "بهترین با چای بدون قند — بگذارید شکر زعفرانی حرف بزند."
+      }
     }
   },
   {
@@ -473,6 +613,20 @@
     "rating": {
       "average": 4.5,
       "count": 4
+    },
+    "story": {
+      "hook": {
+        "en": "Ruby berries — the jewel that makes the platter lean forward.",
+        "fa": "دانه‌های یاقوتی — جوهری که سینی را به جلو می‌کشد."
+      },
+      "body": {
+        "en": "Dried barberries are tart, bright, and essential for zereshk polo. Rinse well, then toast briefly in butter with a pinch of sugar until they plump and shine.\n\nScatter over saffron rice like embroidery. Guests always reach for the jeweled side first — that is the point.",
+        "fa": "زرشک خشک ترش، روشن و ضروری برای زرشک‌پلو است. خوب بشویید، بعد کوتاه در کره با کمی شکر تفت دهید تا باد کند و بدرخشد.\n\nروی برنج زعفرانی مثل سوزن‌دوزی بپاشید. مهمان‌ها همیشه طرف جواهری را اول برمی‌دارند — هدف همین است."
+      },
+      "tip": {
+        "en": "Sugar is not optional — it softens the tartness into jewel, not sour.",
+        "fa": "شکر اختیاری نیست — ترشی را به جواهر تبدیل می‌کند، نه ترشی خام."
+      }
     }
   },
   {
@@ -514,6 +668,20 @@
     "rating": {
       "average": 4.7,
       "count": 24
+    },
+    "story": {
+      "hook": {
+        "en": "A spoonful that turns pudding into memory.",
+        "fa": "یک قاشق که فرنی را خاطره می‌کند."
+      },
+      "body": {
+        "en": "Soft, clean rosewater for sholeh zard, sweets, and sharbat. Floral without soapiness — the kind that smells like a garden after rain, not a perfume counter.\n\nAdd at the end of cooking so the aroma stays bright. A little goes far; you want a whisper, not a bouquet in the bowl.",
+        "fa": "گلاب نرم و تمیز برای شله‌زرد، شیرینی و شربت. گل‌دار بدون صابونی بودن — بوی باغ بعد از باران، نه پیشخوان عطر.\n\nآخر پخت اضافه کنید تا عطر روشن بماند. کم کافی است؛ نجوا می‌خواهید، نه دسته گل در کاسه."
+      },
+      "tip": {
+        "en": "Chill sharbat with rosewater overnight — flavor blooms cold.",
+        "fa": "شربت گلاب را یک شب در یخچال بگذارید — طعم در سرما باز می‌شود."
+      }
     }
   }
 ]

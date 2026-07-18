@@ -2,7 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import {
+  Home,
+  ShoppingBag,
+  Info,
+  Mail,
+  User,
+  Wheat,
+  Flower2,
+  Leaf,
+  CakeSlice,
+  Menu,
+  X,
+} from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -19,19 +31,24 @@ import { cn } from "@/lib/utils";
 import { HeaderNav } from "./HeaderNav";
 
 const MOBILE_LINKS = [
-  { href: "/", key: "home" as const },
-  { href: "/shop", key: "shop" as const },
-  { href: "/about", key: "about" as const },
-  { href: "/contact", key: "contact" as const },
-  { href: "/account", key: "account" as const },
+  { href: "/", key: "home" as const, Icon: Home },
+  { href: "/shop", key: "shop" as const, Icon: ShoppingBag },
+  { href: "/about", key: "about" as const, Icon: Info },
+  { href: "/contact", key: "contact" as const, Icon: Mail },
+  { href: "/account", key: "account" as const, Icon: User },
 ];
 
 const MOBILE_SHOP = [
-  { href: "/shop?category=rice", en: "Rice & grains", fa: "برنج و غلات" },
-  { href: "/shop?category=saffron", en: "Saffron", fa: "زعفران" },
-  { href: "/shop?category=spices", en: "Spices & herbs", fa: "ادویه و گیاهان" },
-  { href: "/shop?category=sweets", en: "Homemade table", fa: "سفره خونگی" },
+  { href: "/shop?category=rice", en: "Rice & grains", fa: "برنج و غلات", Icon: Wheat },
+  { href: "/shop?category=saffron", en: "Saffron", fa: "زعفران", Icon: Flower2 },
+  { href: "/shop?category=spices", en: "Spices & herbs", fa: "ادویه و گیاهان", Icon: Leaf },
+  { href: "/shop?category=sweets", en: "Homemade table", fa: "سفره خونگی", Icon: CakeSlice },
 ];
+
+/** Product detail URLs: /shop/some-slug (not /shop itself). */
+function isProductPage(pathname: string) {
+  return /^\/shop\/[^/]+/.test(pathname);
+}
 
 export function Header() {
   const { t, locale, toggleLocale, dir } = useLanguage();
@@ -48,6 +65,8 @@ export function Header() {
   const reduced = usePrefersReducedMotion();
   const { scrollY } = useScroll();
 
+  const hideMobileChrome = isProductPage(pathname);
+
   if (pathname !== menuPath) {
     setMenuPath(pathname);
     if (mobileOpen) setMobileOpen(false);
@@ -60,20 +79,24 @@ export function Header() {
   useLockBodyScroll(mobileOpen);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+    <header
+      className={cn(
+        "pointer-events-none fixed inset-x-0 top-0 z-50",
+        hideMobileChrome && "max-lg:hidden",
+      )}
+    >
       <div
         className={cn(
-          "safe-px px-3 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4",
+          "safe-px px-2 pt-[max(0.35rem,env(safe-area-inset-top))] sm:px-3 lg:px-4",
           "transition-[padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
         )}
       >
-        {/* Single floating liquid-glass capsule — original look */}
         <div
           className={cn(
-            "iphone-tint pointer-events-auto relative mx-auto max-w-6xl overflow-visible",
-            "rounded-[1.35rem] sm:rounded-[1.6rem]",
+            "iphone-tint pointer-events-auto relative mx-auto w-full max-w-[var(--site-max)] overflow-visible",
+            "rounded-2xl sm:rounded-[1.35rem]",
             "transition-[background,box-shadow,border-radius] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            scrolled && "iphone-tint-scrolled rounded-2xl sm:rounded-[1.35rem]",
+            scrolled && "iphone-tint-scrolled",
           )}
         >
           <div
@@ -89,58 +112,51 @@ export function Header() {
             aria-hidden
           />
 
-          <div
-            className={cn(
-              "relative flex items-center justify-between gap-2 px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 md:px-4",
-            )}
-            dir={dir}
-          >
-            {/* Mobile: menu + brand */}
-            <div className="flex min-w-0 flex-1 items-center gap-1.5 md:hidden">
+          <div className="relative flex items-center justify-between gap-1.5 px-2 py-1 sm:gap-2 sm:px-2.5 sm:py-1.5 lg:px-3 lg:py-2">
+            {/* Mobile: burger (left) + brand */}
+            <div className="flex min-w-0 flex-1 items-center gap-1 lg:hidden">
               <button
                 type="button"
-                className="pressable iphone-tint-chip touch-manipulation flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-bg-charcoal"
+                className="pressable flex h-9 w-9 shrink-0 items-center justify-center text-bg-charcoal"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav"
                 aria-label={mobileOpen ? t.common.close : t.common.menu}
                 onClick={() => setMobileOpen((v) => !v)}
               >
                 {mobileOpen ? (
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" strokeWidth={1.75} />
                 ) : (
-                  <Menu className="h-4 w-4" />
+                  <Menu className="h-4 w-4" strokeWidth={1.75} />
                 )}
               </button>
               <Link
                 href="/"
-                className="font-display truncate text-lg text-bg-charcoal sm:text-xl"
+                className="font-display truncate text-base text-bg-charcoal sm:text-lg"
               >
                 {t.brand}
               </Link>
             </div>
 
             {/* Desktop: brand + nav */}
-            <div className="hidden min-w-0 flex-1 items-center gap-3 lg:gap-5 md:flex">
+            <div
+              className="hidden min-w-0 flex-1 items-center gap-3 lg:flex lg:gap-4"
+              dir={dir}
+            >
               <Link
                 href="/"
-                className="font-display shrink-0 text-xl text-bg-charcoal lg:text-2xl"
+                className="font-display shrink-0 text-lg text-bg-charcoal lg:text-xl"
               >
                 {t.brand}
               </Link>
               <HeaderNav />
             </div>
 
-            {/* Lang + cart — separate controls */}
-            <div
-              className={cn(
-                "flex shrink-0 items-center gap-2",
-                dir === "rtl" && "flex-row-reverse",
-              )}
-            >
+            {/* Cart (right) — mobile + desktop; lang desktop only */}
+            <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={toggleLocale}
-                className="pressable iphone-tint-chip touch-manipulation rounded-full px-3.5 py-2.5 text-xs font-medium text-limoo transition-colors hover:bg-white/35"
+                className="pressable hidden rounded-full px-3 py-1.5 text-xs font-medium text-limoo transition-colors hover:bg-white/35 lg:inline-flex"
                 aria-label={t.common.language}
               >
                 {locale === "en" ? "فا" : "EN"}
@@ -152,7 +168,7 @@ export function Header() {
                   setMobileOpen(false);
                   openCart();
                 }}
-                className="pressable iphone-tint-chip touch-manipulation relative flex h-11 w-11 items-center justify-center rounded-full text-bg-charcoal transition-colors hover:bg-white/35"
+                className="pressable relative flex h-9 w-9 items-center justify-center rounded-full text-bg-charcoal transition-colors hover:bg-white/35"
                 aria-label={t.nav.cart}
                 id="cart-icon"
               >
@@ -164,65 +180,104 @@ export function Header() {
         </div>
       </div>
 
+      {/* Burger sidebar — full-height drawer from the left (cart-style) */}
       <AnimatePresence>
         {mobileOpen ? (
-          <motion.nav
-            id="mobile-nav"
-            className="iphone-tint pointer-events-auto fixed inset-x-3 z-50 max-h-[min(80dvh,32rem)] overflow-y-auto rounded-2xl sm:inset-x-4 md:hidden"
-            style={{
-              top: "calc(4.25rem + env(safe-area-inset-top, 0px))",
-            }}
-            initial={
-              reduced ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.98 }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={
-              reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }
-            }
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            aria-label="Mobile"
+          <motion.div
+            className="pointer-events-auto fixed inset-0 z-[60] lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0.1 : 0.22 }}
           >
-            <ul className="relative flex flex-col p-2">
-              {MOBILE_LINKS.map((link) => {
-                const active =
-                  link.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(link.href);
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className={cn(
-                        "touch-manipulation block rounded-xl px-4 py-3.5 text-base active:bg-white/20",
-                        active
-                          ? "bg-saffron/25 text-bg-charcoal"
-                          : "text-limoo/85",
-                        dir === "rtl" && "text-right",
-                      )}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {t.nav[link.key]}
-                    </Link>
-                  </li>
-                );
-              })}
-              <li className="mx-3 my-2 border-t border-limoo/15" />
-              {MOBILE_SHOP.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "touch-manipulation block rounded-xl px-4 py-2.5 text-sm text-limoo/80 active:bg-white/20",
-                      dir === "rtl" && "text-right",
-                    )}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {locale === "fa" ? item.fa : item.en}
-                  </Link>
+            <button
+              type="button"
+              className="absolute inset-0 bg-bg-charcoal/40 backdrop-blur-[2px]"
+              aria-label={t.common.close}
+              onClick={() => setMobileOpen(false)}
+            />
+
+            <motion.nav
+              id="mobile-nav"
+              data-lenis-prevent
+              className="absolute inset-y-0 left-0 flex h-full w-full max-w-md flex-col bg-bg-cream shadow-lift"
+              initial={reduced ? { x: 0 } : { x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={reduced ? { opacity: 0 } : { x: "-100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 34 }}
+              aria-label="Mobile"
+            >
+              <div className="flex items-center justify-between border-b border-border/40 px-4 py-3.5 pt-[max(0.75rem,env(safe-area-inset-top))]">
+                <p className="font-display text-xl text-bg-charcoal">{t.brand}</p>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
+                  aria-label={t.common.close}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <ul className="flex-1 space-y-0.5 overflow-y-auto px-3 py-3">
+                {MOBILE_LINKS.map((link) => {
+                  const active =
+                    link.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(link.href);
+                  const Icon = link.Icon;
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className={cn(
+                          "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm active:bg-muted",
+                          active
+                            ? "bg-saffron/25 text-bg-charcoal"
+                            : "text-limoo/85",
+                          dir === "rtl" && "flex-row-reverse text-right",
+                        )}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        <Icon
+                          className="h-4 w-4 shrink-0 opacity-80"
+                          strokeWidth={1.75}
+                        />
+                        <span>{t.nav[link.key]}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+
+                <li className="mx-2 my-2 border-t border-border/40" />
+                <li className="px-3 pb-1 text-[0.65rem] font-medium tracking-wide text-limoo/45 uppercase">
+                  {t.nav.shop}
                 </li>
-              ))}
-            </ul>
-          </motion.nav>
+
+                {MOBILE_SHOP.map((item) => {
+                  const Icon = item.Icon;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={cn(
+                          "flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm text-limoo/75 active:bg-muted",
+                          dir === "rtl" && "flex-row-reverse text-right",
+                        )}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        <Icon
+                          className="h-4 w-4 shrink-0 opacity-70"
+                          strokeWidth={1.75}
+                        />
+                        <span>{locale === "fa" ? item.fa : item.en}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </motion.nav>
+          </motion.div>
         ) : null}
       </AnimatePresence>
     </header>
@@ -236,7 +291,7 @@ function AnimateCartBadge({ count }: { count: number }) {
       key={count}
       initial={{ scale: 0.5, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      className="absolute -top-0.5 -end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-sumac px-1 text-[10px] font-semibold text-bg-cream tabular-nums"
+      className="absolute -top-0.5 -end-0.5 touch-exempt flex h-4 min-w-4 items-center justify-center rounded-full bg-sumac px-1 text-micro font-semibold text-bg-cream tabular-nums"
     >
       {count}
     </motion.span>

@@ -67,7 +67,7 @@ export function AccountPageContent() {
 
   if (!hydrated) {
     return (
-      <div className="mx-auto max-w-6xl px-4 pb-28 pt-28 md:px-8 md:pt-32">
+      <div className="mf-page">
         <div className="h-10 w-48 animate-pulse rounded bg-limoo/10" />
         <div className="mt-10 grid gap-8 md:grid-cols-[16rem_1fr]">
           <div className="h-80 animate-pulse rounded-2xl bg-limoo/8" />
@@ -131,7 +131,7 @@ export function AccountPageContent() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-28 pt-28 sm:px-6 md:px-8 md:pb-32 md:pt-32">
+    <div className="mf-page">
       <header className={dir === "rtl" ? "text-right" : "text-left"}>
         <p className="text-xs font-medium tracking-[0.2em] text-saffron uppercase">
           {t.brand}

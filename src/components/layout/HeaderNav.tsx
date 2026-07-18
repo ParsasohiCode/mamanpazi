@@ -143,7 +143,7 @@ export function HeaderNav() {
           <NavigationMenuContent>
             <ul
               className={cn(
-                "grid gap-2 bg-bg-cream p-2 md:w-[480px] lg:w-[560px] lg:grid-cols-[0.9fr_1fr]",
+                "grid w-full max-w-[min(100vw-2rem,35rem)] gap-2 bg-bg-cream p-2 lg:max-w-[35rem] lg:grid-cols-[0.9fr_1fr]",
                 dir === "rtl" && "text-right [direction:rtl]",
               )}
             >
@@ -152,7 +152,7 @@ export function HeaderNav() {
                   <Link
                     href="/shop"
                     onClick={() => setMenuValue("")}
-                    className="pressable relative flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-xl bg-bg-cream p-5 no-underline outline-none"
+                    className="pressable relative flex h-full min-h-[13.75rem] flex-col justify-end overflow-x-clip rounded-xl bg-bg-cream p-5 no-underline outline-none"
                   >
                     <Image
                       src={FOOD_IMAGES.jeweledRice}

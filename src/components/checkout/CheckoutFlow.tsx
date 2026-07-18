@@ -109,7 +109,7 @@ export function CheckoutFlow() {
 
   if (!ready) {
     return (
-      <div className="mx-auto max-w-6xl px-6 py-32">
+      <div className="mf-page py-32">
         <div className="h-10 w-48 animate-pulse rounded bg-limoo/10" />
       </div>
     );
@@ -118,7 +118,7 @@ export function CheckoutFlow() {
   // Success step
   if (step >= 3 && lastOrder) {
     return (
-      <div className="mx-auto max-w-xl px-6 pb-24 pt-28 md:px-8 md:pt-32">
+      <div className="mf-container-narrow pt-site-header pb-[clamp(4rem,8vw,8rem)]">
         <CheckoutProgress current={3} />
         <div className="mt-10">
           <SuccessScreen
@@ -134,14 +134,14 @@ export function CheckoutFlow() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-lg px-6 py-32 text-center">
-        <h1 className="font-display text-3xl text-bg-charcoal">
+      <div className="mf-container-narrow py-32 text-center">
+        <h1 className="font-display text-bg-charcoal">
           {t.cart.emptyTitle}
         </h1>
         <p className="mt-3 text-limoo/65">{t.checkout.emptyCart}</p>
         <Link
           href="/shop"
-          className="mt-8 inline-flex h-11 items-center rounded-full bg-bg-charcoal px-6 text-sm text-bg-cream"
+          className="mt-8 inline-flex min-h-[var(--touch)] items-center rounded-full bg-bg-charcoal px-6 text-sm text-bg-cream"
         >
           {t.cart.browseShop}
         </Link>
@@ -150,7 +150,7 @@ export function CheckoutFlow() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-8 md:pt-32">
+    <div className="mf-page">
       <header className={dir === "rtl" ? "text-right" : "text-left"}>
         <h1 className="font-display text-4xl text-bg-charcoal md:text-5xl">
           {t.checkout.title}

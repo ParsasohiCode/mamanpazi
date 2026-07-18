@@ -143,7 +143,7 @@ export function QuickViewModal({ product, onClose }: Props) {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[11px] tracking-[0.18em] text-saffron uppercase">
+                  <p className="text-micro tracking-[0.18em] text-saffron uppercase">
                     {product.category}
                   </p>
                   <h2

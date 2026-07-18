@@ -64,7 +64,7 @@ export function VariantPicker({
               <span className="flex flex-col items-center leading-tight">
                 <span>{v.label}</span>
                 {unavailable ? (
-                  <span className="mt-0.5 text-[10px] font-medium tracking-wide no-underline uppercase text-sumac/70">
+                  <span className="mt-0.5 text-micro font-medium tracking-wide no-underline uppercase text-sumac/70">
                     {locale === "fa" ? "ناموجود" : "Sold out"}
                   </span>
                 ) : null}

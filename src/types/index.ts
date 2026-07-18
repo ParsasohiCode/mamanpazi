@@ -21,6 +21,13 @@ export type ProductVariant = {
   inStock: boolean;
 };
 
+/** Long-form PDP copy — hook pulls the eye; body keeps reading; tip rewards attention. */
+export type ProductStory = {
+  hook: LocaleString;
+  body: LocaleString;
+  tip: LocaleString;
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -32,9 +39,13 @@ export type Product = {
   compareAtPrice?: number;
   currency: string;
   image: string;
+  /** Optional extra photos for swipe gallery (falls back to food photography). */
+  images?: string[];
   accent: string;
   short: LocaleString;
   description: LocaleString;
+  /** Rich description between add-to-cart and reviews. */
+  story?: ProductStory;
   variants: ProductVariant[];
   featured?: boolean;
   /** True if at least one variant is in stock. */

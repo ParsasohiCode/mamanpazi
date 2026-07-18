@@ -27,9 +27,9 @@ export function Occasions() {
   return (
     <section
       ref={ref}
-      className="safe-px px-4 py-16 sm:px-6 sm:py-24 md:px-12 md:py-32"
+      className="mf-section"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mf-section-inner">
         <div className={dir === "rtl" ? "text-right" : "text-left"}>
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 14 }}

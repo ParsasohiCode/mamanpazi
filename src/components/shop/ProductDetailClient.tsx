@@ -14,7 +14,8 @@ import {
   getDefaultVariant,
   getProductVariants,
 } from "@/lib/variants";
-import { ProductViewer } from "@/components/three/product/ProductViewer";
+import { ProductDescription } from "./ProductDescription";
+import { ProductImageCarousel } from "./ProductImageCarousel";
 import { ProductPrice } from "./ProductPrice";
 import { ProductReviews } from "./ProductReviews";
 import { QuantityStepper } from "./QuantityStepper";
@@ -95,14 +96,16 @@ export function ProductDetailClient({ product }: { product: Product }) {
           initial={reduced ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="aspect-square overflow-hidden rounded-3xl shadow-warm ring-1 ring-border/30"
+          className="aspect-square overflow-hidden rounded-2xl shadow-warm ring-1 ring-border/30 sm:rounded-3xl"
         >
-          <ProductViewer
+          <ProductImageCarousel
+            accent={liveProduct.accent}
             category={liveProduct.category}
             slug={liveProduct.slug}
-            accent={liveProduct.accent}
+            images={liveProduct.images}
             name={liveProduct.name[locale]}
             className="h-full w-full"
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
         </motion.div>
 
@@ -112,7 +115,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className={dir === "rtl" ? "text-right" : "text-left"}
         >
-          <p className="text-[11px] tracking-[0.18em] text-saffron uppercase">
+          <p className="text-micro tracking-[0.18em] text-saffron uppercase">
             {liveProduct.category}
           </p>
           <h1 className="mt-2 font-display text-4xl text-bg-charcoal md:text-5xl">
@@ -128,8 +131,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
               />
             </div>
           ) : null}
-          <p className="mt-4 text-base leading-relaxed text-limoo/75">
-            {liveProduct.description[locale]}
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-limoo/75 text-pretty sm:text-base">
+            {liveProduct.short[locale]}
           </p>
 
           <ProductPrice
@@ -173,6 +176,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </motion.div>
       </div>
 
+      <ProductDescription product={liveProduct} />
       <ProductReviews product={liveProduct} />
     </>
   );

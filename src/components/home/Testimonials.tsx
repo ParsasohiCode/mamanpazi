@@ -37,9 +37,9 @@ export function Testimonials() {
   return (
     <section
       ref={ref}
-      className="px-4 py-16 sm:px-6 sm:py-24 md:px-12 md:py-32"
+      className="mf-section"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mf-section-inner">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}

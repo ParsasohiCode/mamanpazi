@@ -53,7 +53,11 @@ export function AboutPageContent() {
     <div>
       <section
         ref={heroRef}
-        className="relative flex min-h-[88dvh] items-end overflow-hidden px-6 pb-20 pt-32 md:px-12 md:pb-28"
+        className="relative flex min-h-[88dvh] items-end overflow-x-clip pt-site-header"
+        style={{
+          paddingInline: "var(--site-gutter)",
+          paddingBottom: "clamp(3rem, 8vw, 5rem)",
+        }}
       >
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}

@@ -16,11 +16,11 @@ export function HowItWorks() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden bg-bg-charcoal text-bg-cream"
+      className="relative overflow-x-clip bg-bg-charcoal text-bg-cream"
     >
-      <div className="grid md:grid-cols-2">
+      <div className="grid lg:grid-cols-2">
         <motion.div
-          className="relative min-h-[240px] sm:min-h-[320px] md:min-h-full"
+          className="relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-full"
           initial={reduced ? false : { opacity: 0 }}
           animate={inView ? { opacity: 1 } : undefined}
           transition={{ duration: 0.8 }}
@@ -30,13 +30,16 @@ export function HowItWorks() {
             alt=""
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             loading="lazy"
           />
           <div className="absolute inset-0 bg-bg-charcoal/25" aria-hidden />
         </motion.div>
 
-        <div className="relative px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-28">
+        <div
+          className="relative py-[clamp(3rem,8vw,5rem)]"
+          style={{ paddingInline: "var(--site-gutter)" }}
+        >
           <div
             className="pointer-events-none absolute inset-0 opacity-30"
             style={{
