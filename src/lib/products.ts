@@ -72,9 +72,8 @@ export function filterAndSortProducts(opts: {
 }
 
 export function formatPrice(price: number, locale: "en" | "fa" = "en") {
-  return new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-CA", {
-    style: "currency",
-    currency: "CAD",
+  const amount = new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-CA", {
     maximumFractionDigits: 0,
   }).format(price);
+  return `$${amount}`;
 }

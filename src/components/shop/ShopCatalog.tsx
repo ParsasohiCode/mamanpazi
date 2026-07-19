@@ -163,7 +163,7 @@ export function ShopCatalog() {
             {t.shop.empty}
           </p>
         ) : (
-          <div className="grid grid-cols-3 items-stretch gap-x-2 gap-y-4 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
             {list.map((product, i) => (
               <ProductCard
                 key={product.id}
