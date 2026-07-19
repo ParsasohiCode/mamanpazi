@@ -40,21 +40,41 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const logout = useAdminAuthStore((s) => s.logout);
 
   return (
-    <div className="min-h-dvh bg-[linear-gradient(160deg,#efe4d1_0%,#F1E6D3_45%,#e8dcc8_100%)]">
+    <div className="relative min-h-dvh overflow-x-clip">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(165deg, color-mix(in srgb, var(--peach) 48%, white) 0%, var(--bg-cream) 42%, color-mix(in srgb, var(--apricot) 14%, var(--bg-cream)) 100%)",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-45"
+        style={{
+          background:
+            "radial-gradient(ellipse at 88% 6%, color-mix(in srgb, var(--saffron) 18%, transparent), transparent 42%), radial-gradient(ellipse at 12% 70%, color-mix(in srgb, var(--peach) 40%, transparent), transparent 48%)",
+        }}
+        aria-hidden
+      />
+
       <div
         className={cn(
-          "mx-auto flex min-h-dvh max-w-[1440px]",
+          "relative mx-auto flex min-h-dvh max-w-[1440px]",
           dir === "rtl" ? "flex-row-reverse" : "flex-row",
         )}
       >
         <aside
           className={cn(
-            "sticky top-0 z-20 flex h-dvh w-[216px] shrink-0 flex-col bg-bg-charcoal text-bg-cream shadow-lift md:w-[248px]",
+            "sticky top-0 z-20 flex h-dvh w-[216px] shrink-0 flex-col text-bg-cream shadow-lift md:w-[248px]",
+            "bg-[linear-gradient(180deg,color-mix(in_srgb,var(--bg-charcoal)_94%,var(--sumac))_0%,var(--bg-charcoal)_55%,color-mix(in_srgb,var(--bg-charcoal)_90%,var(--limoo))_100%)]",
           )}
         >
           <div className="border-b border-white/10 px-5 py-5">
-            <p className="font-display text-xl tracking-tight">{t.brand}</p>
-            <p className="mt-1 text-micro tracking-[0.18em] text-saffron uppercase">
+            <p className="font-display text-xl tracking-tight text-saffron">
+              {t.brand}
+            </p>
+            <p className="mt-1 text-[0.65rem] font-medium tracking-[0.18em] text-peach/80 uppercase">
               {t.admin.shell}
             </p>
           </div>
@@ -73,7 +93,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors",
                     dir === "rtl" && "flex-row-reverse",
                     active
-                      ? "bg-saffron text-bg-charcoal shadow-warm"
+                      ? "bg-saffron text-bg-charcoal shadow-[0_8px_20px_-8px_color-mix(in_srgb,var(--saffron)_55%,transparent)]"
                       : "text-bg-cream/70 hover:bg-white/8 hover:text-bg-cream",
                   )}
                 >
@@ -88,7 +108,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {user ? (
               <div
                 className={cn(
-                  "mb-2 rounded-xl bg-white/5 px-3 py-2.5",
+                  "mb-2 rounded-xl border border-white/8 bg-white/5 px-3 py-2.5",
                   dir === "rtl" ? "text-right" : "text-left",
                 )}
               >
@@ -143,7 +163,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <header
             className={cn(
-              "sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-border/30 bg-bg-cream/85 px-5 py-3 shadow-warm backdrop-blur-md md:px-8",
+              "sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[color-mix(in_srgb,var(--bg-cream)_82%,white)] px-5 py-3 shadow-[0_8px_24px_-14px_color-mix(in_srgb,var(--limoo)_16%,transparent)] backdrop-blur-md md:px-8",
               dir === "rtl" && "flex-row-reverse",
             )}
           >
@@ -151,7 +171,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <Button
               variant="outline"
               size="sm"
-              className="shrink-0 shadow-warm"
+              className="shrink-0 border-limoo/15 bg-peach/25 shadow-warm hover:bg-peach/45"
               onClick={() => {
                 resetToSeed();
                 notify("success", t.admin.resetDone);

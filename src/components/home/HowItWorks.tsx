@@ -2,10 +2,15 @@
 
 import { BrandImage } from "@/components/ui/BrandImage";
 import { motion, useInView } from "framer-motion";
+import { Package, ShoppingBag, Truck } from "lucide-react";
 import { useRef } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { FOOD_IMAGES } from "@/lib/foodImages";
+import { AnimatedComfortIcon } from "./AnimatedComfortIcon";
+import { cn } from "@/lib/utils";
+
+const STEP_ICONS = [ShoppingBag, Package, Truck] as const;
 
 export function HowItWorks() {
   const { t, dir } = useLanguage();
@@ -16,16 +21,16 @@ export function HowItWorks() {
   return (
     <section
       ref={ref}
-      className="relative overflow-x-clip bg-bg-charcoal text-bg-cream"
+      className="relative overflow-x-clip bg-[color-mix(in_srgb,var(--peach)_22%,var(--bg-cream))]"
     >
       <div className="grid lg:grid-cols-2">
         <motion.div
-          className="relative min-h-[15rem] sm:min-h-[20rem] lg:min-h-full"
+          className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-full"
           initial={reduced ? false : { opacity: 0 }}
           animate={inView ? { opacity: 1 } : undefined}
           transition={{ duration: 0.8 }}
         >
-                <BrandImage
+          <BrandImage
             src={FOOD_IMAGES.ghormehSabzi}
             alt=""
             fill
@@ -33,59 +38,69 @@ export function HowItWorks() {
             sizes="(min-width: 1024px) 50vw, 100vw"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-bg-charcoal/25" aria-hidden />
-        </motion.div>
-
-        <div
-          className="relative py-[clamp(3rem,8vw,5rem)]"
-          style={{ paddingInline: "var(--site-gutter)" }}
-        >
           <div
-            className="pointer-events-none absolute inset-0 opacity-30"
+            className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--saffron) 45%, transparent), transparent 55%)",
+                "linear-gradient(to top, color-mix(in srgb, var(--bg-charcoal) 35%, transparent), transparent 55%)",
             }}
             aria-hidden
           />
+        </motion.div>
+
+        <div
+          className="relative mx-auto w-full max-w-[var(--site-max)] py-9 sm:py-[clamp(2.75rem,7vw,4.5rem)] lg:max-w-none"
+          style={{ paddingInline: "var(--site-gutter)" }}
+        >
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 24 }}
+            initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative ${dir === "rtl" ? "text-right" : "text-left"}`}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className={dir === "rtl" ? "text-right" : "text-left"}
           >
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl">
+            <h2 className="font-display text-[1.65rem] leading-tight text-bg-charcoal sm:text-4xl">
               {t.howItWorks.title}
             </h2>
-            <p className="mt-3 max-w-xl text-sm text-bg-cream/70 sm:mt-4 sm:text-base">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-limoo/70 sm:mt-3 sm:text-base">
               {t.howItWorks.subtitle}
             </p>
           </motion.div>
 
-          <ol className="relative mt-10 space-y-8 sm:mt-14 sm:space-y-10">
-            {t.howItWorks.steps.map((step, i) => (
-              <motion.li
-                key={step.title}
-                initial={reduced ? false : { opacity: 0, y: 28 }}
-                animate={inView ? { opacity: 1, y: 0 } : undefined}
-                transition={{
-                  delay: reduced ? 0 : 0.12 * i,
-                  duration: 0.65,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className={dir === "rtl" ? "text-right" : "text-left"}
-              >
-                <span className="font-display text-3xl text-saffron/90 tabular-nums sm:text-4xl">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 font-display text-xl sm:text-2xl">
-                  {step.title}
-                </h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-bg-cream/65">
-                  {step.body}
-                </p>
-              </motion.li>
-            ))}
+          <ol className="relative mt-7 space-y-5 sm:mt-10 sm:space-y-8">
+            {t.howItWorks.steps.map((step, i) => {
+              const Icon = STEP_ICONS[i]!;
+              return (
+                <motion.li
+                  key={step.title}
+                  initial={reduced ? false : { opacity: 0, y: 22 }}
+                  animate={inView ? { opacity: 1, y: 0 } : undefined}
+                  transition={{
+                    delay: reduced ? 0 : 0.1 * i,
+                    duration: 0.55,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className={cn(
+                    "flex gap-3 sm:gap-4",
+                    dir === "rtl" ? "flex-row-reverse text-right" : "text-left",
+                  )}
+                >
+                  <AnimatedComfortIcon
+                    Icon={Icon}
+                    active={inView}
+                    delay={i * 0.4}
+                    className="shrink-0 !h-11 !w-11 sm:!h-14 sm:!w-14"
+                  />
+                  <div className="min-w-0 pt-0.5">
+                    <h3 className="text-[0.9375rem] font-medium leading-snug text-bg-charcoal sm:text-lg">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-limoo/65">
+                      {step.body}
+                    </p>
+                  </div>
+                </motion.li>
+              );
+            })}
           </ol>
         </div>
       </div>

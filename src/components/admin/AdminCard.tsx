@@ -6,7 +6,7 @@ type AdminCardProps = {
   padding?: "sm" | "md" | "lg";
 };
 
-/** Elevated shadow box used across the admin UI. */
+/** Warm peach→cream card — matches storefront shells. */
 export function AdminCard({
   children,
   className,
@@ -18,7 +18,9 @@ export function AdminCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border/30 bg-bg-cream shadow-warm",
+        "rounded-2xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)]",
+        "bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_40%,white)_0%,color-mix(in_srgb,var(--bg-cream)_94%,white)_100%)]",
+        "shadow-[0_10px_28px_-12px_color-mix(in_srgb,var(--limoo)_18%,transparent)]",
         pad,
         className,
       )}

@@ -32,9 +32,19 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
 
   return (
-    <div className="mf-page max-lg:pt-[max(0.75rem,env(safe-area-inset-top))]">
-      <ProductBackLink />
-      <ProductDetailClient product={product} />
+    <div className="relative min-h-[70svh] overflow-x-clip">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(165deg, color-mix(in srgb, var(--peach) 38%, white) 0%, var(--bg-cream) 45%, color-mix(in srgb, var(--apricot) 10%, var(--bg-cream)) 100%)",
+        }}
+        aria-hidden
+      />
+      <div className="relative mf-page max-lg:pt-[max(0.75rem,env(safe-area-inset-top))]">
+        <ProductBackLink />
+        <ProductDetailClient product={product} />
+      </div>
     </div>
   );
 }

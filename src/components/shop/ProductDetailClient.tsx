@@ -115,7 +115,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           initial={reduced ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative aspect-square overflow-hidden rounded-2xl shadow-warm ring-1 ring-border/30 sm:rounded-3xl"
+          className="relative aspect-square overflow-hidden rounded-2xl bg-[color-mix(in_srgb,var(--peach)_40%,var(--bg-cream))] shadow-[0_16px_40px_-16px_color-mix(in_srgb,var(--limoo)_28%,transparent)] ring-1 ring-[color-mix(in_srgb,var(--limoo)_10%,transparent)] sm:rounded-3xl"
         >
           <ProductImageCarousel
             accent={liveProduct.accent}
@@ -158,17 +158,17 @@ export function ProductDetailClient({ product }: { product: Product }) {
             )}
           >
             <div className="min-w-0 flex-1">
-              <p className="text-micro tracking-[0.18em] text-saffron uppercase">
+              <p className="text-[0.6875rem] font-medium tracking-[0.18em] text-saffron uppercase">
                 {liveProduct.category}
               </p>
-              <h1 className="mt-2 font-display text-4xl text-bg-charcoal md:text-5xl">
+              <h1 className="mt-2 text-3xl font-medium leading-tight text-bg-charcoal text-balance sm:text-4xl md:text-5xl">
                 {liveProduct.name[locale]}
               </h1>
             </div>
             <button
               type="button"
               onClick={handleFavorite}
-              className="pressable hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border/40 text-bg-charcoal hover:bg-muted md:flex"
+              className="pressable hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-limoo/15 bg-peach/30 text-bg-charcoal transition-colors hover:bg-peach/55 md:flex"
               aria-label={locale === "fa" ? "علاقه‌مندی" : "Favorite"}
             >
               <Heart
@@ -227,7 +227,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               whileTap={
                 reduced || !selected.inStock ? undefined : { scale: 0.97 }
               }
-              className="pressable h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90 disabled:opacity-40"
+              className="pressable h-11 flex-1 rounded-full bg-saffron text-sm font-medium text-bg-charcoal transition-colors hover:bg-saffron/90 disabled:opacity-40"
             >
               {selected.inStock ? t.shop.addToCart : t.shop.outOfStock}
             </motion.button>

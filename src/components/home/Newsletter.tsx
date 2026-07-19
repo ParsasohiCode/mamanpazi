@@ -42,9 +42,9 @@ export function Newsletter() {
         initial={reduced ? false : { opacity: 0, y: 28 }}
         animate={inView ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="mf-section-inner grid overflow-x-clip rounded-2xl shadow-lift sm:rounded-[1.75rem] lg:grid-cols-2"
+        className="mf-section-inner grid overflow-hidden rounded-xl shadow-lift sm:rounded-[1.75rem] lg:grid-cols-2"
       >
-        <div className="relative min-h-[12.5rem] sm:min-h-[15rem] lg:min-h-full">
+        <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[18rem]">
           <BrandImage
             src={FOOD_IMAGES.saffronChicken}
             alt=""
@@ -54,17 +54,19 @@ export function Newsletter() {
             loading="lazy"
           />
         </div>
-        <div className="bg-[linear-gradient(145deg,#E2A227_0%,#c47a1c_45%,#9C3B2E_100%)] px-5 py-10 text-bg-cream sm:px-8 sm:py-12 lg:px-12 lg:py-16">
+        <div className="bg-[linear-gradient(145deg,#E2A227_0%,#c47a1c_45%,#9C3B2E_100%)] px-4 py-8 text-bg-cream sm:px-8 sm:py-12 lg:px-12 lg:py-16">
           <div className={dir === "rtl" ? "text-right" : "text-left"}>
-            <h2 className="font-display">{t.newsletter.title}</h2>
-            <p className="mt-3 max-w-lg leading-relaxed text-bg-cream/80">
+            <h2 className="font-display text-[1.5rem] leading-tight sm:text-3xl lg:text-4xl">
+              {t.newsletter.title}
+            </h2>
+            <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-bg-cream/80 sm:mt-3 sm:text-base">
               {t.newsletter.subtitle}
             </p>
           </div>
 
           <form
             onSubmit={onSubmit}
-            className={`mt-8 flex flex-col gap-3 sm:flex-row ${
+            className={`mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3 ${
               dir === "rtl" ? "sm:flex-row-reverse" : ""
             }`}
           >

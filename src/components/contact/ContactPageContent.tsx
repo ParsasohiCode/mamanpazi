@@ -88,10 +88,10 @@ export function ContactPageContent() {
         className="mf-section relative overflow-x-clip pt-site-header"
       >
         <div
-          className="pointer-events-none absolute inset-0 opacity-60"
+          className="pointer-events-none absolute inset-0 opacity-70"
           style={{
             background:
-              "radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--pistachio) 25%, transparent), transparent 45%), radial-gradient(ellipse at 90% 40%, color-mix(in srgb, var(--saffron) 18%, transparent), transparent 50%)",
+              "linear-gradient(165deg, color-mix(in srgb, var(--peach) 40%, white) 0%, transparent 50%), radial-gradient(ellipse at 90% 40%, color-mix(in srgb, var(--saffron) 16%, transparent), transparent 50%)",
           }}
           aria-hidden
         />
@@ -103,13 +103,13 @@ export function ContactPageContent() {
           animate={heroInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="text-caption font-medium tracking-[0.2em] text-saffron uppercase">
+          <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-saffron uppercase">
             {t.contact.eyebrow}
           </p>
-          <h1 className="mt-3 font-display text-bg-charcoal">
+          <h1 className="mt-3 font-display text-3xl text-bg-charcoal text-balance sm:text-4xl md:text-5xl">
             {t.contact.title}
           </h1>
-          <p className="mt-5 max-w-xl leading-relaxed text-limoo/75">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-limoo/75 sm:text-base">
             {t.contact.lede}
           </p>
         </motion.div>
@@ -127,14 +127,14 @@ export function ContactPageContent() {
                 duration: 0.6,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`border-t border-saffron/35 pt-5 ${
+              className={`rounded-2xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_40%,white),color-mix(in_srgb,var(--bg-cream)_92%,white))] p-5 shadow-[0_10px_28px_-14px_color-mix(in_srgb,var(--limoo)_16%,transparent)] ${
                 dir === "rtl" ? "text-right" : "text-left"
               }`}
             >
-              <p className="text-xs tracking-[0.16em] text-limoo/50 uppercase">
+              <p className="text-xs font-medium tracking-[0.16em] text-saffron uppercase">
                 {ch.label}
               </p>
-              <p className="mt-2 font-display text-xl text-bg-charcoal">
+              <p className="mt-2 text-lg font-medium text-bg-charcoal sm:text-xl">
                 {ch.value}
               </p>
               <p className="mt-2 text-sm text-limoo/65">{ch.note}</p>
@@ -145,7 +145,7 @@ export function ContactPageContent() {
 
       <section ref={formRef} className="px-6 pb-28 md:px-12">
         <motion.div
-          className="mx-auto max-w-2xl rounded-[1.75rem] border border-border/40 bg-bg-cream p-6 shadow-warm md:p-10"
+          className="mx-auto max-w-2xl rounded-2xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_35%,white),color-mix(in_srgb,var(--bg-cream)_94%,white))] p-6 shadow-[0_16px_40px_-18px_color-mix(in_srgb,var(--limoo)_22%,transparent)] md:p-10"
           initial={reduced ? false : { opacity: 0, y: 28 }}
           animate={formInView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}

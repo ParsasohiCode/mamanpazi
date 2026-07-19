@@ -13,7 +13,15 @@ export default function ShopPage() {
     <Suspense
       fallback={
         <div className="mf-page">
-          <div className="mb-10 h-12 w-48 animate-pulse rounded bg-limoo/10" />
+          <div className="mb-8 h-10 w-44 animate-pulse rounded-lg bg-limoo/10 sm:mb-10 sm:h-12 sm:w-56" />
+          <div className="mb-6 flex gap-4 overflow-hidden">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-[4.75rem] w-[4.75rem] shrink-0 animate-pulse rounded-full bg-limoo/10"
+              />
+            ))}
+          </div>
           <ProductGridSkeleton />
         </div>
       }

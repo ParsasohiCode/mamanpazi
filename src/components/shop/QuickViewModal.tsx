@@ -123,7 +123,7 @@ export function QuickViewModal({ product, onClose }: Props) {
                 : { opacity: 0, y: 24, scale: 0.98 }
             }
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative z-10 flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-bg-cream shadow-lift sm:rounded-3xl ${
+            className={`relative z-10 flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_30%,white),var(--bg-cream))] shadow-lift sm:rounded-3xl ${
               dir === "rtl" ? "sm:flex-row-reverse" : "sm:flex-row"
             }`}
             data-lenis-prevent
@@ -148,7 +148,7 @@ export function QuickViewModal({ product, onClose }: Props) {
                   </p>
                   <h2
                     id="quick-view-title"
-                    className="mt-1 font-display text-3xl text-bg-charcoal"
+                    className="mt-1 text-2xl font-medium leading-tight text-bg-charcoal sm:text-3xl"
                   >
                     {product.name[locale]}
                   </h2>
@@ -206,7 +206,7 @@ export function QuickViewModal({ product, onClose }: Props) {
                   type="button"
                   disabled={!selected.inStock}
                   onClick={handleAdd}
-                  className="pressable h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="pressable h-11 flex-1 rounded-full bg-saffron text-sm font-medium text-bg-charcoal transition-colors hover:bg-saffron/90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {selected.inStock ? t.shop.addToCart : t.shop.outOfStock}
                 </button>

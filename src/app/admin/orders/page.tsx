@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/checkoutSchema";
 import { formatPrice } from "@/lib/products";
 import { notify } from "@/lib/notify";
 import { useAdminStore } from "@/stores/adminStore";
@@ -8,6 +9,7 @@ import type { OrderStatus } from "@/types/admin";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { AdminPageHeader } from "@/components/admin/AdminCard";
 import { AnimatedSelect } from "@/components/ui/animated-select";
+import { Badge } from "@/components/ui/badge";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +34,10 @@ export default function AdminOrdersPage() {
     <div>
       <AdminPageHeader
         title={t.admin.orders.title}
-        subtitle={t.admin.orders.subtitle}
+        subtitle={t.admin.orders.subtitle.replace(
+          "{amount}",
+          formatPrice(FREE_SHIPPING_THRESHOLD, locale),
+        )}
         dir={dir}
       />
 
@@ -57,7 +62,14 @@ export default function AdminOrdersPage() {
                   </p>
                 </TD>
                 <TD className="tabular-nums">
-                  {formatPrice(order.total, locale)}
+                  <div className="flex flex-col gap-1">
+                    <span>{formatPrice(order.total, locale)}</span>
+                    {order.total >= FREE_SHIPPING_THRESHOLD ? (
+                      <Badge variant="success" className="w-fit text-[0.65rem]">
+                        {t.admin.orders.freeShip}
+                      </Badge>
+                    ) : null}
+                  </div>
                 </TD>
                 <TD>
                   <div

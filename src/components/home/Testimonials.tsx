@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { FOOD_IMAGES } from "@/lib/foodImages";
+import { cn } from "@/lib/utils";
 
 const QUOTES = [
   {
@@ -35,10 +36,7 @@ export function Testimonials() {
   const reduced = usePrefersReducedMotion();
 
   return (
-    <section
-      ref={ref}
-      className="mf-section"
-    >
+    <section ref={ref} className="mf-section overflow-x-clip">
       <div className="mf-section-inner">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 24 }}
@@ -46,15 +44,21 @@ export function Testimonials() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className={dir === "rtl" ? "text-right" : "text-left"}
         >
-          <h2 className="font-display text-3xl text-bg-charcoal sm:text-4xl md:text-5xl">
+          <h2 className="font-display text-[1.65rem] leading-tight text-bg-charcoal sm:text-4xl md:text-5xl">
             {t.testimonials.title}
           </h2>
-          <p className="mt-3 max-w-xl text-sm text-limoo/75 sm:mt-4 sm:text-base">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-limoo/75 sm:mt-4 sm:text-base">
             {t.testimonials.subtitle}
           </p>
         </motion.div>
 
-        <div className="mt-10 grid gap-10 sm:mt-14 md:grid-cols-3 md:gap-8">
+        <div
+          className={cn(
+            "-mx-[var(--site-gutter)] mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[var(--site-gutter)] pb-1 [scrollbar-width:none] sm:mt-14 sm:gap-0 [&::-webkit-scrollbar]:hidden",
+            "md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0",
+            dir === "rtl" && "flex-row-reverse md:flex-row",
+          )}
+        >
           {QUOTES.map((q, i) => (
             <motion.blockquote
               key={q.name.en}
@@ -65,22 +69,25 @@ export function Testimonials() {
                 duration: 0.65,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={dir === "rtl" ? "text-right" : "text-left"}
+              className={cn(
+                "w-[78vw] max-w-[17.5rem] shrink-0 snap-center sm:max-w-[20rem] md:w-auto md:max-w-none",
+                dir === "rtl" ? "text-right" : "text-left",
+              )}
             >
-              <div className="relative mb-5 aspect-[16/10] overflow-hidden sm:mb-6">
+              <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-xl shadow-[0_12px_28px_-14px_color-mix(in_srgb,var(--limoo)_22%,transparent)] sm:mb-6 sm:rounded-2xl">
                 <BrandImage
                   src={q.image}
                   alt=""
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 78vw, 33vw"
                   loading="lazy"
                 />
               </div>
-              <p className="font-display text-lg leading-snug text-bg-charcoal text-balance sm:text-xl md:text-2xl">
+              <p className="font-display text-base leading-snug text-bg-charcoal text-balance sm:text-xl md:text-2xl">
                 “{locale === "fa" ? q.fa : q.en}”
               </p>
-              <footer className="mt-4 text-sm tracking-wide text-limoo/70 sm:mt-5">
+              <footer className="mt-3 text-xs tracking-wide text-limoo/70 sm:mt-5 sm:text-sm">
                 {locale === "fa" ? q.name.fa : q.name.en}
               </footer>
             </motion.blockquote>

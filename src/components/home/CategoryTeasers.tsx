@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { FOOD_IMAGES } from "@/lib/foodImages";
+import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
   {
@@ -20,8 +21,8 @@ const CATEGORIES = [
     id: "saffron",
     href: "/shop?category=saffron",
     image: FOOD_IMAGES.saffronChicken,
-    en: "Saffron kitchen",
-    fa: "آشپزخانه زعفران",
+    en: "Saffron",
+    fa: "زعفران",
   },
   {
     id: "spices",
@@ -39,76 +40,67 @@ const CATEGORIES = [
   },
 ] as const;
 
+/** Circular category browse — 2×2 on mobile, row on desktop. */
 export function CategoryTeasers() {
   const { t, locale, dir } = useLanguage();
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-12% 0px" });
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const reduced = usePrefersReducedMotion();
 
   return (
-    <section
-      ref={ref}
-      className="mf-section relative overflow-x-clip bg-limoo/[0.06]"
-    >
+    <section ref={ref} className="mf-section relative overflow-x-clip">
       <div className="mf-section-inner">
         <motion.div
-          initial={reduced ? false : { opacity: 0, y: 28 }}
+          initial={reduced ? false : { opacity: 0, y: 22 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className={dir === "rtl" ? "text-right" : "text-left"}
         >
-          <h2 className="font-display text-bg-charcoal">
+          <h2 className="font-display text-[1.65rem] leading-tight text-bg-charcoal sm:text-4xl">
             {t.categories.title}
           </h2>
-          <p className="mt-3 max-w-xl leading-relaxed text-limoo/75">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-limoo/70 sm:mt-3 sm:text-base">
             {t.categories.subtitle}
           </p>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-2 gap-[var(--site-gap)] sm:mt-14 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-10 sm:grid-cols-4 sm:gap-x-5 sm:gap-y-0 lg:gap-8">
           {CATEGORIES.map((cat, i) => (
             <motion.div
               key={cat.id}
-              initial={reduced ? false : { opacity: 0, y: 36 }}
+              initial={reduced ? false : { opacity: 0, y: 18 }}
               animate={inView ? { opacity: 1, y: 0 } : undefined}
               transition={{
-                delay: reduced ? 0 : 0.08 * i,
-                duration: 0.65,
+                delay: reduced ? 0 : 0.06 * i,
+                duration: 0.55,
                 ease: [0.16, 1, 0.3, 1],
               }}
+              className="min-w-0"
             >
               <Link
                 href={cat.href}
-                className="group relative block aspect-[3/4] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                className={cn(
+                  "group flex w-full flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream",
+                )}
               >
-                <BrandImage
-                  src={cat.image}
-                  alt={locale === "fa" ? cat.fa : cat.en}
-                  fill
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  loading="lazy"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(33,23,18,0.8) 0%, rgba(33,23,18,0.15) 55%, transparent 100%)",
-                  }}
-                  aria-hidden
-                />
-                <div
-                  className={`absolute inset-x-0 bottom-0 p-3 sm:p-5 ${
-                    dir === "rtl" ? "text-right" : "text-left"
-                  }`}
-                >
-                  <h3 className="font-display text-base text-bg-cream sm:text-xl md:text-2xl">
-                    {locale === "fa" ? cat.fa : cat.en}
-                  </h3>
-                  <span className="mt-1 inline-block text-xs text-saffron transition-colors group-hover:text-bg-cream sm:mt-2 sm:text-sm">
-                    {t.categories.cta}
+                <span className="relative flex h-[5.5rem] w-[5.5rem] items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--peach)_65%,white)] shadow-[0_10px_24px_-10px_color-mix(in_srgb,var(--limoo)_22%,transparent)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-active:scale-[0.97] sm:h-[6.75rem] sm:w-[6.75rem] lg:h-36 lg:w-36">
+                  <span className="relative h-[78%] w-[78%] overflow-hidden rounded-full">
+                    <BrandImage
+                      src={cat.image}
+                      alt=""
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="144px"
+                      loading="lazy"
+                    />
                   </span>
-                </div>
+                </span>
+                <span className="mt-2.5 line-clamp-2 text-center text-[0.75rem] font-medium leading-snug text-bg-charcoal sm:mt-3.5 sm:text-sm">
+                  {locale === "fa" ? cat.fa : cat.en}
+                </span>
+                <span className="mt-0.5 text-[0.65rem] text-saffron sm:text-xs">
+                  {t.categories.cta}
+                </span>
               </Link>
             </motion.div>
           ))}

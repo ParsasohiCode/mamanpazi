@@ -136,14 +136,24 @@ export function CheckoutFlow() {
 
   if (items.length === 0) {
     return (
-      <div className="mf-container-narrow py-32 text-center">
-        <h1 className="font-display text-bg-charcoal">
+      <div className="mf-container-narrow relative overflow-x-clip py-28 text-center sm:py-32">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--peach) 55%, transparent), transparent 55%)",
+          }}
+          aria-hidden
+        />
+        <h1 className="relative font-display text-3xl text-bg-charcoal sm:text-4xl">
           {t.cart.emptyTitle}
         </h1>
-        <p className="mt-3 text-limoo/65">{t.checkout.emptyCart}</p>
+        <p className="relative mt-3 text-sm text-limoo/65 sm:text-base">
+          {t.checkout.emptyCart}
+        </p>
         <Link
           href="/shop"
-          className="mt-8 inline-flex min-h-[var(--touch)] items-center rounded-full bg-bg-charcoal px-6 text-sm text-bg-cream"
+          className="pressable relative mt-8 inline-flex min-h-12 items-center rounded-full bg-saffron px-7 text-sm font-medium text-bg-charcoal transition-colors hover:bg-saffron/90"
         >
           {t.cart.browseShop}
         </Link>
@@ -152,9 +162,18 @@ export function CheckoutFlow() {
   }
 
   return (
-    <div className="mf-page">
+    <div className="relative min-h-[70svh] overflow-x-clip">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(165deg, color-mix(in srgb, var(--peach) 35%, white) 0%, var(--bg-cream) 40%, color-mix(in srgb, var(--apricot) 10%, var(--bg-cream)) 100%)",
+        }}
+        aria-hidden
+      />
+      <div className="relative mf-page">
       <header className={dir === "rtl" ? "text-right" : "text-left"}>
-        <h1 className="font-display text-4xl text-bg-charcoal md:text-5xl">
+        <h1 className="font-display text-3xl text-bg-charcoal sm:text-4xl md:text-5xl">
           {t.checkout.title}
         </h1>
         <p className="mt-2 text-sm text-limoo/60">{t.checkout.subtitle}</p>
@@ -206,9 +225,9 @@ export function CheckoutFlow() {
           </AnimatePresence>
         </div>
 
-        <aside className="h-fit rounded-3xl border border-border/40 bg-muted/30 p-5 md:p-6 lg:sticky lg:top-28">
+        <aside className="h-fit rounded-2xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_40%,white),color-mix(in_srgb,var(--bg-cream)_94%,white))] p-5 shadow-[0_12px_32px_-14px_color-mix(in_srgb,var(--limoo)_18%,transparent)] md:p-6 lg:sticky lg:top-28">
           <h2
-            className={`font-display text-xl text-bg-charcoal ${
+            className={`text-lg font-medium text-bg-charcoal sm:text-xl ${
               dir === "rtl" ? "text-right" : "text-left"
             }`}
           >
@@ -296,6 +315,7 @@ export function CheckoutFlow() {
             </div>
           </div>
         </aside>
+      </div>
       </div>
     </div>
   );

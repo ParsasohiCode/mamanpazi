@@ -15,8 +15,9 @@ export const dictionaries = {
       cart: "Cart",
     },
     hero: {
-      discover: "Discover",
+      discover: "Welcome home",
       scrollHint: "Scroll to taste the kitchen",
+      headline: "Delicious food is waiting for you",
       primaryCta: "Shop the pantry",
       secondaryCta: "Plan your table",
       moments: {
@@ -38,11 +39,32 @@ export const dictionaries = {
         },
       },
     },
-    services: {
-      eyebrow: "Our kitchen",
-      title: "We cook for every kind of table",
-      body: "From a quiet Friday dinner to a house full of guests — spices, ready dishes, and pantry staples packed the way a mother would send them.",
-      cta: "Reserve your order",
+    comforts: {
+      eyebrow: "Why homes choose us",
+      items: [
+        {
+          title: "Canada-wide delivery",
+          body: "From Vancouver to Halifax — packed to travel well.",
+        },
+        {
+          title: "Cooked like home",
+          body: "Slow pots, real herbs, and recipes that taste familiar.",
+        },
+        {
+          title: "Friday gatherings",
+          body: "Feasts for quiet dinners and rooms full of guests.",
+        },
+        {
+          title: "Pantry gifts",
+          body: "Saffron, spices, and care packages that still speak Persian.",
+        },
+      ],
+    },
+    popular: {
+      eyebrow: "Top list",
+      title: "Favorites on the table",
+      subtitle: "Dishes and pantry staples Canadian homes reorder first.",
+      viewAll: "See the full menu",
     },
     occasions: {
       eyebrow: "How we serve you",
@@ -69,11 +91,6 @@ export const dictionaries = {
           cta: "Send a gift",
         },
       ],
-    },
-    cuisineStory: {
-      eyebrow: "The menu",
-      title: "Fresh & inspired",
-      body: "Culinary care and quiet craft are the cornerstone of Mamanpazi. Choose a dish — or let us help you build a table that feels like home.",
     },
     promise: {
       eyebrow: "Our promise",
@@ -458,11 +475,16 @@ export const dictionaries = {
       },
       dashboard: {
         title: "Dashboard",
-        subtitle: "A dense glance at the pantry operation.",
+        subtitle: "A warm glance at the pantry — prices in $, free delivery over $100.",
         openOrders: "Open orders",
         unreadMessages: "Unread messages",
         pendingComments: "Pending comments",
         recentOrders: "Recent orders",
+        businessRules: "Storefront rules",
+        freeShippingRule:
+          "Free Canada-wide delivery when order total reaches {amount}. Prices show as $ only (no CA$).",
+        freeShipOrders: "Free-ship orders",
+        inStockProducts: "In stock",
       },
       products: {
         title: "Products",
@@ -485,14 +507,17 @@ export const dictionaries = {
           nameFa: "Name (FA)",
           slug: "Slug",
           category: "Category",
-          price: "Price (CAD)",
+          price: "Price ($)",
+          priceHint: "Displayed as $ on the storefront — no CAD / CA$ prefix.",
           shortEn: "Short description (EN)",
         },
       },
       orders: {
         title: "Orders",
-        subtitle: "Update fulfillment status for mock orders.",
+        subtitle:
+          "Update fulfillment status. Orders at {amount}+ qualify for free delivery.",
         statusUpdated: "Order status updated",
+        freeShip: "Free delivery",
         cols: {
           id: "Order",
           customer: "Customer",
@@ -564,8 +589,9 @@ export const dictionaries = {
       cart: "سبد خرید",
     },
     hero: {
-      discover: "کشف کنید",
+      discover: "خوش آمدید به خانه",
       scrollHint: "اسکرول کنید تا مزهٔ آشپزخانه را ببینید",
+      headline: "غذای خوشمزه منتظر شماست",
       primaryCta: "خرید از انبار",
       secondaryCta: "میزتان را بچینید",
       moments: {
@@ -587,11 +613,32 @@ export const dictionaries = {
         },
       },
     },
-    services: {
-      eyebrow: "آشپزخانهٔ ما",
-      title: "برای هر جور میزی می‌پزمیم",
-      body: "از شام آرام جمعه تا خانه‌ای پر از مهمان — ادویه، غذای آماده، و مواد انبار، همان‌طور که مامان می‌فرستاد.",
-      cta: "سفارش را رزرو کنید",
+    comforts: {
+      eyebrow: "چرا خانه‌ها ما را انتخاب می‌کنند",
+      items: [
+        {
+          title: "ارسال سراسری کانادا",
+          body: "از ونکوور تا هالیفکس — بسته‌بندی شده برای سفر خوب.",
+        },
+        {
+          title: "پخت مثل خانه",
+          body: "قابلمه‌های آرام، سبزی واقعی، و دستورهایی که آشنا می‌چشند.",
+        },
+        {
+          title: "دورهمی‌های جمعه",
+          body: "برای شام‌های آرام و اتاق‌های پر از مهمان.",
+        },
+        {
+          title: "هدایای انبار",
+          body: "زعفران، ادویه، و بسته‌هایی که هنوز فارسی حرف می‌زنند.",
+        },
+      ],
+    },
+    popular: {
+      eyebrow: "لیست محبوب",
+      title: "محبوب‌ها روی میز",
+      subtitle: "غذاها و مواد انباری که خانه‌های کانادایی اول دوباره سفارش می‌دهند.",
+      viewAll: "مشاهدهٔ منوی کامل",
     },
     occasions: {
       eyebrow: "چطور خدمت می‌کنیم",
@@ -618,11 +665,6 @@ export const dictionaries = {
           cta: "ارسال هدیه",
         },
       ],
-    },
-    cuisineStory: {
-      eyebrow: "منو",
-      title: "تازه و الهام‌گرفته",
-      body: "مراقبت آشپزی و هنر آرام، ستون مامان‌پزی است. یک غذا انتخاب کنید — یا بگذارید میزی بچینیم که حس خانه بدهد.",
     },
     promise: {
       eyebrow: "قول ما",
@@ -1005,11 +1047,16 @@ export const dictionaries = {
       },
       dashboard: {
         title: "داشبورد",
-        subtitle: "نگاهی فشرده به کار انبار.",
+        subtitle: "نگاهی گرم به انبار — قیمت با $، ارسال رایگان بالای ۱۰۰ دلار.",
         openOrders: "سفارش‌های باز",
         unreadMessages: "پیام‌های خوانده‌نشده",
         pendingComments: "نظرهای در انتظار",
         recentOrders: "سفارش‌های اخیر",
+        businessRules: "قوانین فروشگاه",
+        freeShippingRule:
+          "ارسال رایگان سراسری کانادا وقتی جمع سفارش به {amount} برسد. قیمت‌ها فقط با $ نمایش داده می‌شوند.",
+        freeShipOrders: "سفارش‌های ارسال رایگان",
+        inStockProducts: "موجود",
       },
       products: {
         title: "محصولات",
@@ -1032,14 +1079,17 @@ export const dictionaries = {
           nameFa: "نام (فارسی)",
           slug: "اسلاگ",
           category: "دسته",
-          price: "قیمت (CAD)",
+          price: "قیمت ($)",
+          priceHint: "در فروشگاه با $ نمایش داده می‌شود — بدون پیشوند CAD یا CA$.",
           shortEn: "توضیح کوتاه (انگلیسی)",
         },
       },
       orders: {
         title: "سفارش‌ها",
-        subtitle: "وضعیت تحقق سفارش‌های آزمایشی را به‌روز کنید.",
+        subtitle:
+          "وضعیت تحقق را به‌روز کنید. سفارش‌های {amount} به بالا ارسال رایگان دارند.",
         statusUpdated: "وضعیت سفارش به‌روز شد",
+        freeShip: "ارسال رایگان",
         cols: {
           id: "سفارش",
           customer: "مشتری",

@@ -140,7 +140,16 @@ export function AccountPageContent() {
   const sidebarNav = navItems.map(({ Icon: _Icon, ...rest }) => rest);
 
   return (
-    <div className="mf-page overflow-x-clip">
+    <div className="relative min-h-[70svh] overflow-x-clip">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(165deg, color-mix(in srgb, var(--peach) 38%, white) 0%, var(--bg-cream) 42%, color-mix(in srgb, var(--apricot) 10%, var(--bg-cream)) 100%)",
+        }}
+        aria-hidden
+      />
+      <div className="relative mf-page overflow-x-clip">
       <header className={dir === "rtl" ? "text-right" : "text-left"}>
         <p className="text-[0.65rem] font-medium tracking-[0.18em] text-saffron uppercase sm:text-xs sm:tracking-[0.2em]">
           {t.brand}
@@ -156,7 +165,7 @@ export function AccountPageContent() {
       {/* Mobile identity strip */}
       <div
         className={cn(
-          "mt-5 flex items-center gap-3 rounded-2xl border border-border/40 bg-[color-mix(in_srgb,var(--bg-cream)_88%,white)] p-3 sm:mt-6 lg:hidden",
+          "mt-5 flex items-center gap-3 rounded-2xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_45%,white),color-mix(in_srgb,var(--bg-cream)_92%,white))] p-3 shadow-[0_8px_24px_-12px_color-mix(in_srgb,var(--limoo)_14%,transparent)] sm:mt-6 lg:hidden",
           dir === "rtl" && "flex-row-reverse",
         )}
       >
@@ -309,6 +318,7 @@ export function AccountPageContent() {
             </button>
           ) : null}
         </div>
+      </div>
       </div>
     </div>
   );

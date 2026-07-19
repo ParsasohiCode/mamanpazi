@@ -24,7 +24,7 @@ function discountPercent(price: number, compareAt?: number) {
   return Math.round(((compareAt - price) / compareAt) * 100);
 }
 
-/** Boxed shop card — warm 3D shell; title + price share one row (mobile & desktop). */
+/** Warm boxed card — full-bleed square photo, title, blurb, price. */
 export function ProductCard({
   product,
   index = 0,
@@ -34,6 +34,10 @@ export function ProductCard({
   const { locale, t, dir } = useLanguage();
   const reduced = usePrefersReducedMotion();
   const name = product.name[locale];
+  const blurb =
+    locale === "fa"
+      ? "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است."
+      : "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
   const onSale =
     typeof product.compareAtPrice === "number" &&
     product.compareAtPrice > product.price;
@@ -54,7 +58,6 @@ export function ProductCard({
       }}
       className={cn(
         "group/card flex h-full flex-col overflow-hidden rounded-xl sm:rounded-2xl",
-        /* Warm shell — not pure white; layered shadow for light 3D lift */
         "border border-[color-mix(in_srgb,var(--limoo)_12%,transparent)]",
         "bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_55%,white)_0%,color-mix(in_srgb,var(--bg-cream)_88%,var(--apricot))_48%,color-mix(in_srgb,var(--bg-cream)_70%,#ffe8d0)_100%)]",
         "shadow-[0_1px_0_color-mix(in_srgb,#fff_70%,transparent)_inset,0_10px_28px_-8px_color-mix(in_srgb,var(--limoo)_22%,transparent),0_2px_6px_color-mix(in_srgb,var(--persimmon)_8%,transparent)]",
@@ -130,62 +133,58 @@ export function ProductCard({
         </button>
       </div>
 
-      {/* Title + price side by side */}
       <div
         dir={dir}
-        className="flex w-full flex-1 items-start justify-between gap-3 border-t border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[color-mix(in_srgb,var(--peach)_22%,transparent)] px-2.5 py-2.5 sm:gap-4 sm:px-3.5 sm:py-3"
+        className={cn(
+          "flex flex-1 flex-col gap-1.5 px-2.5 pt-1.5 pb-3.5 sm:gap-2 sm:px-3.5 sm:pb-4",
+          dir === "rtl" ? "items-end text-right" : "items-start text-left",
+        )}
       >
         <Link
           href={`/shop/${product.slug}`}
-          className={cn(
-            "min-w-0 flex-1 line-clamp-2 text-[0.8125rem] font-medium leading-snug text-bg-charcoal transition-colors hover:text-saffron sm:text-[0.9375rem]",
-            dir === "rtl" ? "text-right" : "text-left",
-          )}
+          className="w-full line-clamp-2 text-[0.8125rem] font-medium leading-snug text-bg-charcoal transition-colors hover:text-saffron sm:text-[0.9375rem]"
         >
           {name}
         </Link>
 
-        <div
-          className={cn(
-            "flex shrink-0 flex-col gap-1 pt-0.5",
-            dir === "rtl" ? "items-start" : "items-end",
-          )}
-        >
-          {!product.inStock ? (
-            <span className="text-[0.65rem] font-semibold whitespace-nowrap text-limoo/50 sm:text-xs">
-              {t.shop.outOfStock}
-            </span>
-          ) : (
-            <div className="flex items-center gap-1.5">
-              {pct != null && pct > 0 ? (
-                <span className="rounded-full bg-sumac px-1.5 py-0.5 text-[0.6rem] font-semibold tabular-nums leading-none text-bg-cream sm:text-micro">
-                  %{pct}
+        <p className="w-full line-clamp-2 text-[0.65rem] leading-relaxed text-limoo/45 sm:text-[0.6875rem]">
+          {blurb}
+        </p>
+
+        {!product.inStock ? (
+          <span className="text-[0.65rem] font-semibold text-limoo/50 sm:text-xs">
+            {t.shop.outOfStock}
+          </span>
+        ) : (
+          <div dir="ltr" className="flex items-center gap-1.5">
+            <div
+              className={cn(
+                "flex flex-col",
+                dir === "rtl" ? "items-start text-left" : "items-end text-right",
+              )}
+            >
+              {onSale ? (
+                <span className="text-[0.6rem] tabular-nums leading-none text-limoo/40 line-through sm:text-[0.65rem]">
+                  {formatPrice(product.compareAtPrice!, locale)}
                 </span>
               ) : null}
-              <div
+              <span
                 className={cn(
-                  "flex flex-col",
-                  dir === "rtl" ? "items-start text-left" : "items-end text-right",
+                  "tabular-nums font-semibold leading-tight",
+                  "text-[0.8125rem] sm:text-sm",
+                  onSale ? "text-persimmon" : "text-bg-charcoal",
                 )}
               >
-                {onSale ? (
-                  <span className="text-[0.6rem] tabular-nums leading-none text-limoo/40 line-through sm:text-[0.65rem]">
-                    {formatPrice(product.compareAtPrice!, locale)}
-                  </span>
-                ) : null}
-                <span
-                  className={cn(
-                    "tabular-nums font-semibold leading-tight",
-                    "text-[0.8125rem] sm:text-sm",
-                    onSale ? "text-persimmon" : "text-bg-charcoal",
-                  )}
-                >
-                  {formatPrice(product.price, locale)}
-                </span>
-              </div>
+                {formatPrice(product.price, locale)}
+              </span>
             </div>
-          )}
-        </div>
+            {pct != null && pct > 0 ? (
+              <span className="rounded-full bg-sumac px-1.5 py-0.5 text-[0.6rem] font-semibold tabular-nums leading-none text-bg-cream sm:text-micro">
+                %{pct}
+              </span>
+            ) : null}
+          </div>
+        )}
       </div>
     </motion.article>
   );

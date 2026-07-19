@@ -28,7 +28,7 @@ const emptyProduct = (): AdminProduct => ({
   name: { en: "", fa: "" },
   price: 0,
   currency: "CAD",
-  image: "/images/food/herb-kitchen.png",
+  image: "/images/food/5973138738449681890.jpg",
   accent: "#E2A227",
   short: { en: "", fa: "" },
   description: { en: "", fa: "" },
@@ -259,9 +259,21 @@ function ProductForm({
           <Label>{t.admin.products.fields.price}</Label>
           <Input
             type="number"
+            min={0}
             value={product.price}
-            onChange={(e) => set({ price: Number(e.target.value) || 0 })}
+            onChange={(e) => {
+              const price = Number(e.target.value) || 0;
+              set({
+                price,
+                variants: product.variants.map((v, i) =>
+                  i === 0 ? { ...v, price } : v,
+                ),
+              });
+            }}
           />
+          <p className="mt-1 text-[0.65rem] text-limoo/50">
+            {t.admin.products.fields.priceHint}
+          </p>
         </div>
       </div>
       <div>

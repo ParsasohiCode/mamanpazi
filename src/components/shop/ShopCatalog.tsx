@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import type { Product, SortOption } from "@/types";
-import { SHOP_CATEGORIES, filterAndSortProducts } from "@/lib/products";
+import { filterAndSortProducts } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { useAdminStore } from "@/stores/adminStore";
@@ -16,7 +16,7 @@ import { QuickViewModal } from "./QuickViewModal";
 import { ShopCategoryScroller } from "./ShopCategoryScroller";
 
 export function ShopCatalog() {
-  const { t, locale, dir } = useLanguage();
+  const { t, dir } = useLanguage();
   const reduced = usePrefersReducedMotion();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -58,15 +58,6 @@ export function ShopCatalog() {
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
 
-  const categoryOptions = useMemo(
-    () =>
-      SHOP_CATEGORIES.map((cat) => ({
-        value: cat.id,
-        label: locale === "fa" ? cat.fa : cat.en,
-      })),
-    [locale],
-  );
-
   const sortOptions = [
     { value: "featured", label: t.shop.sort.featured },
     { value: "price-asc", label: t.shop.sort.priceAsc },
@@ -76,111 +67,101 @@ export function ShopCatalog() {
   ];
 
   return (
-    <div className="mf-page">
-      <motion.header
-        initial={reduced ? false : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={dir === "rtl" ? "text-right" : "text-left"}
-      >
-        <p className="text-caption font-medium tracking-[0.2em] text-saffron uppercase">
-          {t.brand}
-        </p>
-        <h1 className="mt-2 font-display text-bg-charcoal">
-          {t.shop.title}
-        </h1>
-        <p className="mt-3 max-w-xl text-limoo/70">{t.shop.subtitle}</p>
-      </motion.header>
+    <div className="relative min-h-[70svh] overflow-x-clip">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(165deg, color-mix(in srgb, var(--peach) 42%, white) 0%, var(--bg-cream) 38%, color-mix(in srgb, var(--apricot) 12%, var(--bg-cream)) 100%)",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          background:
+            "radial-gradient(ellipse at 90% 8%, color-mix(in srgb, var(--saffron) 18%, transparent), transparent 42%), radial-gradient(ellipse at 8% 60%, color-mix(in srgb, var(--peach) 50%, transparent), transparent 45%)",
+        }}
+        aria-hidden
+      />
 
-      <div className="mt-8 border-b border-border/40 pb-4 sm:mt-10 sm:pb-5">
-        {/* Mobile: category + sort dropdowns */}
-        <div
-          className={cn(
-            "grid grid-cols-2 gap-2 lg:hidden",
-            dir === "rtl" && "[direction:rtl]",
-          )}
+      <div className="relative mf-page">
+        <motion.header
+          initial={reduced ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className={dir === "rtl" ? "text-right" : "text-left"}
         >
-          <AnimatedSelect
-            label={t.shop.category}
-            value={category}
-            options={categoryOptions}
-            onChange={(v) => setParam("category", v)}
-            align={dir === "rtl" ? "end" : "start"}
-            fullWidth
-          />
-          <AnimatedSelect
-            label={t.shop.sortBy}
-            value={sort}
-            options={sortOptions}
-            onChange={(v) => setParam("sort", v)}
-            align={dir === "rtl" ? "start" : "end"}
-            fullWidth
-          />
-        </div>
+          <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-saffron uppercase">
+            {t.brand}
+          </p>
+          <h1 className="mt-2 font-display text-3xl text-bg-charcoal text-balance sm:text-4xl md:text-5xl">
+            {t.shop.title}
+          </h1>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-limoo/70 sm:text-base">
+            {t.shop.subtitle}
+          </p>
+        </motion.header>
 
-        {/* Desktop: horizontal category pills + sort */}
-        <div
-          className={cn(
-            "hidden lg:flex lg:items-center lg:justify-between lg:gap-4",
-            dir === "rtl" && "lg:flex-row-reverse",
-          )}
-        >
+        <div className="mt-8 sm:mt-10">
           <ShopCategoryScroller
             category={category}
             onSelect={(id) => setParam("category", id)}
           />
-          <AnimatedSelect
-            label={t.shop.sortBy}
-            value={sort}
-            options={sortOptions}
-            onChange={(v) => setParam("sort", v)}
-            align={dir === "rtl" ? "start" : "end"}
-            compact
-          />
-        </div>
-      </div>
 
-      <p
-        className={cn(
-          "mt-4 text-xs tabular-nums text-limoo/50",
-          dir === "rtl" ? "text-right" : "text-left",
-        )}
-      >
-        {loading
-          ? t.shop.loading
-          : t.shop.resultCount.replace("{count}", String(list.length))}
-      </p>
-
-      <div className="mt-6 sm:mt-8">
-        {loading ? (
-          <ProductGridSkeleton />
-        ) : list.length === 0 ? (
-          <p
-            className={`py-20 text-limoo/60 ${
-              dir === "rtl" ? "text-right" : "text-left"
-            }`}
+          <div
+            className={cn(
+              "mt-5 flex items-center justify-between gap-3 border-b border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] pb-4",
+              dir === "rtl" && "flex-row-reverse",
+            )}
           >
-            {t.shop.empty}
-          </p>
-        ) : (
-          <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
-            {list.map((product, i) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                index={i}
-                reveal={reveal}
-                onQuickView={setQuickView}
-              />
-            ))}
+            <p className="text-xs tabular-nums text-limoo/50">
+              {loading
+                ? t.shop.loading
+                : t.shop.resultCount.replace("{count}", String(list.length))}
+            </p>
+            <AnimatedSelect
+              label={t.shop.sortBy}
+              value={sort}
+              options={sortOptions}
+              onChange={(v) => setParam("sort", v)}
+              align={dir === "rtl" ? "start" : "end"}
+              compact
+            />
           </div>
-        )}
-      </div>
+        </div>
 
-      <QuickViewModal
-        product={quickView}
-        onClose={() => setQuickView(null)}
-      />
+        <div className="mt-6 sm:mt-8">
+          {loading ? (
+            <ProductGridSkeleton />
+          ) : list.length === 0 ? (
+            <p
+              className={`py-20 text-limoo/60 ${
+                dir === "rtl" ? "text-right" : "text-left"
+              }`}
+            >
+              {t.shop.empty}
+            </p>
+          ) : (
+            <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
+              {list.map((product, i) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  index={i}
+                  reveal={reveal}
+                  onQuickView={setQuickView}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        <QuickViewModal
+          product={quickView}
+          onClose={() => setQuickView(null)}
+        />
+      </div>
     </div>
   );
 }

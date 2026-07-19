@@ -5,10 +5,10 @@ export type FoodDishId =
   | "herbKitchen";
 
 export const FOOD_IMAGES: Record<FoodDishId, string> = {
-  jeweledRice: "/images/food/jeweled-rice.png",
-  ghormehSabzi: "/images/food/ghormeh-sabzi.png",
-  saffronChicken: "/images/food/saffron-chicken.png",
-  herbKitchen: "/images/food/herb-kitchen.png",
+  jeweledRice: "/images/food/5973457901764415083.jpg", // sholeh zard / saffron rice aesthetic
+  ghormehSabzi: "/images/food/5970653047601958513.jpg", // ash / herb stew bowl
+  saffronChicken: "/images/food/5972976972801445348.jpg", // stuffed chicken + saffron rice
+  herbKitchen: "/images/food/5973138738449681890.jpg", // pantry jars
 };
 
 export const PRODUCT_PLACEHOLDER = "/images/products/placeholder.svg";
@@ -22,33 +22,6 @@ export function resolveProductImage(
   if (fallback && !fallback.endsWith("placeholder.svg")) return fallback;
   return FOOD_IMAGES[dishForCategory(category, slug)];
 }
-
-export const LANDING_DISHES: {
-  id: FoodDishId;
-  momentKey: "rice" | "ghormeh" | "chicken" | "herbs";
-  shopHref: string;
-}[] = [
-  {
-    id: "jeweledRice",
-    momentKey: "rice",
-    shopHref: "/shop?category=rice",
-  },
-  {
-    id: "ghormehSabzi",
-    momentKey: "ghormeh",
-    shopHref: "/shop?category=spices",
-  },
-  {
-    id: "saffronChicken",
-    momentKey: "chicken",
-    shopHref: "/shop?category=saffron",
-  },
-  {
-    id: "herbKitchen",
-    momentKey: "herbs",
-    shopHref: "/shop?category=spices",
-  },
-];
 
 export function dishForCategory(category: string, slug = ""): FoodDishId {
   const key = `${category} ${slug}`.toLowerCase();

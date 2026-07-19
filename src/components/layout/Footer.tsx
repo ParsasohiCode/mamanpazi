@@ -8,9 +8,17 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mf-section border-t border-border/40 bg-bg-cream !py-12 sm:!py-14">
+    <footer className="mf-section relative overflow-x-clip border-t border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] !py-12 sm:!py-14">
       <div
-        className={`mf-section-inner flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between ${
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, color-mix(in srgb, var(--peach) 28%, var(--bg-cream)), var(--bg-cream))",
+        }}
+        aria-hidden
+      />
+      <div
+        className={`relative mf-section-inner flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between ${
           dir === "rtl" ? "lg:flex-row-reverse text-right" : "text-left"
         }`}
       >
@@ -49,7 +57,7 @@ export function Footer() {
         </div>
       </div>
       <p
-        className={`mf-section-inner mt-10 text-caption text-limoo/45 ${
+        className={`relative mf-section-inner mt-10 text-caption text-limoo/45 ${
           dir === "rtl" ? "text-right" : "text-left"
         }`}
       >

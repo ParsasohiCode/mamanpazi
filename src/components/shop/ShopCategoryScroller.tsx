@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { BrandImage } from "@/components/ui/BrandImage";
+import { FOOD_IMAGES } from "@/lib/foodImages";
 import { SHOP_CATEGORIES } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
@@ -11,7 +13,16 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-/** Horizontal category scroller — progress stepper + edge fade (mobile). */
+const CATEGORY_IMAGE: Record<string, string> = {
+  all: FOOD_IMAGES.jeweledRice,
+  saffron: FOOD_IMAGES.saffronChicken,
+  rice: FOOD_IMAGES.jeweledRice,
+  spices: FOOD_IMAGES.herbKitchen,
+  sweets: FOOD_IMAGES.ghormehSabzi,
+  pantry: FOOD_IMAGES.herbKitchen,
+};
+
+/** Circular category browse — warm home-style chips, horizontal on mobile. */
 export function ShopCategoryScroller({ category, onSelect }: Props) {
   const { t, locale, dir } = useLanguage();
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -68,18 +79,6 @@ export function ShopCategoryScroller({ category, onSelect }: Props) {
     requestAnimationFrame(updateScroll);
   }, [category, updateScroll]);
 
-  const fadeMask = (() => {
-    if (!canScrollMore && !canScrollBack) return undefined;
-    const toEnd = dir === "rtl" ? "to left" : "to right";
-    if (canScrollMore && canScrollBack) {
-      return `linear-gradient(${toEnd}, transparent 0%, black 10%, black 72%, transparent 100%)`;
-    }
-    if (canScrollMore) {
-      return `linear-gradient(${toEnd}, black 0%, black 68%, transparent 100%)`;
-    }
-    return `linear-gradient(${toEnd}, transparent 0%, black 12%, black 100%)`;
-  })();
-
   const thumbWidthPct = Math.max(18, thumbRatio * 100);
   const travel = 100 - thumbWidthPct;
   const thumbLeftPct =
@@ -88,69 +87,87 @@ export function ShopCategoryScroller({ category, onSelect }: Props) {
   return (
     <div className="min-w-0 w-full">
       <div
-        className="relative min-w-0"
-        style={
-          fadeMask
-            ? { WebkitMaskImage: fadeMask, maskImage: fadeMask }
-            : undefined
-        }
+        ref={scrollerRef}
+        className={cn(
+          "-mx-1 flex gap-3.5 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] sm:gap-5 [&::-webkit-scrollbar]:hidden",
+          "lg:gap-6 lg:overflow-visible",
+          dir === "rtl" && "flex-row-reverse",
+        )}
+        role="tablist"
+        aria-label={t.shop.filterBy}
       >
-        <div
-          ref={scrollerRef}
-          className={cn(
-            "-mx-1 flex gap-1.5 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-            dir === "rtl" && "flex-row-reverse",
-          )}
-          role="tablist"
-          aria-label={t.shop.filterBy}
-        >
-          {SHOP_CATEGORIES.map((cat) => {
-            const active = category === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                data-cat={cat.id}
-                aria-selected={active}
-                onClick={() => onSelect(cat.id)}
+        {SHOP_CATEGORIES.map((cat) => {
+          const active = category === cat.id;
+          const img = CATEGORY_IMAGE[cat.id] ?? FOOD_IMAGES.jeweledRice;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              data-cat={cat.id}
+              aria-selected={active}
+              onClick={() => onSelect(cat.id)}
+              className={cn(
+                "pressable group flex w-[4.75rem] shrink-0 flex-col items-center gap-2 sm:w-[5.5rem] lg:w-auto lg:min-w-[5.75rem]",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream",
+              )}
+            >
+              <span
                 className={cn(
-                  "pressable relative shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-xs transition-colors sm:min-h-[var(--touch)] sm:px-3.5 sm:text-sm",
+                  "relative flex h-[4.75rem] w-[4.75rem] items-center justify-center rounded-full transition-all duration-300 sm:h-[5.5rem] sm:w-[5.5rem]",
+                  "bg-[color-mix(in_srgb,var(--peach)_65%,white)]",
+                  "shadow-[0_8px_20px_-8px_color-mix(in_srgb,var(--limoo)_20%,transparent)]",
                   active
-                    ? "text-bg-charcoal"
-                    : "text-limoo/65 hover:text-bg-charcoal active:text-bg-charcoal",
+                    ? "ring-2 ring-saffron ring-offset-2 ring-offset-bg-cream scale-[1.03]"
+                    : "ring-1 ring-transparent group-hover:-translate-y-0.5 group-hover:ring-saffron/30",
                 )}
               >
+                <span className="relative h-[78%] w-[78%] overflow-hidden rounded-full">
+                  <BrandImage
+                    src={img}
+                    alt=""
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="88px"
+                  />
+                </span>
                 {active ? (
                   <motion.span
-                    layoutId="shop-cat-pill"
-                    className="absolute inset-0 rounded-full bg-saffron/25"
+                    layoutId="shop-cat-glow"
+                    className="pointer-events-none absolute inset-0 rounded-full bg-saffron/10"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 ) : null}
-                <span className="relative z-10">
-                  {locale === "fa" ? cat.fa : cat.en}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+              </span>
+              <span
+                className={cn(
+                  "text-center text-[0.6875rem] font-medium leading-snug sm:text-xs",
+                  active ? "text-bg-charcoal" : "text-limoo/65",
+                )}
+              >
+                {locale === "fa" ? cat.fa : cat.en}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      <div
-        className="relative mx-auto mt-2.5 h-1 w-14 overflow-hidden rounded-full bg-limoo/15 lg:hidden"
-        aria-hidden
-      >
-        <motion.div
-          className="absolute inset-y-0 rounded-full bg-saffron/70"
-          initial={false}
-          animate={{
-            width: `${thumbWidthPct}%`,
-            left: `${thumbLeftPct}%`,
-          }}
-          transition={{ type: "spring", stiffness: 380, damping: 36 }}
-        />
-      </div>
+      {(canScrollMore || canScrollBack) && (
+        <div
+          className="relative mx-auto mt-3 h-1 w-14 overflow-hidden rounded-full bg-limoo/15 lg:hidden"
+          aria-hidden
+        >
+          <motion.div
+            className="absolute inset-y-0 rounded-full bg-saffron/70"
+            initial={false}
+            animate={{
+              width: `${thumbWidthPct}%`,
+              left: `${thumbLeftPct}%`,
+            }}
+            transition={{ type: "spring", stiffness: 380, damping: 36 }}
+          />
+        </div>
+      )}
     </div>
   );
 }

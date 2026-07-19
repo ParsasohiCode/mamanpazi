@@ -42,12 +42,20 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-bg-charcoal px-6 py-16">
+    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden px-6 py-16">
       <div
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--saffron) 35%, transparent), transparent 50%), radial-gradient(ellipse at 70% 80%, color-mix(in srgb, var(--sumac) 28%, transparent), transparent 45%)",
+            "linear-gradient(165deg, color-mix(in srgb, var(--peach) 50%, white) 0%, var(--bg-cream) 40%, color-mix(in srgb, var(--apricot) 16%, var(--bg-cream)) 100%)",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          background:
+            "radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--saffron) 28%, transparent), transparent 50%), radial-gradient(ellipse at 70% 80%, color-mix(in srgb, var(--sumac) 14%, transparent), transparent 45%)",
         }}
         aria-hidden
       />
@@ -61,7 +69,7 @@ export default function AdminLoginPage() {
             : { opacity: 1, y: 0, x: 0 }
         }
         transition={{ duration: error ? 0.45 : 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-md rounded-3xl border border-white/10 bg-bg-cream p-7 shadow-lift md:p-9"
+        className="relative z-10 w-full max-w-md rounded-3xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_40%,white),color-mix(in_srgb,var(--bg-cream)_94%,white))] p-7 shadow-[0_20px_48px_-18px_color-mix(in_srgb,var(--limoo)_28%,transparent)] md:p-9"
       >
         <div className={dir === "rtl" ? "text-right" : "text-left"}>
           <p className="text-xs font-medium tracking-[0.2em] text-saffron uppercase">
@@ -110,7 +118,7 @@ export default function AdminLoginPage() {
 
         <div
           className={cn(
-            "mt-6 rounded-xl bg-muted/60 px-4 py-3 text-xs leading-relaxed text-limoo/70",
+            "mt-6 rounded-xl border border-[color-mix(in_srgb,var(--limoo)_8%,transparent)] bg-peach/35 px-4 py-3 text-xs leading-relaxed text-limoo/70",
             dir === "rtl" ? "text-right" : "text-left",
           )}
         >
