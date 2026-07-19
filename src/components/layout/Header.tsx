@@ -52,7 +52,7 @@ function isProductPage(pathname: string) {
 }
 
 export function Header() {
-  const { t, locale, toggleLocale, dir } = useLanguage();
+  const { t, locale, setLocale, toggleLocale, dir } = useLanguage();
   const pathname = usePathname();
   const openCart = useCartStore((s) => s.openCart);
   const items = useCartStore((s) => s.items);
@@ -273,7 +273,7 @@ export function Header() {
                 </button>
               </div>
 
-              <ul className="flex-1 space-y-0.5 overflow-y-auto px-3 py-3">
+              <ul className="flex-1 space-y-0.5 overflow-y-auto px-3 pt-3 pb-4">
                 {MOBILE_LINKS.map((link) => {
                   const active =
                     link.href === "/"
@@ -330,6 +330,46 @@ export function Header() {
                   );
                 })}
               </ul>
+
+              <div
+                className={cn(
+                  "mt-1 border-t border-border/40 px-4 pt-4 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))]",
+                  dir === "rtl" && "text-right",
+                )}
+              >
+                <p className="mb-3 px-0.5 text-[0.65rem] font-medium tracking-wide text-limoo/45 uppercase">
+                  {t.common.language}
+                </p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setLocale("en")}
+                    className={cn(
+                      "flex min-h-12 items-center justify-center rounded-xl text-sm font-medium transition-colors",
+                      locale === "en"
+                        ? "bg-saffron/25 text-bg-charcoal"
+                        : "bg-muted/60 text-limoo/75 active:bg-muted",
+                    )}
+                    aria-pressed={locale === "en"}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLocale("fa")}
+                    className={cn(
+                      "flex min-h-12 items-center justify-center rounded-xl text-sm font-medium transition-colors",
+                      locale === "fa"
+                        ? "bg-saffron/25 text-bg-charcoal"
+                        : "bg-muted/60 text-limoo/75 active:bg-muted",
+                    )}
+                    aria-pressed={locale === "fa"}
+                    dir="rtl"
+                  >
+                    فارسی
+                  </button>
+                </div>
+              </div>
             </motion.nav>
           </motion.div>
         ) : null}
