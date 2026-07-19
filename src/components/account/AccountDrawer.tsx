@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Eye,
   Heart,
   Home,
   LogOut,
@@ -73,12 +72,6 @@ export function AccountDrawer({ open, onClose }: Props) {
       label: t.account.nav.addresses,
       href: "/account?section=addresses",
       icon: <Home className="h-full w-full" />,
-    },
-    {
-      id: "viewed",
-      label: t.account.nav.viewed,
-      href: "/account?section=viewed",
-      icon: <Eye className="h-full w-full" />,
     },
     {
       id: "favorites",

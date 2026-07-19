@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Eye,
   Heart,
   Home,
   LogOut,
@@ -32,7 +31,6 @@ export type AccountSection =
   | "orders"
   | "reviews"
   | "addresses"
-  | "viewed"
   | "favorites"
   | "settings";
 
@@ -40,7 +38,6 @@ const SECTIONS: AccountSection[] = [
   "orders",
   "reviews",
   "addresses",
-  "viewed",
   "favorites",
   "settings",
 ];
@@ -62,7 +59,6 @@ export function AccountPageContent() {
   const profile = useAccountStore((s) => s.profile);
   const logout = useAccountStore((s) => s.logout);
   const favorites = useAccountStore((s) => s.favorites);
-  const recentlyViewed = useAccountStore((s) => s.recentlyViewed);
 
   const hydrated = usePersistHydrated([useAccountStore.persist]);
 
@@ -105,13 +101,6 @@ export function AccountPageContent() {
       Icon: Home,
     },
     {
-      id: "viewed",
-      label: t.account.nav.viewed,
-      href: "/account?section=viewed",
-      icon: <Eye className="h-full w-full" />,
-      Icon: Eye,
-    },
-    {
       id: "favorites",
       label: t.account.nav.favorites,
       href: "/account?section=favorites",
@@ -132,7 +121,6 @@ export function AccountPageContent() {
     orders: t.account.nav.orders,
     reviews: t.account.nav.reviews,
     addresses: t.account.nav.addresses,
-    viewed: t.account.nav.viewed,
     favorites: t.account.nav.favorites,
     settings: t.account.nav.settings,
   };
@@ -274,16 +262,6 @@ export function AccountPageContent() {
                 <ReviewsPanel dir={dir} locale={locale} />
               ) : null}
               {section === "addresses" ? <AddressesPanel dir={dir} /> : null}
-              {section === "viewed" ? (
-                <ProductIdGrid
-                  ids={recentlyViewed}
-                  dir={dir}
-                  locale={locale}
-                  emptyTitle={t.account.viewed.emptyTitle}
-                  emptyBody={t.account.viewed.emptyBody}
-                  showFavoriteToggle
-                />
-              ) : null}
               {section === "favorites" ? (
                 <ProductIdGrid
                   ids={favorites}

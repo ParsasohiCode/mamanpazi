@@ -23,6 +23,7 @@ import {
 } from "framer-motion";
 import { Suspense, useState } from "react";
 import { AccountDrawer } from "@/components/account/AccountDrawer";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useCartStore } from "@/stores/cartStore";
 import { useCartHydrated } from "@/hooks/useCartHydrated";
@@ -144,18 +145,26 @@ export function Header() {
               </button>
               <Link
                 href="/"
-                className="font-display truncate text-base text-bg-charcoal sm:text-lg"
+                className="flex min-w-0 items-center gap-2 font-display text-base text-bg-charcoal sm:text-lg"
               >
-                {t.brand}
+                <BrandLogo
+                  href={false}
+                  size={28}
+                  priority
+                  className="shrink-0"
+                  alt=""
+                />
+                <span className="truncate">{t.brand}</span>
               </Link>
             </div>
 
             <div className="hidden min-w-0 flex-1 items-center gap-3 lg:flex lg:gap-4">
               <Link
                 href="/"
-                className="font-display shrink-0 text-lg text-bg-charcoal lg:text-xl"
+                className="flex shrink-0 items-center gap-2.5 font-display text-lg text-bg-charcoal lg:text-xl"
               >
-                {t.brand}
+                <BrandLogo href={false} size={34} priority className="shrink-0" alt="" />
+                <span>{t.brand}</span>
               </Link>
               <HeaderNav />
             </div>
@@ -250,7 +259,10 @@ export function Header() {
                   dir === "rtl" && "flex-row-reverse",
                 )}
               >
-                <p className="font-display text-xl text-bg-charcoal">{t.brand}</p>
+                <p className="flex items-center gap-2 font-display text-xl text-bg-charcoal">
+                  <BrandLogo href={false} size={30} alt="" />
+                  {t.brand}
+                </p>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}

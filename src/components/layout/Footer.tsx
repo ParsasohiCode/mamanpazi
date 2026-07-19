@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 export function Footer() {
@@ -23,7 +24,11 @@ export function Footer() {
         }`}
       >
         <div>
-          <p className="font-display text-bg-charcoal" style={{ fontSize: "var(--text-h3)" }}>
+          <p
+            className="flex items-center gap-2.5 font-display text-bg-charcoal"
+            style={{ fontSize: "var(--text-h3)" }}
+          >
+            <BrandLogo href={false} size={40} alt="" />
             {t.brand}
           </p>
           <p className="mt-2 max-w-sm text-limoo/70">{t.tagline}</p>

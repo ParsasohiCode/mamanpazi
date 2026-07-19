@@ -13,9 +13,16 @@ export type ProductRating = {
 };
 
 /** Size / pack option — price & stock come from the server (mocked in JSON). */
+export type WeightUnit = "g" | "kg";
+
 export type ProductVariant = {
   id: string;
+  /** Display label, e.g. "100g" or "1kg". */
   label: string;
+  /** Numeric weight used in admin (optional for legacy seed data). */
+  weight?: number;
+  /** Gram or kilogram — optional for legacy seed data. */
+  unit?: WeightUnit;
   price: number;
   compareAtPrice?: number;
   inStock: boolean;

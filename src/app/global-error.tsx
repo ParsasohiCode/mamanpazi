@@ -25,7 +25,7 @@ export default function GlobalError({
           <p style={{ letterSpacing: "0.2em", textTransform: "uppercase", color: "#9c3b2e", fontSize: "0.75rem" }}>
             Error
           </p>
-          <h1 style={{ marginTop: "1rem", fontSize: "1.875rem", fontWeight: 600 }}>Mamanpazi</h1>
+          <h1 style={{ marginTop: "1rem", fontSize: "1.875rem", fontWeight: 600 }}>Mamanpaz</h1>
           <p style={{ marginTop: "1rem", color: "#4a3b2a", lineHeight: 1.6 }}>
             Something unexpected happened. Refresh to try again.
           </p>

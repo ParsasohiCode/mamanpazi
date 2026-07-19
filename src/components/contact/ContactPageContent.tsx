@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { notifyEmailSent } from "@/lib/notify";
 import { z } from "zod";
 import { CheckoutField } from "@/components/checkout/CheckoutField";
+import { ContactSocialDock } from "@/components/contact/ContactSocialDock";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { withRequest } from "@/stores/uiStore";
@@ -143,7 +144,7 @@ export function ContactPageContent() {
         </div>
       </section>
 
-      <section ref={formRef} className="px-6 pb-28 md:px-12">
+      <section ref={formRef} className="px-6 pb-40 md:px-12 md:pb-44">
         <motion.div
           className="mx-auto max-w-2xl rounded-2xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_35%,white),color-mix(in_srgb,var(--bg-cream)_94%,white))] p-6 shadow-[0_16px_40px_-18px_color-mix(in_srgb,var(--limoo)_22%,transparent)] md:p-10"
           initial={reduced ? false : { opacity: 0, y: 28 }}
@@ -279,6 +280,8 @@ export function ContactPageContent() {
           )}
         </motion.div>
       </section>
+
+      <ContactSocialDock />
     </div>
   );
 }

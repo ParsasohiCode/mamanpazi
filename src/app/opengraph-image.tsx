@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Mamanpazi — Homemade Persian Flavor";
+export const alt = "Mamanpaz — Homemade Persian Flavor";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,7 +31,7 @@ export default function OpenGraphImage() {
           }}
         />
         <div style={{ fontSize: 72, color: "#211712", letterSpacing: "-0.02em" }}>
-          Mamanpazi
+          Mamanpaz
         </div>
         <div style={{ fontSize: 28, color: "#4a3b2a", marginTop: 16, opacity: 0.85 }}>
           Homemade Persian flavor · Canada

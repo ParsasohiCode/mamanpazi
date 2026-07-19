@@ -132,6 +132,7 @@ export function QuickViewModal({ product, onClose }: Props) {
               accent={product.accent}
               category={product.category}
               slug={product.slug}
+              image={product.image}
               name={product.name[locale]}
               className="h-48 w-full shrink-0 sm:h-auto sm:w-[44%]"
             />

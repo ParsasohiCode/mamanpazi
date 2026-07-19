@@ -16,6 +16,7 @@ import {
 } from "./translations";
 
 export const LOCALE_CHOSEN_KEY = "mamanpazi-locale-chosen";
+export const LANG_PENDING_CLASS = "lang-pending";
 
 type LanguageContextValue = {
   locale: Locale;
@@ -45,6 +46,11 @@ function emit() {
   listeners.forEach((l) => l());
 }
 
+function syncLangPendingClass(chosen: boolean) {
+  if (typeof document === "undefined") return;
+  document.documentElement.classList.toggle(LANG_PENDING_CLASS, !chosen);
+}
+
 function readStorage(): LocaleSnapshot {
   try {
     const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY) as Locale | null;
@@ -52,7 +58,7 @@ function readStorage(): LocaleSnapshot {
     const locale = stored === "fa" || stored === "en" ? stored : "en";
     return { locale, chosen };
   } catch {
-    return { locale: "en", chosen: true };
+    return { locale: "en", chosen: false };
   }
 }
 
@@ -66,6 +72,7 @@ function subscribe(onStoreChange: () => void) {
     ) {
       memorySnap = readStorage();
       applyDocumentLocale(memorySnap.locale);
+      syncLangPendingClass(memorySnap.chosen);
       emit();
     }
   };
@@ -74,6 +81,7 @@ function subscribe(onStoreChange: () => void) {
   // One-time hydrate from storage when the first subscriber mounts
   if (listeners.size === 1) {
     const next = readStorage();
+    syncLangPendingClass(next.chosen);
     if (
       next.locale !== memorySnap.locale ||
       next.chosen !== memorySnap.chosen
@@ -109,6 +117,7 @@ function writeLocale(locale: Locale, chosen: boolean) {
   if (chosen) window.localStorage.setItem(LOCALE_CHOSEN_KEY, "1");
   memorySnap = { locale, chosen };
   applyDocumentLocale(locale);
+  syncLangPendingClass(chosen);
   emit();
 }
 

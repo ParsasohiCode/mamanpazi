@@ -1,12 +1,12 @@
 "use client";
 
-import { BrandImage } from "@/components/ui/BrandImage";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { CalendarHeart, ShoppingBag } from "lucide-react";
+import { HeroImageSlider } from "@/components/home/HeroImageSlider";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
-import { FOOD_IMAGES } from "@/lib/foodImages";
 import { cn } from "@/lib/utils";
 
 export function HeroSection() {
@@ -53,14 +53,20 @@ export function HeroSection() {
             dir === "rtl" ? "items-end text-right" : "items-start text-left",
           )}
         >
-          <motion.p
+          <motion.div
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-[1.4rem] leading-none text-saffron sm:text-3xl lg:text-4xl"
+            className={cn(
+              "flex items-center gap-2.5 sm:gap-3",
+              dir === "rtl" && "flex-row-reverse",
+            )}
           >
-            {t.brand}
-          </motion.p>
+            <BrandLogo href={false} size={48} priority alt="" />
+            <p className="font-display text-[1.4rem] leading-none text-saffron sm:text-3xl lg:text-4xl">
+              {t.brand}
+            </p>
+          </motion.div>
 
           <motion.h1
             initial={reduced ? false : { opacity: 0, y: 22 }}
@@ -107,42 +113,12 @@ export function HeroSection() {
         </div>
 
         <motion.div
-          initial={reduced ? false : { opacity: 0, scale: 0.94, y: 18 }}
+          initial={reduced ? false : { opacity: 0, scale: 0.97, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.12, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="order-1 relative mx-auto w-full max-w-[15.5rem] sm:max-w-[22rem] lg:order-2 lg:max-w-none"
+          className="order-1 relative mx-auto w-full max-w-[22rem] sm:max-w-[28rem] lg:order-2 lg:max-w-none"
         >
-          <div
-            className="pointer-events-none absolute -inset-4 rounded-full opacity-70 sm:-inset-8"
-            style={{
-              background:
-                "radial-gradient(circle, color-mix(in srgb, var(--saffron) 28%, transparent) 0%, transparent 68%)",
-            }}
-            aria-hidden
-          />
-          <motion.div
-            className="relative aspect-square overflow-hidden rounded-full border-[6px] border-[color-mix(in_srgb,var(--bg-cream)_85%,white)] shadow-[0_24px_50px_-18px_color-mix(in_srgb,var(--limoo)_35%,transparent)]"
-            animate={
-              reduced
-                ? undefined
-                : { y: [0, -8, 0] }
-            }
-            transition={
-              reduced
-                ? undefined
-                : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }
-            }
-          >
-            <BrandImage
-              src={FOOD_IMAGES.jeweledRice}
-              alt=""
-              fill
-              priority
-              quality={88}
-              className="object-cover"
-              sizes="(max-width: 1024px) 70vw, 40vw"
-            />
-          </motion.div>
+          <HeroImageSlider />
         </motion.div>
       </div>
     </section>

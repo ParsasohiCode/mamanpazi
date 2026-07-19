@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { BrandImage } from "@/components/ui/BrandImage";
 import { FOOD_IMAGES } from "@/lib/foodImages";
 import { SHOP_CATEGORIES } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { useAdminStore } from "@/stores/adminStore";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -13,23 +14,49 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-const CATEGORY_IMAGE: Record<string, string> = {
-  all: FOOD_IMAGES.jeweledRice,
-  saffron: FOOD_IMAGES.saffronChicken,
-  rice: FOOD_IMAGES.jeweledRice,
-  spices: FOOD_IMAGES.herbKitchen,
-  sweets: FOOD_IMAGES.ghormehSabzi,
-  pantry: FOOD_IMAGES.herbKitchen,
+type ScrollerCategory = {
+  id: string;
+  en: string;
+  fa: string;
+  image: string;
 };
 
 /** Circular category browse — warm home-style chips, horizontal on mobile. */
 export function ShopCategoryScroller({ category, onSelect }: Props) {
   const { t, locale, dir } = useLanguage();
+  const adminCategories = useAdminStore((s) => s.categories);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [thumbRatio, setThumbRatio] = useState(1);
   const [canScrollMore, setCanScrollMore] = useState(false);
   const [canScrollBack, setCanScrollBack] = useState(false);
+
+  const categories = useMemo((): ScrollerCategory[] => {
+    const labels = new Map(
+      SHOP_CATEGORIES.map((c) => [c.id, c] as const),
+    );
+    const allLabel = labels.get("all");
+    const items: ScrollerCategory[] = [
+      {
+        id: "all",
+        en: allLabel?.en ?? "All",
+        fa: allLabel?.fa ?? "همه",
+        image: FOOD_IMAGES.jeweledRice,
+      },
+    ];
+
+    for (const cat of adminCategories) {
+      if (cat.id === "all") continue;
+      const known = labels.get(cat.id as (typeof SHOP_CATEGORIES)[number]["id"]);
+      items.push({
+        id: cat.id,
+        en: known?.en ?? cat.name,
+        fa: known?.fa ?? cat.name,
+        image: cat.image || FOOD_IMAGES.herbKitchen,
+      });
+    }
+    return items;
+  }, [adminCategories]);
 
   const updateScroll = useCallback(() => {
     const el = scrollerRef.current;
@@ -89,16 +116,15 @@ export function ShopCategoryScroller({ category, onSelect }: Props) {
       <div
         ref={scrollerRef}
         className={cn(
-          "-mx-1 flex gap-3.5 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] sm:gap-5 [&::-webkit-scrollbar]:hidden",
-          "lg:gap-6 lg:overflow-visible",
+          "-mx-1 flex gap-3.5 overflow-x-auto overscroll-x-contain px-1 pt-2.5 pb-1.5 [scrollbar-width:none] sm:gap-5 [&::-webkit-scrollbar]:hidden",
+          "lg:gap-6 lg:overflow-visible lg:pt-1",
           dir === "rtl" && "flex-row-reverse",
         )}
         role="tablist"
         aria-label={t.shop.filterBy}
       >
-        {SHOP_CATEGORIES.map((cat) => {
+        {categories.map((cat) => {
           const active = category === cat.id;
-          const img = CATEGORY_IMAGE[cat.id] ?? FOOD_IMAGES.jeweledRice;
           return (
             <button
               key={cat.id}
@@ -124,7 +150,7 @@ export function ShopCategoryScroller({ category, onSelect }: Props) {
               >
                 <span className="relative h-[78%] w-[78%] overflow-hidden rounded-full">
                   <BrandImage
-                    src={img}
+                    src={cat.image}
                     alt=""
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

@@ -1,12 +1,12 @@
-# Mamanpazi
+# Mamanpaz
 
 Online storefront for homemade Persian food and pantry ingredients, shipping across Canada. Bilingual (English / فارسی).
 
 ## Clone & run
 
 ```bash
-git clone https://github.com/ParsasohiCode/mamanpazi2.git
-cd mamanpazi2
+git clone https://github.com/ParsasohiCode/mamanpaz.git
+cd mamanpaz
 npm install
 npm run dev
 ```

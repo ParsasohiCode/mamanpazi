@@ -61,9 +61,13 @@ export function getProductGallery(
   category: string,
   slug = "",
   images?: string[] | null,
+  primaryImage?: string | null,
 ): string[] {
   if (images && images.length > 0) {
     return images.filter(Boolean);
+  }
+  if (primaryImage && !primaryImage.endsWith("placeholder.svg")) {
+    return [primaryImage];
   }
   const primary = dishForCategory(category, slug);
   const rest = ALL_DISHES.filter((d) => d !== primary);

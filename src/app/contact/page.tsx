@@ -3,7 +3,7 @@ import { ContactPageContent } from "@/components/contact/ContactPageContent";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Write to the Mamanpazi kitchen — orders, spices, and recipe memories.",
+  description: "Write to the Mamanpaz kitchen — orders, spices, and recipe memories.",
 };
 
 export default function ContactPage() {

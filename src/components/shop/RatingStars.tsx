@@ -21,6 +21,7 @@ export function RatingStars({
   const star = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
   return (
     <div
+      dir="ltr"
       className={cn("inline-flex items-center gap-1.5 tabular-nums", className)}
       aria-label={`Rated ${value.toFixed(1)} out of 5${count != null ? `, ${count} reviews` : ""}`}
     >

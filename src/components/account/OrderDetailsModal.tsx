@@ -117,6 +117,7 @@ export function OrderDetailsModal({ order, onClose }: Props) {
                       accent={item.accent ?? "#E2A227"}
                       category={item.category ?? ""}
                       slug={item.slug}
+                      image={item.image}
                       className="h-14 w-14 shrink-0 rounded-xl"
                     />
                     <div className="min-w-0 flex-1">

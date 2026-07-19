@@ -11,6 +11,7 @@ type Props = {
   category: string;
   slug?: string;
   images?: string[];
+  image?: string;
   className?: string;
   name?: string;
   sizes?: string;
@@ -25,11 +26,12 @@ export function ProductImageCarousel({
   category,
   slug = "",
   images,
+  image,
   className,
   name,
   sizes = "(max-width: 768px) 100vw, 50vw",
 }: Props) {
-  const gallery = getProductGallery(category, slug, images);
+  const gallery = getProductGallery(category, slug, images, image);
   const multi = gallery.length > 1;
   const [index, setIndex] = useState(0);
   const touchX = useRef<number | null>(null);

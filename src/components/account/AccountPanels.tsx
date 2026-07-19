@@ -78,6 +78,7 @@ export function OrdersPanel({
                   accent={item.accent ?? "#E2A227"}
                   category={item.category ?? ""}
                   slug={item.slug}
+                  image={item.image}
                   className="h-12 w-12 shrink-0 rounded-lg sm:h-14 sm:w-14 sm:rounded-xl"
                 />
               ))}
@@ -415,25 +416,19 @@ export function ProductIdGrid({
         return (
           <li
             key={product.id}
-            className={cn(
-              "group relative flex min-w-0 gap-2.5 rounded-xl border border-border/40 p-2.5 sm:gap-3 sm:rounded-2xl sm:p-3",
-              dir === "rtl" && "flex-row-reverse",
-            )}
+            dir="ltr"
+            className="group relative flex min-w-0 gap-2.5 rounded-xl border border-border/40 p-2.5 sm:gap-3 sm:rounded-2xl sm:p-3"
           >
             <Link href={`/shop/${product.slug}`} className="shrink-0">
               <ProductVisual
                 accent={product.accent}
                 category={product.category}
                 slug={product.slug}
+                image={product.image}
                 className="h-14 w-14 rounded-lg sm:h-20 sm:w-20 sm:rounded-xl"
               />
             </Link>
-            <div
-              className={cn(
-                "min-w-0 flex-1 pe-7 sm:pe-8",
-                dir === "rtl" ? "text-right" : "text-left",
-              )}
-            >
+            <div className="min-w-0 flex-1 pr-9 text-left sm:pr-10">
               <Link
                 href={`/shop/${product.slug}`}
                 className="line-clamp-2 text-sm font-medium leading-snug text-bg-charcoal hover:text-saffron sm:text-base"
@@ -466,7 +461,7 @@ export function ProductIdGrid({
                     fav ? t.account.favorites.removed : t.account.favorites.added,
                   );
                 }}
-                className="pressable absolute top-2 end-2 flex h-8 w-8 items-center justify-center rounded-full bg-bg-cream/95 shadow-sm sm:h-9 sm:w-9"
+                className="pressable absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-bg-cream/95 shadow-sm sm:h-9 sm:w-9"
                 aria-label={t.account.favorites.toggle}
               >
                 <Heart

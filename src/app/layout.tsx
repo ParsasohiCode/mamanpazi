@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Fraunces, Inter, Vazirmatn } from "next/font/google";
 import { Providers } from "@/components/layout/Providers";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     "saffron",
     "homemade",
     "Canada",
-    "Mamanpazi",
+    "Mamanpaz",
   ],
   twitter: {
     card: "summary_large_image",
@@ -83,6 +84,13 @@ export default function RootLayout({
         className="flex min-h-full flex-col bg-bg-cream text-foreground"
         suppressHydrationWarning
       >
+        <Script
+          id="lang-pending-boot"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem("mamanpazi-locale-chosen")!=="1"){document.documentElement.classList.add("lang-pending");}}catch(e){document.documentElement.classList.add("lang-pending");}})();`,
+          }}
+        />
         <Providers>{children}</Providers>
       </body>
     </html>

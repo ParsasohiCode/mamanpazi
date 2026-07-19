@@ -5,7 +5,7 @@ import { AccountPageContent } from "@/components/account/AccountPageContent";
 export const metadata: Metadata = {
   title: "Account",
   description:
-    "Your Mamanpazi orders, addresses, favorites, and kitchen preferences.",
+    "Your Mamanpaz orders, addresses, favorites, and kitchen preferences.",
 };
 
 export default function AccountPage() {

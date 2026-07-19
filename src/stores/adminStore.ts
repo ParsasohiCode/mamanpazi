@@ -6,8 +6,14 @@ import customersJson from "@/data/customers.json";
 import messagesJson from "@/data/messages.json";
 import usersJson from "@/data/users.json";
 import commentsJson from "@/data/comments.json";
+import {
+  mergeCategoryLists,
+  normalizePersistedCategories,
+  toAdminCategory,
+} from "@/lib/adminCategories";
 import { resolveProductImage } from "@/lib/foodImages";
 import type {
+  AdminCategory,
   AdminComment,
   AdminCustomer,
   AdminMessage,
@@ -19,6 +25,7 @@ import type {
 
 type AdminState = {
   products: AdminProduct[];
+  categories: AdminCategory[];
   orders: AdminOrder[];
   customers: AdminCustomer[];
   messages: AdminMessage[];
@@ -27,6 +34,7 @@ type AdminState = {
   hydratedFromSeed: boolean;
   upsertProduct: (product: AdminProduct) => void;
   deleteProduct: (id: string) => void;
+  addCategory: (input: { name: string; image: string }) => AdminCategory | null;
   setOrderStatus: (id: string, status: OrderStatus) => void;
   markMessageRead: (id: string, read?: boolean) => void;
   deleteMessage: (id: string) => void;
@@ -44,8 +52,11 @@ function withResolvedImages(list: AdminProduct[]) {
   }));
 }
 
+const seededProducts = withResolvedImages(productsJson as AdminProduct[]);
+
 const seed = {
-  products: withResolvedImages(productsJson as AdminProduct[]),
+  products: seededProducts,
+  categories: normalizePersistedCategories(undefined, seededProducts),
   orders: ordersJson as AdminOrder[],
   customers: customersJson as AdminCustomer[],
   messages: messagesJson as AdminMessage[],
@@ -55,19 +66,55 @@ const seed = {
 
 export const useAdminStore = create<AdminState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       ...seed,
       hydratedFromSeed: true,
       upsertProduct: (product) =>
         set((s) => {
-          const idx = s.products.findIndex((p) => p.id === product.id);
-          if (idx === -1) return { products: [product, ...s.products] };
-          const products = [...s.products];
-          products[idx] = product;
-          return { products };
+          const normalized = {
+            ...product,
+            category: product.category.trim() || "spices",
+          };
+          const idx = s.products.findIndex((p) => p.id === normalized.id);
+          const products =
+            idx === -1
+              ? [normalized, ...s.products]
+              : s.products.map((p, i) => (i === idx ? normalized : p));
+          const ensureCat = toAdminCategory(normalized.category);
+          return {
+            products,
+            categories: mergeCategoryLists(s.categories, [ensureCat]),
+          };
         }),
       deleteProduct: (id) =>
         set((s) => ({ products: s.products.filter((p) => p.id !== id) })),
+      addCategory: ({ name, image }) => {
+        const cat = toAdminCategory({
+          id: "",
+          name,
+          image,
+        });
+        // Prefer slug from name; regenerate id properly
+        const created = toAdminCategory({
+          id: cat.id,
+          name: name.trim(),
+          image: image || cat.image,
+        });
+        const existing = get().categories;
+        if (
+          existing.some(
+            (c) =>
+              c.id === created.id ||
+              c.name.toLowerCase() === created.name.toLowerCase(),
+          )
+        ) {
+          return null;
+        }
+        set({
+          categories: mergeCategoryLists(existing, [created]),
+        });
+        return created;
+      },
       setOrderStatus: (id, status) =>
         set((s) => ({
           orders: s.orders.map((o) => (o.id === id ? { ...o, status } : o)),
@@ -96,6 +143,18 @@ export const useAdminStore = create<AdminState>()(
         set((s) => ({ comments: s.comments.filter((c) => c.id !== id) })),
       resetToSeed: () => set({ ...seed }),
     }),
-    { name: "mamanpazi-admin" },
+    {
+      name: "mamanpazi-admin",
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<AdminState>;
+        const products = p.products ?? current.products;
+        return {
+          ...current,
+          ...p,
+          products,
+          categories: normalizePersistedCategories(p.categories, products),
+        };
+      },
+    },
   ),
 );

@@ -64,4 +64,12 @@ export type AdminComment = {
   createdAt: string;
 };
 
+export type AdminCategory = {
+  /** Stable id used on products (e.g. "spices", "herbs"). */
+  id: string;
+  name: string;
+  /** Category photo — path or data URL. */
+  image: string;
+};
+
 export type AdminProduct = Product;

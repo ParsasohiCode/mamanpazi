@@ -7,6 +7,7 @@ type Props = {
   slug: string;
   accent: string;
   name: string;
+  image?: string;
   className?: string;
 };
 
@@ -16,6 +17,7 @@ export function ProductViewer({
   slug,
   accent,
   name,
+  image,
   className,
 }: Props) {
   return (
@@ -23,6 +25,7 @@ export function ProductViewer({
       accent={accent}
       category={category}
       slug={slug}
+      image={image}
       name={name}
       className={className}
     />

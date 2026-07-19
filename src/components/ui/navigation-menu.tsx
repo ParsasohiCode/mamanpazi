@@ -117,7 +117,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex flex-col gap-1 rounded-xl p-3 text-sm text-bg-charcoal outline-none transition-colors",
+        "rounded-xl text-sm text-bg-charcoal outline-none transition-colors",
         "hover:bg-saffron/15 focus:bg-saffron/15",
         "data-[active=true]:bg-saffron/20",
         "focus-visible:ring-2 focus-visible:ring-saffron/45",

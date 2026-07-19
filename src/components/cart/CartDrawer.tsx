@@ -160,6 +160,7 @@ export function CartDrawer() {
                             accent={item.accent ?? "#E2A227"}
                             category={item.category ?? ""}
                             slug={item.slug}
+                            image={item.image}
                             className="h-20 w-20 shrink-0 rounded-xl"
                             sizes="80px"
                           />

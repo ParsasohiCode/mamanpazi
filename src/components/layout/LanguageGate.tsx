@@ -24,8 +24,14 @@ export function LanguageGate() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="lang-gate-title"
+          onWheel={(e) => e.preventDefault()}
+          onTouchMove={(e) => {
+            const target = e.target as HTMLElement;
+            if (!target.closest("[data-scroll-lock-allow]")) e.preventDefault();
+          }}
         >
           <motion.div
+            data-scroll-lock-allow
             className="iphone-tint w-full max-w-md overflow-hidden rounded-3xl p-6 shadow-lift sm:p-8"
             initial={reduced ? false : { opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

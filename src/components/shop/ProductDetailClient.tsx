@@ -122,6 +122,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             category={liveProduct.category}
             slug={liveProduct.slug}
             images={liveProduct.images}
+            image={liveProduct.image}
             name={liveProduct.name[locale]}
             className="h-full w-full"
             sizes="(max-width: 768px) 100vw, 50vw"
