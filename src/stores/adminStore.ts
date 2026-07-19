@@ -31,7 +31,6 @@ type AdminState = {
   messages: AdminMessage[];
   users: AdminUser[];
   comments: AdminComment[];
-  hydratedFromSeed: boolean;
   upsertProduct: (product: AdminProduct) => void;
   deleteProduct: (id: string) => void;
   addCategory: (input: { name: string; image: string }) => AdminCategory | null;
@@ -68,7 +67,6 @@ export const useAdminStore = create<AdminState>()(
   persist(
     (set, get) => ({
       ...seed,
-      hydratedFromSeed: true,
       upsertProduct: (product) =>
         set((s) => {
           const normalized = {

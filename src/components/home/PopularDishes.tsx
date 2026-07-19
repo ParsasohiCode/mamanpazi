@@ -29,28 +29,33 @@ export function PopularDishes() {
   );
 
   return (
-    <section ref={ref} className="mf-section relative overflow-x-clip">
+    <section
+      ref={ref}
+      className="mf-section relative overflow-x-clip bg-[linear-gradient(180deg,color-mix(in_srgb,var(--bg-cream)_88%,white)_0%,color-mix(in_srgb,var(--peach)_35%,white)_48%,var(--bg-cream)_100%)]"
+    >
       <div
-        className="pointer-events-none absolute inset-0 opacity-50"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 70% 10%, color-mix(in srgb, var(--peach) 55%, transparent), transparent 50%)",
+            "radial-gradient(ellipse 70% 55% at 88% 8%, color-mix(in srgb, var(--saffron) 20%, transparent), transparent 58%), radial-gradient(ellipse 55% 50% at 8% 92%, color-mix(in srgb, var(--apricot) 28%, transparent), transparent 55%), radial-gradient(ellipse 40% 35% at 50% 50%, color-mix(in srgb, var(--peach) 40%, transparent), transparent 70%)",
         }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-grain opacity-[0.18] mix-blend-overlay"
         aria-hidden
       />
 
       <div className="relative mf-section-inner">
         <div
-          className={cn(
-            "flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4",
-            dir === "rtl" && "sm:flex-row-reverse",
-          )}
+          dir={dir}
+          className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4"
         >
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className={dir === "rtl" ? "text-right" : "text-left"}
+            className="text-start"
           >
             <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-saffron uppercase">
               {t.popular.eyebrow}

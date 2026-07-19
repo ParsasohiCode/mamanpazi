@@ -48,8 +48,24 @@ export function CategoryTeasers() {
   const reduced = usePrefersReducedMotion();
 
   return (
-    <section ref={ref} className="mf-section relative overflow-x-clip">
-      <div className="mf-section-inner">
+    <section
+      ref={ref}
+      className="mf-section relative overflow-x-clip border-y border-[color-mix(in_srgb,var(--limoo)_8%,transparent)] bg-[color-mix(in_srgb,var(--peach)_42%,var(--bg-cream))]"
+    >
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 60% at 12% 20%, color-mix(in srgb, var(--apricot) 32%, transparent), transparent 55%), radial-gradient(ellipse 50% 45% at 92% 85%, color-mix(in srgb, var(--saffron) 16%, transparent), transparent 50%), linear-gradient(165deg, color-mix(in srgb, white 35%, transparent), transparent 45%)",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-grain opacity-[0.22] mix-blend-overlay"
+        aria-hidden
+      />
+
+      <div className="relative mf-section-inner">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 22 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
@@ -80,10 +96,10 @@ export function CategoryTeasers() {
               <Link
                 href={cat.href}
                 className={cn(
-                  "group flex w-full flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-bg-cream",
+                  "group flex w-full flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-[color-mix(in_srgb,var(--peach)_42%,var(--bg-cream))]",
                 )}
               >
-                <span className="relative flex h-[5.5rem] w-[5.5rem] items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--peach)_65%,white)] shadow-[0_10px_24px_-10px_color-mix(in_srgb,var(--limoo)_22%,transparent)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-active:scale-[0.97] sm:h-[6.75rem] sm:w-[6.75rem] lg:h-36 lg:w-36">
+                <span className="relative flex h-[5.5rem] w-[5.5rem] items-center justify-center rounded-full bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_50%,white),color-mix(in_srgb,var(--bg-cream)_80%,white))] shadow-[0_12px_28px_-10px_color-mix(in_srgb,var(--limoo)_24%,transparent)] ring-1 ring-[color-mix(in_srgb,var(--limoo)_8%,transparent)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-active:scale-[0.97] sm:h-[6.75rem] sm:w-[6.75rem] lg:h-36 lg:w-36">
                   <span className="relative h-[78%] w-[78%] overflow-hidden rounded-full">
                     <BrandImage
                       src={cat.image}

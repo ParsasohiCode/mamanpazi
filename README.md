@@ -21,8 +21,7 @@ Optional: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` (us
 |--------|--------|
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS 4 |
-| Motion | Framer Motion, Lenis |
-| 3D | Three.js, React Three Fiber, Drei |
+| Motion | Framer Motion |
 | State | Zustand |
 | Forms | React Hook Form, Zod |
 

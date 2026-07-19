@@ -236,7 +236,7 @@ export function Header() {
 
             <motion.nav
               id="mobile-nav"
-              data-lenis-prevent
+
               className={cn(
                 "absolute inset-y-0 flex h-full w-full max-w-md flex-col bg-bg-cream shadow-lift",
                 dir === "rtl" ? "right-0" : "left-0",

@@ -69,26 +69,3 @@ export function useLiteScrollEffects() {
   const lite = useSyncExternalStore(subscribeLite, getLiteSnapshot, () => true);
   return reduced || lite;
 }
-
-let webglCached: boolean | null = null;
-
-function getWebGLSnapshot() {
-  if (webglCached !== null) return webglCached;
-  try {
-    const canvas = document.createElement("canvas");
-    const gl =
-      canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-    webglCached = Boolean(gl);
-  } catch {
-    webglCached = false;
-  }
-  return webglCached;
-}
-
-export function useWebGLSupport() {
-  return useSyncExternalStore(
-    () => () => {},
-    getWebGLSnapshot,
-    () => true,
-  );
-}

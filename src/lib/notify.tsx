@@ -47,6 +47,3 @@ export const notifyEmailSent = (msg: string) => notify("email-sent", msg);
 export const notifyOrderPlaced = (msg: string) => notify("order-placed", msg);
 export const notifyRatingSaved = (msg: string) => notify("rating-saved", msg);
 export const notifyAlert = (msg: string) => notify("alert", msg);
-export const notifySuccess = (msg: string) => notify("success", msg);
-export const notifyError = (msg: string) => notify("error", msg);
-export const notifyWarn = (msg: string) => notify("alert", msg);

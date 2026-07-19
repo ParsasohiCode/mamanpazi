@@ -19,7 +19,6 @@ type CartState = {
   lastRemoved: CartItem | null;
   openCart: () => void;
   closeCart: () => void;
-  toggleCart: () => void;
   addItem: (item: Omit<CartItem, "quantity">, qty?: number) => void;
   removeItem: (id: string) => void;
   undoRemove: () => void;
@@ -35,7 +34,6 @@ export const useCartStore = create<CartState>()(
       lastRemoved: null,
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
-      toggleCart: () => set((s) => ({ isOpen: !s.isOpen })),
       addItem: (item, qty = 1) =>
         set((state) => {
           const existing = state.items.find((i) => i.id === item.id);

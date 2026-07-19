@@ -17,15 +17,20 @@ export function HowItWorks() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const reduced = usePrefersReducedMotion();
+  const isRtl = dir === "rtl";
 
   return (
     <section
       ref={ref}
       className="relative overflow-x-clip bg-[color-mix(in_srgb,var(--peach)_22%,var(--bg-cream))]"
     >
-      <div className="grid lg:grid-cols-2">
+      {/* Force LTR grid so we can place image/text with order without double-flip. */}
+      <div className="grid lg:grid-cols-2" dir="ltr">
         <motion.div
-          className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-full"
+          className={cn(
+            "relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-full",
+            isRtl ? "lg:order-2" : "lg:order-1",
+          )}
           initial={reduced ? false : { opacity: 0 }}
           animate={inView ? { opacity: 1 } : undefined}
           transition={{ duration: 0.8 }}
@@ -49,14 +54,18 @@ export function HowItWorks() {
         </motion.div>
 
         <div
-          className="relative mx-auto w-full max-w-[var(--site-max)] py-9 sm:py-[clamp(2.75rem,7vw,4.5rem)] lg:max-w-none"
+          dir={dir}
+          className={cn(
+            "relative mx-auto w-full max-w-[var(--site-max)] py-9 sm:py-[clamp(2.75rem,7vw,4.5rem)] lg:max-w-none",
+            isRtl ? "lg:order-1" : "lg:order-2",
+          )}
           style={{ paddingInline: "var(--site-gutter)" }}
         >
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className={dir === "rtl" ? "text-right" : "text-left"}
+            className="text-start"
           >
             <h2 className="font-display text-[1.65rem] leading-tight text-bg-charcoal sm:text-4xl">
               {t.howItWorks.title}
@@ -79,10 +88,7 @@ export function HowItWorks() {
                     duration: 0.55,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={cn(
-                    "flex gap-3 sm:gap-4",
-                    dir === "rtl" ? "flex-row-reverse text-right" : "text-left",
-                  )}
+                  className="flex gap-3 text-start sm:gap-4"
                 >
                   <AnimatedComfortIcon
                     Icon={Icon}

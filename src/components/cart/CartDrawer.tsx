@@ -77,7 +77,7 @@ export function CartDrawer() {
 
           <motion.aside
             ref={panelRef}
-            data-lenis-prevent
+
             role="dialog"
             aria-modal="true"
             aria-labelledby="cart-drawer-title"

@@ -10,7 +10,6 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { LanguageGate } from "./LanguageGate";
 import { RequestOverlay } from "./RequestOverlay";
-import { SmoothScroll } from "./SmoothScroll";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -25,7 +24,7 @@ function ProvidersInner({ children }: { children: ReactNode }) {
   const isAdmin = pathname.startsWith("/admin");
 
   return (
-    <SmoothScroll>
+    <>
       {!isAdmin ? (
         <>
           <BrandLoader />
@@ -54,6 +53,6 @@ function ProvidersInner({ children }: { children: ReactNode }) {
           },
         }}
       />
-    </SmoothScroll>
+    </>
   );
 }

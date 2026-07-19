@@ -106,7 +106,7 @@ export function AccountDrawer({ open, onClose }: Props) {
           />
 
           <motion.div
-            data-lenis-prevent
+
             role="dialog"
             aria-modal="true"
             aria-label={t.nav.account}

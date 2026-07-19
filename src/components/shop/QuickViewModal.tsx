@@ -126,7 +126,7 @@ export function QuickViewModal({ product, onClose }: Props) {
             className={`relative z-10 flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_30%,white),var(--bg-cream))] shadow-lift sm:rounded-3xl ${
               dir === "rtl" ? "sm:flex-row-reverse" : "sm:flex-row"
             }`}
-            data-lenis-prevent
+
           >
             <ProductVisual
               accent={product.accent}

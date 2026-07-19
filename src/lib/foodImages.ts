@@ -11,8 +11,6 @@ export const FOOD_IMAGES: Record<FoodDishId, string> = {
   herbKitchen: "/images/food/5973138738449681890.jpg", // pantry jars
 };
 
-export const PRODUCT_PLACEHOLDER = "/images/products/placeholder.svg";
-
 /** Resolve a product image — prefer category photography over generic placeholders. */
 export function resolveProductImage(
   category: string,
