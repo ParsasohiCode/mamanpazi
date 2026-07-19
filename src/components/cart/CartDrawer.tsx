@@ -156,14 +156,21 @@ export function CartDrawer() {
                             dir === "rtl" && "flex-row-reverse",
                           )}
                         >
-                          <ProductVisual
-                            accent={item.accent ?? "#E2A227"}
-                            category={item.category ?? ""}
-                            slug={item.slug}
-                            image={item.image}
-                            className="h-20 w-20 shrink-0 rounded-xl"
-                            sizes="80px"
-                          />
+                          <Link
+                            href={`/shop/${item.slug}`}
+                            onClick={closeCart}
+                            className="shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                            aria-label={item.name[locale]}
+                          >
+                            <ProductVisual
+                              accent={item.accent ?? "#E2A227"}
+                              category={item.category ?? ""}
+                              slug={item.slug}
+                              image={item.image}
+                              className="h-20 w-20 rounded-xl"
+                              sizes="80px"
+                            />
+                          </Link>
                           <div
                             className={cn(
                               "flex min-w-0 flex-1 flex-col",
@@ -172,9 +179,13 @@ export function CartDrawer() {
                                 : "text-left",
                             )}
                           >
-                            <p className="truncate font-medium text-bg-charcoal">
+                            <Link
+                              href={`/shop/${item.slug}`}
+                              onClick={closeCart}
+                              className="truncate font-medium text-bg-charcoal transition-colors hover:text-saffron focus-visible:outline-none focus-visible:underline"
+                            >
                               {item.name[locale]}
-                            </p>
+                            </Link>
                             {item.variant ? (
                               <p className="text-xs text-limoo/55">
                                 {item.variant}
