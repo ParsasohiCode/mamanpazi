@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useMemo } from "react";
 import {
-  SHIPPING_RATES,
+  FREE_SHIPPING_THRESHOLD,
+  shippingCostFor,
   type DeliveryForm,
   type PaymentForm,
   type ShippingForm,
@@ -59,8 +60,9 @@ export function CheckoutFlow() {
     [items],
   );
   const shippingCost = delivery
-    ? SHIPPING_RATES[delivery.method]
-    : SHIPPING_RATES.standard;
+    ? shippingCostFor(delivery.method, subtotal)
+    : 0;
+  const qualifiesFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
   const total = subtotal + (step >= 1 && delivery ? shippingCost : 0);
 
   function onShipping(data: ShippingForm) {
@@ -79,7 +81,7 @@ export function CheckoutFlow() {
       t.common.working,
       async () => {
         setPayment(data);
-        const ship = SHIPPING_RATES[delivery.method];
+        const ship = shippingCostFor(delivery.method, subtotal);
         const order = {
           id: makeOrderId(),
           createdAt: new Date().toISOString(),
@@ -256,12 +258,29 @@ export function CheckoutFlow() {
               }`}
             >
               <span className="text-limoo/60">{t.checkout.shipping}</span>
-              <span>
+              <span
+                className={
+                  qualifiesFreeShipping && delivery ? "font-medium text-pistachio" : ""
+                }
+              >
                 {delivery
-                  ? formatPrice(shippingCost, locale)
+                  ? qualifiesFreeShipping
+                    ? t.checkout.shippingFree
+                    : formatPrice(shippingCost, locale)
                   : t.checkout.shippingPending}
               </span>
             </div>
+            {!delivery ? (
+              <p
+                className={`text-xs leading-snug ${
+                  qualifiesFreeShipping ? "text-pistachio" : "text-limoo/55"
+                } ${dir === "rtl" ? "text-right" : "text-left"}`}
+              >
+                {qualifiesFreeShipping
+                  ? t.cart.freeDeliveryUnlocked
+                  : t.cart.freeDeliveryThreshold}
+              </p>
+            ) : null}
             <div
               className={`flex justify-between pt-2 text-base font-medium tabular-nums ${
                 dir === "rtl" ? "flex-row-reverse" : ""

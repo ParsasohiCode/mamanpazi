@@ -48,3 +48,14 @@ export const SHIPPING_RATES = {
   standard: 8,
   express: 18,
 } as const;
+
+/** CAD — free delivery when cart subtotal is at or above this. */
+export const FREE_SHIPPING_THRESHOLD = 100;
+
+export function shippingCostFor(
+  method: keyof typeof SHIPPING_RATES,
+  subtotal: number,
+) {
+  if (subtotal >= FREE_SHIPPING_THRESHOLD) return 0;
+  return SHIPPING_RATES[method];
+}

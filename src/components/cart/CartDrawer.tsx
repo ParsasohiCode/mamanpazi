@@ -8,6 +8,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { formatPrice } from "@/lib/products";
 import { notify } from "@/lib/notify";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/checkoutSchema";
 import { useCartStore } from "@/stores/cartStore";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
@@ -221,7 +222,7 @@ export function CartDrawer() {
               <div className="safe-pb border-t border-border/40 px-5 py-5">
                 <div
                   className={cn(
-                    "mb-4 flex items-baseline justify-between",
+                    "mb-3 flex items-baseline justify-between",
                     dir === "rtl" && "flex-row-reverse",
                   )}
                 >
@@ -230,6 +231,24 @@ export function CartDrawer() {
                     {formatPrice(total, locale)}
                   </span>
                 </div>
+
+                <p
+                  className={cn(
+                    "mb-4 rounded-xl px-3 py-2 text-xs leading-snug sm:text-[0.8125rem]",
+                    total >= FREE_SHIPPING_THRESHOLD
+                      ? "bg-pistachio/15 text-pistachio"
+                      : "bg-saffron/15 text-limoo/80",
+                    dir === "rtl" && "text-right",
+                  )}
+                >
+                  {total >= FREE_SHIPPING_THRESHOLD
+                    ? t.cart.freeDeliveryUnlocked
+                    : t.cart.freeDeliveryProgress.replace(
+                        "{amount}",
+                        formatPrice(FREE_SHIPPING_THRESHOLD - total, locale),
+                      )}
+                </p>
+
                 <Link
                   href="/checkout"
                   onClick={closeCart}

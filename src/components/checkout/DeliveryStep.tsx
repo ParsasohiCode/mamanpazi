@@ -5,11 +5,14 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import {
   deliverySchema,
+  FREE_SHIPPING_THRESHOLD,
   SHIPPING_RATES,
+  shippingCostFor,
   type DeliveryForm,
 } from "@/lib/checkoutSchema";
 import { formatPrice } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { useCartStore } from "@/stores/cartStore";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -20,6 +23,10 @@ type Props = {
 
 export function DeliveryStep({ defaultValues, onSubmit, onBack }: Props) {
   const { t, locale, dir } = useLanguage();
+  const items = useCartStore((s) => s.items);
+  const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const freeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+
   const { register, handleSubmit, watch } = useForm<DeliveryForm>({
     resolver: zodResolver(deliverySchema),
     defaultValues: { method: "standard", ...defaultValues },
@@ -59,9 +66,20 @@ export function DeliveryStep({ defaultValues, onSubmit, onBack }: Props) {
         {t.checkout.deliverySubtitle}
       </p>
 
+      {freeShipping ? (
+        <p
+          className={`rounded-xl bg-pistachio/15 px-3 py-2 text-sm text-pistachio ${
+            dir === "rtl" ? "text-right" : "text-left"
+          }`}
+        >
+          {t.cart.freeDeliveryUnlocked}
+        </p>
+      ) : null}
+
       <div className="space-y-3">
         {options.map((opt) => {
           const selected = method === opt.id;
+          const displayPrice = shippingCostFor(opt.id, subtotal);
           return (
             <label
               key={opt.id}
@@ -100,8 +118,15 @@ export function DeliveryStep({ defaultValues, onSubmit, onBack }: Props) {
                   {opt.body}
                 </span>
               </span>
-              <span className="shrink-0 text-sm font-medium tabular-nums text-bg-charcoal">
-                {formatPrice(opt.price, locale)}
+              <span
+                className={cn(
+                  "shrink-0 text-sm font-medium tabular-nums",
+                  displayPrice === 0 ? "text-pistachio" : "text-bg-charcoal",
+                )}
+              >
+                {displayPrice === 0
+                  ? t.checkout.shippingFree
+                  : formatPrice(opt.price, locale)}
               </span>
             </label>
           );
