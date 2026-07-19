@@ -21,7 +21,8 @@ import {
   useScroll,
   useMotionValueEvent,
 } from "framer-motion";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { AccountDrawer } from "@/components/account/AccountDrawer";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useCartStore } from "@/stores/cartStore";
 import { useCartHydrated } from "@/hooks/useCartHydrated";
@@ -35,7 +36,6 @@ const MOBILE_LINKS = [
   { href: "/shop", key: "shop" as const, Icon: ShoppingBag },
   { href: "/about", key: "about" as const, Icon: Info },
   { href: "/contact", key: "contact" as const, Icon: Mail },
-  { href: "/account", key: "account" as const, Icon: User },
 ];
 
 const MOBILE_SHOP = [
@@ -60,6 +60,7 @@ export function Header() {
     ? items.reduce((sum, i) => sum + i.quantity, 0)
     : 0;
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(pathname);
   const [scrolled, setScrolled] = useState(false);
   const reduced = usePrefersReducedMotion();
@@ -70,6 +71,7 @@ export function Header() {
   if (pathname !== menuPath) {
     setMenuPath(pathname);
     if (mobileOpen) setMobileOpen(false);
+    if (accountOpen) setAccountOpen(false);
   }
 
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -87,14 +89,16 @@ export function Header() {
     >
       <div
         className={cn(
-          "safe-px px-2 pt-[max(0.35rem,env(safe-area-inset-top))] sm:px-3 lg:px-4",
+          "px-[max(1rem,env(safe-area-inset-left,0px))] pe-[max(1rem,env(safe-area-inset-right,0px))]",
+          "pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4",
+          "lg:px-4 lg:pt-[max(0.35rem,env(safe-area-inset-top))]",
           "transition-[padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
         )}
       >
         <div
           className={cn(
             "iphone-tint pointer-events-auto relative mx-auto w-full max-w-[var(--site-max)] overflow-visible",
-            "rounded-2xl sm:rounded-[1.35rem]",
+            "rounded-full lg:rounded-[1.35rem]",
             "transition-[background,box-shadow,border-radius] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
             scrolled && "iphone-tint-scrolled",
           )}
@@ -112,8 +116,14 @@ export function Header() {
             aria-hidden
           />
 
-          <div className="relative flex items-center justify-between gap-1.5 px-2 py-1 sm:gap-2 sm:px-2.5 sm:py-1.5 lg:px-3 lg:py-2">
-            {/* Mobile: burger (left) + brand */}
+          <div
+            dir={dir}
+            className={cn(
+              "relative flex items-center justify-between",
+              "gap-1 px-2.5 py-1.5 sm:gap-2 sm:px-3 sm:py-1.5",
+              "lg:gap-2 lg:px-3 lg:py-2",
+            )}
+          >
             <div className="flex min-w-0 flex-1 items-center gap-1 lg:hidden">
               <button
                 type="button"
@@ -121,7 +131,10 @@ export function Header() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav"
                 aria-label={mobileOpen ? t.common.close : t.common.menu}
-                onClick={() => setMobileOpen((v) => !v)}
+                onClick={() => {
+                  setAccountOpen(false);
+                  setMobileOpen((v) => !v);
+                }}
               >
                 {mobileOpen ? (
                   <X className="h-4 w-4" strokeWidth={1.75} />
@@ -137,11 +150,7 @@ export function Header() {
               </Link>
             </div>
 
-            {/* Desktop: brand + nav */}
-            <div
-              className="hidden min-w-0 flex-1 items-center gap-3 lg:flex lg:gap-4"
-              dir={dir}
-            >
+            <div className="hidden min-w-0 flex-1 items-center gap-3 lg:flex lg:gap-4">
               <Link
                 href="/"
                 className="font-display shrink-0 text-lg text-bg-charcoal lg:text-xl"
@@ -151,12 +160,11 @@ export function Header() {
               <HeaderNav />
             </div>
 
-            {/* Cart (right) — mobile + desktop; lang desktop only */}
             <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={toggleLocale}
-                className="pressable hidden rounded-full px-3 py-1.5 text-xs font-medium text-limoo transition-colors hover:bg-white/35 lg:inline-flex"
+                className="pressable hidden h-9 items-center justify-center rounded-full px-3 text-xs font-medium leading-none text-limoo transition-colors hover:bg-white/35 lg:inline-flex"
                 aria-label={t.common.language}
               >
                 {locale === "en" ? "فا" : "EN"}
@@ -166,6 +174,7 @@ export function Header() {
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
+                  setAccountOpen(false);
                   openCart();
                 }}
                 className="pressable relative flex h-9 w-9 items-center justify-center rounded-full text-bg-charcoal transition-colors hover:bg-white/35"
@@ -175,12 +184,31 @@ export function Header() {
                 <ShoppingBag className="h-4 w-4" strokeWidth={1.75} />
                 <AnimateCartBadge count={totalCount} />
               </button>
+
+              <button
+                type="button"
+                className="pressable relative flex h-9 w-9 items-center justify-center rounded-full text-bg-charcoal transition-colors hover:bg-white/35 lg:hidden"
+                aria-label={t.nav.account}
+                aria-expanded={accountOpen}
+                onClick={() => {
+                  setMobileOpen(false);
+                  setAccountOpen((v) => !v);
+                }}
+              >
+                <User className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+              <Link
+                href="/account"
+                className="pressable relative hidden h-9 w-9 items-center justify-center rounded-full text-bg-charcoal transition-colors hover:bg-white/35 lg:flex"
+                aria-label={t.nav.account}
+              >
+                <User className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Burger sidebar — full-height drawer from the left (cart-style) */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
@@ -200,14 +228,28 @@ export function Header() {
             <motion.nav
               id="mobile-nav"
               data-lenis-prevent
-              className="absolute inset-y-0 left-0 flex h-full w-full max-w-md flex-col bg-bg-cream shadow-lift"
-              initial={reduced ? { x: 0 } : { x: "-100%" }}
+              className={cn(
+                "absolute inset-y-0 flex h-full w-full max-w-md flex-col bg-bg-cream shadow-lift",
+                dir === "rtl" ? "right-0" : "left-0",
+              )}
+              initial={
+                reduced ? { x: 0 } : { x: dir === "rtl" ? "100%" : "-100%" }
+              }
               animate={{ x: 0 }}
-              exit={reduced ? { opacity: 0 } : { x: "-100%" }}
+              exit={
+                reduced
+                  ? { opacity: 0 }
+                  : { x: dir === "rtl" ? "100%" : "-100%" }
+              }
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
               aria-label="Mobile"
             >
-              <div className="flex items-center justify-between border-b border-border/40 px-4 py-3.5 pt-[max(0.75rem,env(safe-area-inset-top))]">
+              <div
+                className={cn(
+                  "flex items-center justify-between border-b border-border/40 px-4 py-3.5 pt-[max(0.75rem,env(safe-area-inset-top))]",
+                  dir === "rtl" && "flex-row-reverse",
+                )}
+              >
                 <p className="font-display text-xl text-bg-charcoal">{t.brand}</p>
                 <button
                   type="button"
@@ -280,6 +322,13 @@ export function Header() {
           </motion.div>
         ) : null}
       </AnimatePresence>
+
+      <Suspense fallback={null}>
+        <AccountDrawer
+          open={accountOpen}
+          onClose={() => setAccountOpen(false)}
+        />
+      </Suspense>
     </header>
   );
 }

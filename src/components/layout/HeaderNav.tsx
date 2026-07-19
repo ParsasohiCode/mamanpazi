@@ -58,7 +58,6 @@ const SIMPLE_LINKS = [
   { href: "/", key: "home" as const },
   { href: "/about", key: "about" as const },
   { href: "/contact", key: "contact" as const },
-  { href: "/account", key: "account" as const },
 ] as const;
 
 function NavActivePill({ active }: { active: boolean }) {

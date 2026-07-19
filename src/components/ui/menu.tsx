@@ -31,6 +31,8 @@ export interface UserProfileSidebarProps {
   activeId?: string;
   dir?: "ltr" | "rtl";
   className?: string;
+  /** Fired when a nav link is clicked (e.g. close mobile drawer). */
+  onNavigate?: () => void;
 }
 
 const sidebarVariants = {
@@ -55,7 +57,7 @@ export const UserProfileSidebar = React.forwardRef<
   UserProfileSidebarProps
 >(
   (
-    { user, navItems, logoutItem, activeId, dir = "ltr", className },
+    { user, navItems, logoutItem, activeId, dir = "ltr", className, onNavigate },
     ref,
   ) => {
     const rtl = dir === "rtl";
@@ -109,17 +111,16 @@ export const UserProfileSidebar = React.forwardRef<
         />
 
         <nav className="flex-1 space-y-1" role="navigation">
-          {navItems.map((item) => {
-            const id = item.id ?? item.href;
-            const active = activeId === id || activeId === item.href;
-            return (
-              <React.Fragment key={id}>
-                {item.isSeparator ? (
-                  <motion.div variants={itemVariants} className="h-4" />
-                ) : null}
-                <motion.div variants={itemVariants}>
+          {navItems
+            .filter((item) => !item.isSeparator)
+            .map((item) => {
+              const id = item.id ?? item.href;
+              const active = activeId === id || activeId === item.href;
+              return (
+                <motion.div key={id} variants={itemVariants}>
                   <Link
                     href={item.href}
+                    onClick={onNavigate}
                     className={cn(
                       "pressable group flex items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                       rtl && "flex-row-reverse",
@@ -146,12 +147,48 @@ export const UserProfileSidebar = React.forwardRef<
                     />
                   </Link>
                 </motion.div>
-              </React.Fragment>
-            );
-          })}
+              );
+            })}
         </nav>
 
-        <motion.div variants={itemVariants} className="mt-4">
+        <motion.div variants={itemVariants} className="mt-4 space-y-1">
+          {navItems
+            .filter((item) => item.isSeparator)
+            .map((item) => {
+              const id = item.id ?? item.href;
+              const active = activeId === id || activeId === item.href;
+              return (
+                <Link
+                  key={id}
+                  href={item.href}
+                  onClick={onNavigate}
+                  className={cn(
+                    "pressable group flex items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                    rtl && "flex-row-reverse",
+                    active
+                      ? "bg-saffron/20 text-bg-charcoal"
+                      : "text-limoo/70 hover:bg-saffron/12 hover:text-bg-charcoal",
+                  )}
+                  aria-current={active ? "page" : undefined}
+                >
+                  <span
+                    className={cn(
+                      "h-5 w-5 shrink-0 text-saffron",
+                      rtl ? "ms-3" : "me-3",
+                    )}
+                  >
+                    {item.icon}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                  <Chevron
+                    className={cn(
+                      "h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100",
+                      active && "opacity-70",
+                    )}
+                  />
+                </Link>
+              );
+            })}
           <button
             type="button"
             onClick={logoutItem.onClick}

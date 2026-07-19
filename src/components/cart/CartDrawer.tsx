@@ -53,8 +53,9 @@ export function CartDrawer() {
     });
   }
 
-  /* Cart always slides from the right; burger menu owns the left. */
-  const slideFrom = "100%";
+  /* Cart on the end side: right in LTR, left in RTL (menu owns the start). */
+  const fromEnd = dir === "rtl";
+  const slideFrom = fromEnd ? "-100%" : "100%";
 
   return (
     <AnimatePresence>
@@ -83,7 +84,10 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={reduced ? { opacity: 0 } : { x: slideFrom }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className="absolute inset-y-0 right-0 flex h-full w-full max-w-md flex-col bg-bg-cream shadow-lift"
+            className={cn(
+              "absolute inset-y-0 flex h-full w-full max-w-md flex-col bg-bg-cream shadow-lift",
+              fromEnd ? "left-0" : "right-0",
+            )}
           >
             <div
               className={cn(

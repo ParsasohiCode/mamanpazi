@@ -46,22 +46,22 @@ export function AccountAuthGate() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 pb-28 pt-28 sm:px-6 md:pt-32">
+    <div className="mf-page">
       <motion.div
         initial={reduced ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         className={cn(
-          "rounded-3xl border border-saffron/20 bg-[color-mix(in_srgb,var(--bg-cream)_90%,white)] p-6 shadow-warm sm:p-8",
+          "mx-auto w-full max-w-md rounded-2xl border border-saffron/20 bg-[color-mix(in_srgb,var(--bg-cream)_90%,white)] p-5 shadow-warm sm:rounded-3xl sm:p-8",
           dir === "rtl" ? "text-right" : "text-left",
         )}
       >
-        <p className="text-xs font-medium tracking-[0.2em] text-saffron uppercase">
+        <p className="text-[0.65rem] font-medium tracking-[0.18em] text-saffron uppercase sm:text-xs sm:tracking-[0.2em]">
           {t.brand}
         </p>
-        <h1 className="mt-2 font-display text-3xl text-bg-charcoal">
+        <h1 className="mt-2 font-display text-[1.65rem] leading-tight text-bg-charcoal sm:text-3xl">
           {mode === "signin" ? t.account.auth.signInTitle : t.account.auth.signUpTitle}
         </h1>
-        <p className="mt-2 text-sm text-limoo/70">
+        <p className="mt-2 text-sm leading-relaxed text-limoo/70">
           {t.account.auth.subtitle}
         </p>
 
@@ -74,7 +74,7 @@ export function AccountAuthGate() {
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+                className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-base outline-none focus:ring-2 focus:ring-saffron sm:text-sm"
                 required
               />
             </label>
@@ -88,7 +88,7 @@ export function AccountAuthGate() {
               dir="ltr"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+              className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-base outline-none focus:ring-2 focus:ring-saffron sm:text-sm"
               required
               autoComplete="username"
             />
@@ -102,7 +102,7 @@ export function AccountAuthGate() {
               dir="ltr"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+              className="h-11 w-full rounded-xl border border-border/60 bg-bg-cream/80 px-3.5 text-base outline-none focus:ring-2 focus:ring-saffron sm:text-sm"
               required
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
             />

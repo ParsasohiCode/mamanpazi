@@ -49,7 +49,7 @@ export function OrdersPanel({
         {orders.map((order) => (
           <li
             key={order.id}
-            className="rounded-2xl border border-border/40 bg-[color-mix(in_srgb,var(--bg-cream)_92%,white)] p-4 md:p-5"
+            className="rounded-xl border border-border/40 bg-[color-mix(in_srgb,var(--bg-cream)_92%,white)] p-3.5 sm:rounded-2xl sm:p-4 md:p-5"
           >
             <div
               className={cn(
@@ -78,7 +78,7 @@ export function OrdersPanel({
                   accent={item.accent ?? "#E2A227"}
                   category={item.category ?? ""}
                   slug={item.slug}
-                  className="h-14 w-14 shrink-0 rounded-xl"
+                  className="h-12 w-12 shrink-0 rounded-lg sm:h-14 sm:w-14 sm:rounded-xl"
                 />
               ))}
             </div>
@@ -409,31 +409,34 @@ export function ProductIdGrid({
   }
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
       {products.map((product) => {
         const fav = favorites.includes(product.id);
         return (
           <li
             key={product.id}
-            className="group relative flex gap-3 rounded-2xl border border-border/40 p-3"
+            className={cn(
+              "group relative flex min-w-0 gap-2.5 rounded-xl border border-border/40 p-2.5 sm:gap-3 sm:rounded-2xl sm:p-3",
+              dir === "rtl" && "flex-row-reverse",
+            )}
           >
             <Link href={`/shop/${product.slug}`} className="shrink-0">
               <ProductVisual
                 accent={product.accent}
                 category={product.category}
                 slug={product.slug}
-                className="h-20 w-20 rounded-xl"
+                className="h-14 w-14 rounded-lg sm:h-20 sm:w-20 sm:rounded-xl"
               />
             </Link>
             <div
               className={cn(
-                "min-w-0 flex-1",
+                "min-w-0 flex-1 pe-7 sm:pe-8",
                 dir === "rtl" ? "text-right" : "text-left",
               )}
             >
               <Link
                 href={`/shop/${product.slug}`}
-                className="font-medium text-bg-charcoal hover:text-saffron"
+                className="line-clamp-2 text-sm font-medium leading-snug text-bg-charcoal hover:text-saffron sm:text-base"
               >
                 {product.name[locale]}
               </Link>
@@ -448,7 +451,8 @@ export function ProductIdGrid({
                 <RatingStars
                   value={product.rating.average}
                   count={product.rating.count}
-                  className="mt-1"
+                  size="sm"
+                  className="mt-1 hidden sm:flex"
                 />
               ) : null}
             </div>
@@ -462,12 +466,12 @@ export function ProductIdGrid({
                     fav ? t.account.favorites.removed : t.account.favorites.added,
                   );
                 }}
-                className="pressable absolute top-2 end-2 rounded-full bg-bg-cream/90 p-2 shadow-warm"
+                className="pressable absolute top-2 end-2 flex h-8 w-8 items-center justify-center rounded-full bg-bg-cream/95 shadow-sm sm:h-9 sm:w-9"
                 aria-label={t.account.favorites.toggle}
               >
                 <Heart
                   className={cn(
-                    "h-4 w-4",
+                    "h-3.5 w-3.5 sm:h-4 sm:w-4",
                     fav ? "fill-sumac text-sumac" : "text-limoo/40",
                   )}
                 />
@@ -505,9 +509,9 @@ export function SettingsPanel({
   }
 
   return (
-    <div className="space-y-8">
-      <form onSubmit={saveProfile} className="mx-auto max-w-lg space-y-4">
-        <h2 className="font-display text-2xl text-bg-charcoal">
+    <div className="space-y-6 sm:space-y-8">
+      <form onSubmit={saveProfile} className="mx-auto max-w-lg space-y-3.5 sm:space-y-4">
+        <h2 className="font-display text-xl text-bg-charcoal sm:text-2xl">
           {t.account.nav.profile}
         </h2>
         {(
@@ -529,7 +533,7 @@ export function SettingsPanel({
               onChange={(e) =>
                 setDraft((d) => ({ ...d, [key]: e.target.value }))
               }
-              className="h-11 w-full rounded-xl border border-border/70 bg-bg-cream px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+              className="h-11 w-full rounded-xl border border-border/70 bg-bg-cream px-3.5 text-base outline-none focus:ring-2 focus:ring-saffron sm:text-sm"
             />
           </label>
         ))}
@@ -541,23 +545,27 @@ export function SettingsPanel({
         </button>
       </form>
 
-      <div className="mx-auto max-w-lg space-y-4">
-        <h2 className="font-display text-2xl text-bg-charcoal">
+      <div className="mx-auto max-w-lg space-y-3.5 sm:space-y-4">
+        <h2 className="font-display text-xl text-bg-charcoal sm:text-2xl">
           {t.account.nav.preferences}
         </h2>
         <div
           className={cn(
-            "flex items-center justify-between gap-4 rounded-2xl border border-border/40 px-4 py-4",
+            "flex items-center justify-between gap-3 rounded-2xl border border-border/40 px-3.5 py-3.5 sm:gap-4 sm:px-4 sm:py-4",
             dir === "rtl" && "flex-row-reverse",
           )}
         >
-          <div className={dir === "rtl" ? "text-right" : "text-left"}>
-            <p className="font-medium text-bg-charcoal">{t.account.language}</p>
-            <p className="mt-1 text-sm text-limoo/60">{t.account.languageHint}</p>
+          <div className={cn("min-w-0", dir === "rtl" ? "text-right" : "text-left")}>
+            <p className="text-sm font-medium text-bg-charcoal sm:text-base">
+              {t.account.language}
+            </p>
+            <p className="mt-1 text-xs leading-snug text-limoo/60 sm:text-sm">
+              {t.account.languageHint}
+            </p>
           </div>
           <div
             className={cn(
-              "flex rounded-full bg-muted p-1",
+              "flex shrink-0 rounded-full bg-muted p-1",
               dir === "rtl" && "flex-row-reverse",
             )}
           >
@@ -567,7 +575,7 @@ export function SettingsPanel({
                 type="button"
                 onClick={() => setLocale(loc)}
                 className={cn(
-                  "pressable rounded-full px-3.5 py-1.5 text-xs font-medium",
+                  "pressable inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-full px-3 text-xs font-medium leading-none",
                   locale === loc
                     ? "bg-bg-charcoal text-bg-cream"
                     : "text-limoo/70",
@@ -581,21 +589,21 @@ export function SettingsPanel({
 
         <label
           className={cn(
-            "flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-border/40 px-4 py-4",
+            "flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-border/40 px-3.5 py-3.5 sm:gap-4 sm:px-4 sm:py-4",
             dir === "rtl" && "flex-row-reverse",
           )}
         >
-          <span className={dir === "rtl" ? "text-right" : "text-left"}>
-            <span className="block font-medium text-bg-charcoal">
+          <span className={cn("min-w-0", dir === "rtl" ? "text-right" : "text-left")}>
+            <span className="block text-sm font-medium text-bg-charcoal sm:text-base">
               {t.account.newsletter}
             </span>
-            <span className="mt-1 block text-sm text-limoo/60">
+            <span className="mt-1 block text-xs leading-snug text-limoo/60 sm:text-sm">
               {t.account.newsletterHint}
             </span>
           </span>
           <input
             type="checkbox"
-            className="h-4 w-4 accent-saffron"
+            className="h-5 w-5 shrink-0 accent-saffron"
             checked={profile.newsletter}
             onChange={(e) => {
               updateProfile({ newsletter: e.target.checked });
@@ -622,12 +630,12 @@ function EmptyBlock({
   cta: string;
 }) {
   return (
-    <div className={cn("py-8", dir === "rtl" ? "text-right" : "text-left")}>
-      <p className="font-display text-2xl text-bg-charcoal">{title}</p>
-      <p className="mt-2 max-w-md text-sm text-limoo/65">{body}</p>
+    <div className={cn("py-6 sm:py-8", dir === "rtl" ? "text-right" : "text-left")}>
+      <p className="font-display text-xl text-bg-charcoal sm:text-2xl">{title}</p>
+      <p className="mt-2 max-w-md text-sm leading-relaxed text-limoo/65">{body}</p>
       <Link
         href={ctaHref}
-        className="pressable mt-6 inline-flex h-11 items-center rounded-full bg-bg-charcoal px-5 text-sm text-bg-cream"
+        className="pressable mt-5 inline-flex h-11 items-center rounded-full bg-bg-charcoal px-5 text-sm text-bg-cream sm:mt-6"
       >
         {cta}
       </Link>
