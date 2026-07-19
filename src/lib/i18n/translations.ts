@@ -144,6 +144,7 @@ export const dictionaries = {
       title: "The pantry",
       subtitle: "Spices, rice, sweets, and the quiet ingredients of a Persian table.",
       filterBy: "Filter by category",
+      category: "Products",
       sortBy: "Sort",
       sort: {
         featured: "Featured",
@@ -692,6 +693,7 @@ export const dictionaries = {
       title: "انبار",
       subtitle: "ادویه، برنج، شیرینی و مواد آرام سفرهٔ ایرانی.",
       filterBy: "فیلتر بر اساس دسته",
+      category: "محصولات",
       sortBy: "مرتب‌سازی",
       sort: {
         featured: "ویژه",

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Heart } from "lucide-react";
 import type { Product } from "@/types";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useCartStore } from "@/stores/cartStore";
@@ -9,6 +10,7 @@ import { useAccountStore } from "@/stores/accountStore";
 import { useAdminStore } from "@/stores/adminStore";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { notify } from "@/lib/notify";
+import { cn } from "@/lib/utils";
 import {
   findVariant,
   getDefaultVariant,
@@ -32,6 +34,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
   const addItem = useCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
   const trackView = useAccountStore((s) => s.trackView);
+  const favorites = useAccountStore((s) => s.favorites);
+  const toggleFavorite = useAccountStore((s) => s.toggleFavorite);
+  const fav = favorites.includes(liveProduct.id);
 
   const variants = useMemo(
     () => getProductVariants(liveProduct),
@@ -55,6 +60,20 @@ export function ProductDetailClient({ product }: { product: Product }) {
   useEffect(() => {
     trackView(liveProduct.id);
   }, [liveProduct.id, trackView]);
+
+  function handleFavorite() {
+    toggleFavorite(liveProduct.id);
+    notify(
+      fav ? "cart-remove" : "success",
+      fav
+        ? locale === "fa"
+          ? "از علاقه‌مندی‌ها حذف شد"
+          : "Removed from favorites"
+        : locale === "fa"
+          ? "به علاقه‌مندی‌ها اضافه شد"
+          : "Saved to favorites",
+    );
+  }
 
   async function handleAdd() {
     if (!selected.inStock || adding) return;
@@ -96,7 +115,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           initial={reduced ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="aspect-square overflow-hidden rounded-2xl shadow-warm ring-1 ring-border/30 sm:rounded-3xl"
+          className="relative aspect-square overflow-hidden rounded-2xl shadow-warm ring-1 ring-border/30 sm:rounded-3xl"
         >
           <ProductImageCarousel
             accent={liveProduct.accent}
@@ -107,6 +126,23 @@ export function ProductDetailClient({ product }: { product: Product }) {
             className="h-full w-full"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
+          <button
+            type="button"
+            onClick={handleFavorite}
+            className={cn(
+              "pressable absolute top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-bg-cream/95 text-bg-charcoal shadow-warm backdrop-blur-sm md:hidden",
+              dir === "rtl" ? "left-3" : "right-3",
+            )}
+            aria-label={locale === "fa" ? "علاقه‌مندی" : "Favorite"}
+          >
+            <Heart
+              className={cn(
+                "h-5 w-5",
+                fav ? "fill-sumac text-sumac" : "text-limoo/50",
+              )}
+              strokeWidth={1.75}
+            />
+          </button>
         </motion.div>
 
         <motion.div
@@ -115,12 +151,35 @@ export function ProductDetailClient({ product }: { product: Product }) {
           transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className={dir === "rtl" ? "text-right" : "text-left"}
         >
-          <p className="text-micro tracking-[0.18em] text-saffron uppercase">
-            {liveProduct.category}
-          </p>
-          <h1 className="mt-2 font-display text-4xl text-bg-charcoal md:text-5xl">
-            {liveProduct.name[locale]}
-          </h1>
+          <div
+            className={cn(
+              "flex items-start justify-between gap-3",
+              dir === "rtl" && "flex-row-reverse",
+            )}
+          >
+            <div className="min-w-0 flex-1">
+              <p className="text-micro tracking-[0.18em] text-saffron uppercase">
+                {liveProduct.category}
+              </p>
+              <h1 className="mt-2 font-display text-4xl text-bg-charcoal md:text-5xl">
+                {liveProduct.name[locale]}
+              </h1>
+            </div>
+            <button
+              type="button"
+              onClick={handleFavorite}
+              className="pressable hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border/40 text-bg-charcoal hover:bg-muted md:flex"
+              aria-label={locale === "fa" ? "علاقه‌مندی" : "Favorite"}
+            >
+              <Heart
+                className={cn(
+                  "h-5 w-5",
+                  fav ? "fill-sumac text-sumac" : "text-limoo/45",
+                )}
+                strokeWidth={1.75}
+              />
+            </button>
+          </div>
           {liveProduct.rating ? (
             <div className="mt-3">
               <RatingStars

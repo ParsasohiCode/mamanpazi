@@ -83,14 +83,14 @@ export function ProductCard({
             );
           }}
           className={cn(
-            "touch-exempt pressable absolute top-1 z-10 flex h-6 w-6 min-h-0 min-w-0 items-center justify-center rounded-full bg-bg-cream/90 text-bg-charcoal shadow-sm backdrop-blur-sm sm:top-2.5 sm:h-8 sm:w-8",
-            dir === "rtl" ? "left-1 sm:left-2.5" : "right-1 sm:right-2.5",
+            "touch-exempt pressable absolute top-2.5 z-10 hidden h-8 w-8 min-h-0 min-w-0 items-center justify-center rounded-full bg-bg-cream/90 text-bg-charcoal shadow-sm backdrop-blur-sm lg:flex",
+            dir === "rtl" ? "left-2.5" : "right-2.5",
           )}
           aria-label={locale === "fa" ? "علاقه‌مندی" : "Favorite"}
         >
           <Heart
             className={cn(
-              "h-3 w-3 sm:h-3.5 sm:w-3.5",
+              "h-3.5 w-3.5",
               fav ? "fill-sumac text-sumac" : "text-limoo/45",
             )}
             strokeWidth={1.75}

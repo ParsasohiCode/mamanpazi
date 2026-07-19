@@ -15,6 +15,10 @@ type Props = {
   label?: string;
   className?: string;
   align?: "start" | "end";
+  /** Compact trigger for tight mobile toolbars */
+  compact?: boolean;
+  /** Stretch trigger to fill the parent width */
+  fullWidth?: boolean;
 };
 
 export function AnimatedSelect({
@@ -24,6 +28,8 @@ export function AnimatedSelect({
   label,
   className,
   align = "end",
+  compact = false,
+  fullWidth = false,
 }: Props) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -48,29 +54,57 @@ export function AnimatedSelect({
   }, [open]);
 
   return (
-    <div ref={rootRef} className={cn("relative inline-flex items-center gap-2", className)}>
+    <div
+      ref={rootRef}
+      className={cn(
+        "relative max-w-full",
+        fullWidth
+          ? "flex w-full flex-col items-stretch gap-1.5"
+          : "inline-flex items-center gap-2",
+        compact && !fullWidth && "w-auto shrink-0",
+        className,
+      )}
+    >
       {label ? (
-        <span className="text-sm text-limoo/70 whitespace-nowrap">{label}</span>
+        <span
+          className={cn(
+            "text-xs font-medium tracking-wide text-limoo/60",
+            fullWidth
+              ? "px-0.5"
+              : compact
+                ? "sr-only"
+                : "hidden whitespace-nowrap sm:inline sm:text-sm sm:font-normal sm:tracking-normal sm:text-limoo/70",
+          )}
+        >
+          {label}
+        </span>
       ) : null}
       <button
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
+        aria-label={label}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "pressable touch-manipulation inline-flex h-10 min-w-[9.5rem] items-center justify-between gap-2",
-          "rounded-full border border-white/50 bg-[color-mix(in_srgb,var(--bg-cream)_80%,white)]",
-          "px-3.5 text-sm font-medium text-bg-charcoal shadow-warm backdrop-blur-md",
+          "pressable touch-manipulation inline-flex items-center justify-between gap-1.5",
+          "rounded-full border border-border/50 bg-bg-cream",
+          "text-sm font-medium text-bg-charcoal",
           "hover:border-saffron/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
+          fullWidth && "h-11 w-full min-w-0 px-3.5 text-sm",
+          !fullWidth &&
+            compact &&
+            "h-9 max-w-[9.5rem] min-w-0 px-3 text-xs sm:h-10 sm:max-w-none sm:min-w-[9.5rem] sm:px-3.5 sm:text-sm",
+          !fullWidth && !compact && "h-10 min-w-[9.5rem] px-3.5 shadow-warm",
         )}
       >
         <span className="truncate">{selected?.label}</span>
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="shrink-0"
         >
-          <ChevronDown className="h-4 w-4 text-saffron" />
+          <ChevronDown className="h-3.5 w-3.5 text-saffron sm:h-4 sm:w-4" />
         </motion.span>
       </button>
 
@@ -84,9 +118,10 @@ export function AnimatedSelect({
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              "absolute top-[calc(100%+0.4rem)] z-40 min-w-[12rem] overflow-hidden rounded-2xl",
-              "border border-white/45 bg-[color-mix(in_srgb,var(--bg-cream)_92%,white)] p-1.5 shadow-lift backdrop-blur-xl",
-              align === "end" ? "end-0" : "start-0",
+              "absolute top-[calc(100%+0.35rem)] z-50 overflow-hidden rounded-2xl",
+              "border border-border/40 bg-bg-cream p-1.5 shadow-lift",
+              fullWidth ? "inset-x-0 min-w-0" : "min-w-[11rem]",
+              !fullWidth && (align === "end" ? "end-0" : "start-0"),
             )}
           >
             {options.map((opt, i) => {
