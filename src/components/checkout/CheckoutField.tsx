@@ -41,7 +41,7 @@ export function CheckoutField({
 
   return (
     <motion.div
-      className={cn("relative", className)}
+      className={cn("relative min-w-0 max-w-full", className)}
       animate={
         hasError && !reduced
           ? { x: [0, -8, 8, -6, 6, -3, 3, 0] }
@@ -65,7 +65,7 @@ export function CheckoutField({
           dir={dir}
           aria-invalid={hasError}
           className={cn(
-            "min-h-[var(--touch)] w-full rounded-xl border bg-bg-cream px-3.5 pe-10 text-base text-bg-charcoal outline-none transition-[border,box-shadow]",
+            "box-border min-h-[var(--touch)] w-full max-w-full rounded-xl border bg-bg-cream px-3.5 pe-10 text-base text-bg-charcoal outline-none transition-[border,box-shadow]",
             hasError
               ? "border-sumac focus:ring-2 focus:ring-sumac/30"
               : valid

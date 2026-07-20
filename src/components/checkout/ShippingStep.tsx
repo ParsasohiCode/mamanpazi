@@ -1,13 +1,19 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import {
   shippingSchema,
   type ShippingForm,
 } from "@/lib/checkoutSchema";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { useAccountStore } from "@/stores/accountStore";
+import { Textarea } from "@/components/ui/textarea";
 import { CheckoutField } from "./CheckoutField";
+import { CHECKOUT_FORM_ID } from "./CheckoutStickyBar";
+import { SavedAddressPicker } from "./SavedAddressPicker";
+import { cn } from "@/lib/utils";
 
 type Props = {
   defaultValues?: Partial<ShippingForm>;
@@ -16,10 +22,19 @@ type Props = {
 
 export function ShippingStep({ defaultValues, onSubmit }: Props) {
   const { t, dir } = useLanguage();
+  const loggedIn = useAccountStore((s) => s.loggedIn);
+  const profile = useAccountStore((s) => s.profile);
+  const addresses = useAccountStore((s) => s.addresses);
+  const [selectedAddressId, setSelectedAddressId] = useState<string | null>(
+    null,
+  );
+
   const {
     register,
     handleSubmit,
     watch,
+    reset,
+    setValue,
     formState: { errors, touchedFields, dirtyFields },
   } = useForm<ShippingForm>({
     resolver: zodResolver(shippingSchema),
@@ -32,11 +47,36 @@ export function ShippingStep({ defaultValues, onSubmit }: Props) {
       city: "",
       province: "",
       postalCode: "",
+      orderNote: "",
       ...defaultValues,
     },
   });
 
   const values = watch();
+
+  // Prefill contact from profile when signed in and fields are still empty
+  useEffect(() => {
+    if (!loggedIn || defaultValues) return;
+    if (!values.fullName && profile.displayName) {
+      setValue("fullName", profile.displayName, { shouldValidate: true });
+    }
+    if (!values.email && profile.email) {
+      setValue("email", profile.email, { shouldValidate: true });
+    }
+    if (!values.phone && profile.phone) {
+      setValue("phone", profile.phone, { shouldValidate: true });
+    }
+    // Apply default saved address once if form address is empty
+    const def = addresses.find((a) => a.isDefault) ?? addresses[0];
+    if (def && !values.address) {
+      setValue("address", def.line1, { shouldValidate: true });
+      setValue("city", def.city, { shouldValidate: true });
+      setValue("province", def.province, { shouldValidate: true });
+      setValue("postalCode", def.postal, { shouldValidate: true });
+      setSelectedAddressId(def.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot profile hydrate
+  }, [loggedIn]);
 
   function errMsg(key?: string) {
     if (!key) return undefined;
@@ -44,6 +84,7 @@ export function ShippingStep({ defaultValues, onSubmit }: Props) {
   }
 
   function isValid(name: keyof ShippingForm) {
+    if (name === "orderNote") return false;
     return Boolean(
       (touchedFields[name] || dirtyFields[name]) &&
         values[name] &&
@@ -51,26 +92,46 @@ export function ShippingStep({ defaultValues, onSubmit }: Props) {
     );
   }
 
+  function applyAddress(address: (typeof addresses)[number]) {
+    reset({
+      ...values,
+      address: address.line1,
+      city: address.city,
+      province: address.province,
+      postalCode: address.postal,
+    });
+    setSelectedAddressId(address.id);
+  }
+
   return (
     <form
+      id={CHECKOUT_FORM_ID}
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-4"
+      className="box-border w-full max-w-full min-w-0 space-y-4"
       noValidate
     >
       <h2
-        className={`font-display text-2xl text-bg-charcoal ${
+        className={`font-display text-2xl text-bg-charcoal text-balance ${
           dir === "rtl" ? "text-right" : "text-left"
         }`}
       >
         {t.checkout.shippingTitle}
       </h2>
       <p
-        className={`text-sm text-limoo/65 ${
+        className={`max-w-prose text-sm text-pretty text-limoo/65 ${
           dir === "rtl" ? "text-right" : "text-left"
         }`}
       >
         {t.checkout.shippingSubtitle}
       </p>
+
+      {loggedIn && addresses.length > 0 ? (
+        <SavedAddressPicker
+          addresses={addresses}
+          selectedId={selectedAddressId}
+          onSelect={applyAddress}
+        />
+      ) : null}
 
       <CheckoutField
         id="fullName"
@@ -169,9 +230,49 @@ export function ShippingStep({ defaultValues, onSubmit }: Props) {
         />
       </div>
 
+      <div className={dir === "rtl" ? "text-right" : "text-left"}>
+        <label
+          htmlFor="orderNote"
+          className="mb-1.5 block text-xs font-medium tracking-wide text-limoo/65"
+        >
+          {t.checkout.fields.orderNote}
+          <span className="ms-1 font-normal text-limoo/40">
+            ({t.checkout.fields.optional})
+          </span>
+        </label>
+        <Textarea
+          id="orderNote"
+          rows={3}
+          maxLength={280}
+          placeholder={t.checkout.fields.orderNotePlaceholder}
+          className={cn(
+            "box-border min-h-[88px] w-full max-w-full rounded-xl border-border/70 bg-bg-cream text-base focus:border-saffron focus:ring-2 focus:ring-saffron/25",
+            errors.orderNote && "border-sumac focus:ring-sumac/30",
+          )}
+          {...register("orderNote")}
+        />
+        <div
+          className={cn(
+            "mt-1 flex items-center justify-between gap-2 text-xs",
+            dir === "rtl" && "flex-row-reverse",
+          )}
+        >
+          {errors.orderNote ? (
+            <p className="text-sumac" role="alert">
+              {errMsg(errors.orderNote.message)}
+            </p>
+          ) : (
+            <p className="text-limoo/45">{t.checkout.fields.orderNoteHint}</p>
+          )}
+          <span className="shrink-0 tabular-nums text-limoo/40">
+            {(values.orderNote ?? "").length}/280
+          </span>
+        </div>
+      </div>
+
       <button
         type="submit"
-        className="mt-4 h-12 w-full rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90"
+        className="mt-4 hidden h-12 w-full rounded-full bg-sumac text-sm font-medium text-bg-cream transition-colors hover:bg-sumac/90 lg:block"
       >
         {t.checkout.continue}
       </button>

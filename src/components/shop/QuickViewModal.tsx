@@ -7,8 +7,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Product } from "@/types";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
-import { useCartStore } from "@/stores/cartStore";
-import { notify } from "@/lib/notify";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import {
@@ -16,9 +14,9 @@ import {
   getDefaultVariant,
   getProductVariants,
 } from "@/lib/variants";
+import { AddToCartControl } from "./AddToCartControl";
 import { ProductVisual } from "./ProductVisual";
 import { ProductPrice } from "./ProductPrice";
-import { QuantityStepper } from "./QuantityStepper";
 import { RatingStars } from "./RatingStars";
 import { VariantPicker } from "./VariantPicker";
 
@@ -30,8 +28,6 @@ type Props = {
 export function QuickViewModal({ product, onClose }: Props) {
   const { t, locale, dir } = useLanguage();
   const reduced = usePrefersReducedMotion();
-  const addItem = useCartStore((s) => s.addItem);
-  const openCart = useCartStore((s) => s.openCart);
   const panelRef = useRef<HTMLDivElement>(null);
   const open = Boolean(product);
 
@@ -40,7 +36,6 @@ export function QuickViewModal({ product, onClose }: Props) {
     [product],
   );
   const [variantId, setVariantId] = useState("");
-  const [qty, setQty] = useState(1);
 
   const selected = product
     ? (findVariant(product, variantId) ?? getDefaultVariant(product))
@@ -52,7 +47,6 @@ export function QuickViewModal({ product, onClose }: Props) {
   useEffect(() => {
     if (!product) return;
     setVariantId(getDefaultVariant(product).id);
-    setQty(1);
   }, [product]);
 
   useEffect(() => {
@@ -63,31 +57,6 @@ export function QuickViewModal({ product, onClose }: Props) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
-
-  function handleAdd() {
-    if (!product || !selected?.inStock) return;
-    addItem(
-      {
-        id: `${product.id}:${selected.id}`,
-        slug: product.slug,
-        name: product.name,
-        price: selected.price,
-        image: product.image,
-        variant: selected.label,
-        accent: product.accent,
-        category: product.category,
-      },
-      qty,
-    );
-    notify("cart-add", product.name[locale], {
-      description: t.shop.addedToCart,
-      action: {
-        label: t.cart.viewCart,
-        onClick: () => openCart(),
-      },
-    });
-    onClose();
-  }
 
   return (
     <AnimatePresence>
@@ -190,28 +159,21 @@ export function QuickViewModal({ product, onClose }: Props) {
                 className="mt-6"
               />
 
-              <div
-                className={`mt-6 flex items-center gap-4 ${
-                  dir === "rtl" ? "flex-row-reverse" : ""
-                }`}
-              >
-                <QuantityStepper
-                  value={qty}
-                  onChange={setQty}
-                  size="sm"
-                  decreaseLabel={t.cart.decrease}
-                  increaseLabel={t.cart.increase}
-                />
-
-                <button
-                  type="button"
-                  disabled={!selected.inStock}
-                  onClick={handleAdd}
-                  className="pressable h-11 flex-1 rounded-full bg-saffron text-sm font-medium text-bg-charcoal transition-colors hover:bg-saffron/90 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  {selected.inStock ? t.shop.addToCart : t.shop.outOfStock}
-                </button>
-              </div>
+              <AddToCartControl
+                className="mt-6"
+                size="sm"
+                inStock={selected.inStock}
+                item={{
+                  id: `${product.id}:${selected.id}`,
+                  slug: product.slug,
+                  name: product.name,
+                  price: selected.price,
+                  image: product.image,
+                  variant: selected.label,
+                  accent: product.accent,
+                  category: product.category,
+                }}
+              />
 
               <Link
                 href={`/shop/${product.slug}`}

@@ -15,6 +15,8 @@ export const shippingSchema = z.object({
     .string()
     .trim()
     .regex(/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/i, "postal"),
+  /** Optional note / caption for the kitchen */
+  orderNote: z.string().trim().max(280, "orderNote"),
 });
 
 export const deliverySchema = z.object({

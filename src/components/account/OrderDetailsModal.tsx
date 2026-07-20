@@ -170,6 +170,16 @@ export function OrderDetailsModal({ order, onClose }: Props) {
                     {order.shippingInfo.city}, {order.shippingInfo.province}{" "}
                     {order.shippingInfo.postalCode}
                   </p>
+                  {order.shippingInfo.orderNote?.trim() ? (
+                    <div className="mt-3 border-t border-border/30 pt-3">
+                      <p className="text-xs font-medium tracking-wide text-limoo/55 uppercase">
+                        {t.checkout.orderNote}
+                      </p>
+                      <p className="mt-1 leading-relaxed text-bg-charcoal">
+                        {order.shippingInfo.orderNote}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
 

@@ -106,6 +106,18 @@ export function SuccessScreen({ order, onContinue }: Props) {
             {order.shippingInfo.city}, {order.shippingInfo.province}
           </span>
         </div>
+        {order.shippingInfo.orderNote?.trim() ? (
+          <div
+            className={`mt-3 border-t border-border/40 pt-3 ${
+              dir === "rtl" ? "text-right" : "text-left"
+            }`}
+          >
+            <p className="text-xs text-limoo/55">{t.checkout.orderNote}</p>
+            <p className="mt-1 text-sm leading-relaxed text-bg-charcoal">
+              {order.shippingInfo.orderNote}
+            </p>
+          </div>
+        ) : null}
       </motion.div>
 
       <div

@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
 import type { Product } from "@/types";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import { useCartStore } from "@/stores/cartStore";
 import { useAccountStore } from "@/stores/accountStore";
 import { useAdminStore } from "@/stores/adminStore";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
@@ -16,23 +15,21 @@ import {
   getDefaultVariant,
   getProductVariants,
 } from "@/lib/variants";
+import { AddToCartControl } from "./AddToCartControl";
 import { ProductDescription } from "./ProductDescription";
 import { ProductImageCarousel } from "./ProductImageCarousel";
 import { ProductPrice } from "./ProductPrice";
 import { ProductReviews } from "./ProductReviews";
-import { QuantityStepper } from "./QuantityStepper";
 import { RatingStars } from "./RatingStars";
 import { VariantPicker } from "./VariantPicker";
 import { useFlyToCart } from "./useFlyToCart";
 
 export function ProductDetailClient({ product }: { product: Product }) {
-  const { t, locale, dir } = useLanguage();
+  const { locale, dir } = useLanguage();
   const reduced = usePrefersReducedMotion();
   const liveProduct =
     useAdminStore((s) => s.products.find((p) => p.slug === product.slug)) ??
     product;
-  const addItem = useCartStore((s) => s.addItem);
-  const openCart = useCartStore((s) => s.openCart);
   const trackView = useAccountStore((s) => s.trackView);
   const favorites = useAccountStore((s) => s.favorites);
   const toggleFavorite = useAccountStore((s) => s.toggleFavorite);
@@ -45,8 +42,6 @@ export function ProductDetailClient({ product }: { product: Product }) {
   const [variantId, setVariantId] = useState(
     () => getDefaultVariant(liveProduct).id,
   );
-  const [qty, setQty] = useState(1);
-  const [adding, setAdding] = useState(false);
   const viewerRef = useRef<HTMLDivElement>(null);
   const { flyToCart, overlay } = useFlyToCart();
 
@@ -73,33 +68,6 @@ export function ProductDetailClient({ product }: { product: Product }) {
           ? "به علاقه‌مندی‌ها اضافه شد"
           : "Saved to favorites",
     );
-  }
-
-  async function handleAdd() {
-    if (!selected.inStock || adding) return;
-    setAdding(true);
-
-    await flyToCart(viewerRef.current, liveProduct.accent);
-
-    addItem(
-      {
-        id: `${liveProduct.id}:${selected.id}`,
-        slug: liveProduct.slug,
-        name: liveProduct.name,
-        price: selected.price,
-        image: liveProduct.image,
-        variant: selected.label,
-        accent: liveProduct.accent,
-        category: liveProduct.category,
-      },
-      qty,
-    );
-
-    notify("cart-add", liveProduct.name[locale], {
-      description: t.shop.addedToCart,
-      action: { label: t.cart.viewCart, onClick: () => openCart() },
-    });
-    setAdding(false);
   }
 
   return (
@@ -210,29 +178,23 @@ export function ProductDetailClient({ product }: { product: Product }) {
             className="mt-8"
           />
 
-          <div
-            className={`mt-8 flex items-center gap-4 ${
-              dir === "rtl" ? "flex-row-reverse" : ""
-            }`}
-          >
-            <QuantityStepper
-              value={qty}
-              onChange={setQty}
-              decreaseLabel={t.cart.decrease}
-              increaseLabel={t.cart.increase}
-            />
-            <motion.button
-              type="button"
-              disabled={!selected.inStock || adding}
-              onClick={handleAdd}
-              whileTap={
-                reduced || !selected.inStock ? undefined : { scale: 0.97 }
-              }
-              className="pressable h-11 flex-1 rounded-full bg-saffron text-sm font-medium text-bg-charcoal transition-colors hover:bg-saffron/90 disabled:opacity-40"
-            >
-              {selected.inStock ? t.shop.addToCart : t.shop.outOfStock}
-            </motion.button>
-          </div>
+          <AddToCartControl
+            className="mt-8"
+            inStock={selected.inStock}
+            item={{
+              id: `${liveProduct.id}:${selected.id}`,
+              slug: liveProduct.slug,
+              name: liveProduct.name,
+              price: selected.price,
+              image: liveProduct.image,
+              variant: selected.label,
+              accent: liveProduct.accent,
+              category: liveProduct.category,
+            }}
+            onAdd={() => {
+              void flyToCart(viewerRef.current, liveProduct.accent);
+            }}
+          />
         </motion.div>
       </div>
 

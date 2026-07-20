@@ -14,6 +14,7 @@ import { formatPrice } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useCartStore } from "@/stores/cartStore";
 import { cn } from "@/lib/utils";
+import { CHECKOUT_FORM_ID } from "./CheckoutStickyBar";
 
 type Props = {
   defaultValues?: Partial<DeliveryForm>;
@@ -50,7 +51,11 @@ export function DeliveryStep({ defaultValues, onSubmit, onBack }: Props) {
   ];
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <form
+      id={CHECKOUT_FORM_ID}
+      onSubmit={handleSubmit(onSubmit)}
+      className="box-border w-full max-w-full min-w-0 space-y-4"
+    >
       <h2
         className={`font-display text-2xl text-bg-charcoal ${
           dir === "rtl" ? "text-right" : "text-left"
@@ -134,7 +139,7 @@ export function DeliveryStep({ defaultValues, onSubmit, onBack }: Props) {
       </div>
 
       <div
-        className={`mt-4 flex gap-3 ${dir === "rtl" ? "flex-row-reverse" : ""}`}
+        className={`mt-4 hidden gap-3 lg:flex ${dir === "rtl" ? "flex-row-reverse" : ""}`}
       >
         <button
           type="button"

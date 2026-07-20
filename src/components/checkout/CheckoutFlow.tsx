@@ -10,19 +10,20 @@ import {
   type PaymentForm,
   type ShippingForm,
 } from "@/lib/checkoutSchema";
-import { formatPrice } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { usePrefersReducedMotion } from "@/lib/motion/reducedMotion";
 import { useCartStore } from "@/stores/cartStore";
 import { useCheckoutStore } from "@/stores/checkoutStore";
+import { CheckoutMissedItems } from "./CheckoutMissedItems";
+import { CheckoutOrderSummary } from "./CheckoutOrderSummary";
 import { CheckoutProgress } from "./CheckoutProgress";
+import { CheckoutStickyBar } from "./CheckoutStickyBar";
 import { DeliveryStep } from "./DeliveryStep";
 import { PaymentStep } from "./PaymentStep";
 import { ShippingStep } from "./ShippingStep";
 import { SuccessScreen } from "./SuccessScreen";
 import { withRequest } from "@/stores/uiStore";
 import { notifyOrderPlaced } from "@/lib/notify";
-import { ProductVisual } from "@/components/shop/ProductVisual";
 import { usePersistHydrated } from "@/hooks/usePersistHydrated";
 
 function makeOrderId() {
@@ -64,6 +65,16 @@ export function CheckoutFlow() {
     : 0;
   const qualifiesFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
   const total = subtotal + (step >= 1 && delivery ? shippingCost : 0);
+  const stickyTotal = delivery ? total : subtotal;
+
+  const summaryProps = {
+    items,
+    subtotal,
+    shippingCost,
+    total,
+    hasDelivery: Boolean(delivery),
+    qualifiesFreeShipping,
+  };
 
   function onShipping(data: ShippingForm) {
     setShipping(data);
@@ -117,7 +128,6 @@ export function CheckoutFlow() {
     );
   }
 
-  // Success step
   if (step >= 3 && lastOrder) {
     return (
       <div className="mf-container-narrow pt-site-header pb-[clamp(4rem,8vw,8rem)]">
@@ -171,153 +181,87 @@ export function CheckoutFlow() {
         }}
         aria-hidden
       />
-      <div className="relative mf-page">
-      <header className={dir === "rtl" ? "text-right" : "text-left"}>
-        <h1 className="font-display text-3xl text-bg-charcoal sm:text-4xl md:text-5xl">
-          {t.checkout.title}
-        </h1>
-        <p className="mt-2 text-sm text-limoo/60">{t.checkout.subtitle}</p>
-      </header>
+      <div className="relative mx-auto w-full max-w-[var(--site-max)] px-[var(--site-gutter)] pt-[var(--site-header-offset)] pb-[calc(9rem+env(safe-area-inset-bottom,0px))] lg:px-8 lg:pb-[clamp(4rem,8vw,8rem)] xl:px-10">
+        <header className={dir === "rtl" ? "text-right" : "text-left"}>
+          <h1 className="font-display text-3xl text-bg-charcoal text-balance sm:text-4xl md:text-5xl">
+            {t.checkout.title}
+          </h1>
+          <p className="mt-2 max-w-prose text-sm text-pretty text-limoo/60">
+            {t.checkout.subtitle}
+          </p>
+        </header>
 
-      <div className="mt-8">
-        <CheckoutProgress current={step} />
-      </div>
-
-      <div
-        className={`mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 ${
-          dir === "rtl" ? "lg:[&>*:first-child]:order-2" : ""
-        }`}
-      >
-        <div className="min-h-[420px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={step}
-              initial={reduced ? false : { opacity: 0, x: dir === "rtl" ? -24 : 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={
-                reduced
-                  ? { opacity: 0 }
-                  : { opacity: 0, x: dir === "rtl" ? 24 : -24 }
-              }
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {step === 0 ? (
-                <ShippingStep
-                  defaultValues={shipping ?? undefined}
-                  onSubmit={onShipping}
-                />
-              ) : null}
-              {step === 1 ? (
-                <DeliveryStep
-                  defaultValues={delivery ?? undefined}
-                  onSubmit={onDelivery}
-                  onBack={() => setStep(0)}
-                />
-              ) : null}
-              {step === 2 ? (
-                <PaymentStep
-                  defaultValues={payment ?? undefined}
-                  onSubmit={onPayment}
-                  onBack={() => setStep(1)}
-                />
-              ) : null}
-            </motion.div>
-          </AnimatePresence>
+        <div className="mt-8">
+          <CheckoutProgress current={step} />
         </div>
 
-        <aside className="h-fit rounded-2xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-[linear-gradient(165deg,color-mix(in_srgb,var(--peach)_40%,white),color-mix(in_srgb,var(--bg-cream)_94%,white))] p-5 shadow-[0_12px_32px_-14px_color-mix(in_srgb,var(--limoo)_18%,transparent)] md:p-6 lg:sticky lg:top-28">
-          <h2
-            className={`text-lg font-medium text-bg-charcoal sm:text-xl ${
-              dir === "rtl" ? "text-right" : "text-left"
-            }`}
-          >
-            {t.checkout.orderSummary}
-          </h2>
-          <ul className="mt-4 space-y-3">
-            {items.map((item) => (
-              <li
-                key={item.id}
-                className={`flex gap-3 ${
-                  dir === "rtl" ? "flex-row-reverse text-right" : ""
-                }`}
-              >
-                <ProductVisual
-                  accent={item.accent ?? "#E2A227"}
-                  category={item.category ?? ""}
-                  slug={item.slug}
-                  image={item.image}
-                  className="h-14 w-14 shrink-0 rounded-xl"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-bg-charcoal">
-                    {item.name[locale]}
-                  </p>
-                  <p className="text-xs text-limoo/55">
-                    {item.variant ? `${item.variant} · ` : ""}×{item.quantity}
-                  </p>
-                </div>
-                <p className="shrink-0 text-sm tabular-nums text-bg-charcoal">
-                  {formatPrice(item.price * item.quantity, locale)}
-                </p>
-              </li>
-            ))}
-          </ul>
+        {/* Mobile: compact summary first */}
+        <div className="mt-6 min-w-0 lg:hidden">
+          <CheckoutOrderSummary {...summaryProps} compact />
+        </div>
 
-          <div className="mt-5 space-y-2 border-t border-border/40 pt-4 text-sm">
-            <div
-              className={`flex justify-between tabular-nums ${
-                dir === "rtl" ? "flex-row-reverse" : ""
-              }`}
-            >
-              <span className="text-limoo/60">{t.cart.subtotal}</span>
-              <span>{formatPrice(subtotal, locale)}</span>
-            </div>
-            <div
-              className={`flex justify-between tabular-nums ${
-                dir === "rtl" ? "flex-row-reverse" : ""
-              }`}
-            >
-              <span className="text-limoo/60">{t.checkout.shipping}</span>
-              <span
-                className={
-                  qualifiesFreeShipping && delivery ? "font-medium text-pistachio" : ""
-                }
+        <div
+          className={`mt-8 grid min-w-0 gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 ${
+            dir === "rtl" ? "lg:[&>*:first-child]:order-2" : ""
+          }`}
+        >
+          <div className="min-h-0 min-w-0 space-y-8 lg:min-h-[420px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={step}
+                initial={reduced ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="min-w-0 max-w-full"
               >
-                {delivery
-                  ? qualifiesFreeShipping
-                    ? t.checkout.shippingFree
-                    : formatPrice(shippingCost, locale)
-                  : t.checkout.shippingPending}
-              </span>
-            </div>
-            {!delivery ? (
-              <p
-                className={`text-xs leading-snug ${
-                  qualifiesFreeShipping ? "text-pistachio" : "text-limoo/55"
-                } ${dir === "rtl" ? "text-right" : "text-left"}`}
-              >
-                {qualifiesFreeShipping
-                  ? t.cart.freeDeliveryUnlocked
-                  : t.cart.freeDeliveryThreshold}
-              </p>
-            ) : null}
-            <div
-              className={`flex justify-between pt-2 text-base font-medium tabular-nums ${
-                dir === "rtl" ? "flex-row-reverse" : ""
-              }`}
-            >
-              <span>{t.checkout.total}</span>
-              <span className="font-display text-xl">
-                {formatPrice(
-                  delivery ? total : subtotal,
-                  locale,
-                )}
-              </span>
+                {step === 0 ? (
+                  <ShippingStep
+                    defaultValues={shipping ?? undefined}
+                    onSubmit={onShipping}
+                  />
+                ) : null}
+                {step === 1 ? (
+                  <DeliveryStep
+                    defaultValues={delivery ?? undefined}
+                    onSubmit={onDelivery}
+                    onBack={() => setStep(0)}
+                  />
+                ) : null}
+                {step === 2 ? (
+                  <PaymentStep
+                    defaultValues={payment ?? undefined}
+                    onSubmit={onPayment}
+                    onBack={() => setStep(1)}
+                  />
+                ) : null}
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Upsell after the form — mobile emphasis, still useful on desktop */}
+            <div className="min-w-0 max-w-full">
+              <CheckoutMissedItems />
             </div>
           </div>
-        </aside>
+
+          {/* Desktop sticky summary */}
+          <div className="hidden min-w-0 lg:block">
+            <CheckoutOrderSummary
+              {...summaryProps}
+              className="lg:sticky lg:top-28"
+            />
+          </div>
+        </div>
       </div>
-      </div>
+
+      <CheckoutStickyBar
+        total={stickyTotal}
+        showBack={step > 0}
+        onBack={() => setStep(step === 2 ? 1 : 0)}
+        submitLabel={
+          step === 2 ? t.checkout.placeOrder : t.checkout.continue
+        }
+      />
     </div>
   );
 }
