@@ -207,11 +207,7 @@ export function CheckoutFlow() {
           <CheckoutOrderSummary {...summaryProps} compact />
         </div>
 
-        <div
-          className={`mt-8 grid min-w-0 gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 ${
-            dir === "rtl" ? "lg:[&>*:first-child]:order-2" : ""
-          }`}
-        >
+        <div className="mt-8 grid min-w-0 gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
           <div className="min-h-0 min-w-0 space-y-8 lg:min-h-[420px]">
             <AnimatePresence mode="wait">
               <motion.div

@@ -67,7 +67,9 @@ export function CheckoutField({
           dir={dir}
           aria-invalid={hasError}
           className={cn(
-            "box-border min-h-[var(--touch)] w-full max-w-full rounded-xl border bg-bg-cream px-3.5 pe-10 text-base text-bg-charcoal outline-none transition-[border,box-shadow]",
+            "box-border min-h-[var(--touch)] w-full max-w-full rounded-xl border bg-bg-cream pr-3.5 text-base text-bg-charcoal outline-none transition-[border,box-shadow]",
+            /* Physical left padding so the check never overlaps LTR/RTL values */
+            valid && !hasError ? "pl-10" : "pl-3.5",
             hasError
               ? "border-sumac focus:ring-2 focus:ring-sumac/30"
               : valid
@@ -80,7 +82,7 @@ export function CheckoutField({
         <AnimatePresence>
           {valid && !hasError ? (
             <motion.span
-              className="pointer-events-none absolute top-1/2 end-3 -translate-y-1/2 text-pistachio"
+              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-pistachio"
               initial={reduced ? false : { scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
