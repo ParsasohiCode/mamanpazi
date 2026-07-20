@@ -20,6 +20,7 @@ type Props = {
   placeholder?: string;
   dir?: "ltr" | "rtl";
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  maxLength?: number;
   className?: string;
 };
 
@@ -34,6 +35,7 @@ export function CheckoutField({
   placeholder,
   dir,
   inputMode,
+  maxLength,
   className,
 }: Props) {
   const reduced = usePrefersReducedMotion();
@@ -73,6 +75,7 @@ export function CheckoutField({
                 : "border-border/70 focus:border-saffron focus:ring-2 focus:ring-saffron/25",
           )}
           {...registration}
+          maxLength={maxLength}
         />
         <AnimatePresence>
           {valid && !hasError ? (

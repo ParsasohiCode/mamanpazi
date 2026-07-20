@@ -103,8 +103,15 @@ export function CheckoutFlow() {
           shippingInfo: shipping,
           delivery,
           payment: {
-            cardName: data.cardName,
-            last4: data.cardNumber.replace(/\s+/g, "").slice(-4),
+            method: data.method,
+            cardName:
+              data.method === "paypal"
+                ? "PayPal"
+                : (data.cardName ?? ""),
+            last4:
+              data.method === "paypal"
+                ? ""
+                : (data.cardNumber ?? "").replace(/\s+/g, "").slice(-4),
           },
         };
         placeOrder(order);

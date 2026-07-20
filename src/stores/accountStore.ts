@@ -38,7 +38,7 @@ type AccountState = {
     password: string,
   ) => { ok: true } | { ok: false; error: "empty" | "exists" };
   logout: () => void;
-  addAddress: (address: Omit<SavedAddress, "id">) => void;
+  addAddress: (address: Omit<SavedAddress, "id">) => SavedAddress;
   removeAddress: (id: string) => void;
   setDefaultAddress: (id: string) => void;
   toggleFavorite: (productId: string) => void;
@@ -149,18 +149,21 @@ export const useAccountStore = create<AccountState>()(
         }));
       },
 
-      addAddress: (address) =>
+      addAddress: (address) => {
+        const id = `addr-${Date.now()}`;
+        const created: SavedAddress = { ...address, id };
         set((s) => {
-          const id = `addr-${Date.now()}`;
           const next = [
             ...s.addresses.map((a) =>
               address.isDefault ? { ...a, isDefault: false } : a,
             ),
-            { ...address, id },
+            created,
           ];
           if (next.length === 1) next[0]!.isDefault = true;
           return { addresses: next };
-        }),
+        });
+        return created;
+      },
 
       removeAddress: (id) =>
         set((s) => {

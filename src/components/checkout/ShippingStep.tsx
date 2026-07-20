@@ -125,7 +125,7 @@ export function ShippingStep({ defaultValues, onSubmit }: Props) {
         {t.checkout.shippingSubtitle}
       </p>
 
-      {loggedIn && addresses.length > 0 ? (
+      {loggedIn ? (
         <SavedAddressPicker
           addresses={addresses}
           selectedId={selectedAddressId}
@@ -164,7 +164,9 @@ export function ShippingStep({ defaultValues, onSubmit }: Props) {
           label={t.checkout.fields.phone}
           type="tel"
           autoComplete="tel"
+          inputMode="tel"
           dir="ltr"
+          maxLength={20}
           registration={register("phone")}
           error={
             errors.phone

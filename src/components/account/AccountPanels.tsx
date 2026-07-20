@@ -7,6 +7,9 @@ import { formatPrice, getProductById } from "@/lib/products";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { notify, notifyAlert } from "@/lib/notify";
 import { getReviewsForProduct } from "@/lib/reviews";
+import {
+  savedAddressSchema,
+} from "@/lib/checkoutSchema";
 import type { SavedAddress } from "@/stores/accountStore";
 import { useAccountStore } from "@/stores/accountStore";
 import { useAdminStore } from "@/stores/adminStore";
@@ -199,26 +202,93 @@ export function AddressesPanel({ dir }: { dir: "ltr" | "rtl" }) {
     province: "",
     postal: "",
   });
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof typeof form, string>>
+  >({});
+
+  function errMsg(key?: string) {
+    if (!key) return undefined;
+    const map = t.account.addresses.errors;
+    return map[key as keyof typeof map] ?? t.account.addresses.incomplete;
+  }
 
   function onAdd(e: FormEvent) {
     e.preventDefault();
-    if (!form.label.trim() || !form.line1.trim() || !form.city.trim()) {
+    const parsed = savedAddressSchema.safeParse(form);
+    if (!parsed.success) {
+      const next: Partial<Record<keyof typeof form, string>> = {};
+      for (const issue of parsed.error.issues) {
+        const field = issue.path[0];
+        if (
+          typeof field === "string" &&
+          field in form &&
+          !next[field as keyof typeof form]
+        ) {
+          next[field as keyof typeof form] = errMsg(issue.message);
+        }
+      }
+      setErrors(next);
       notifyAlert(t.account.addresses.incomplete);
       return;
     }
+
+    const data = parsed.data;
     addAddress({
-      ...form,
-      label: form.label.trim(),
-      line1: form.line1.trim(),
-      city: form.city.trim(),
-      province: form.province.trim(),
-      postal: form.postal.trim(),
+      label: data.label,
+      line1: data.line1,
+      city: data.city,
+      province: data.province.trim().toUpperCase().length === 2
+        ? data.province.trim().toUpperCase()
+        : data.province.trim(),
+      postal: data.postal.replace(/\s+/g, "").toUpperCase().replace(
+        /^([A-Z]\d[A-Z])(\d[A-Z]\d)$/,
+        "$1 $2",
+      ),
       isDefault: addresses.length === 0,
     });
     setForm({ label: "", line1: "", city: "", province: "", postal: "" });
+    setErrors({});
     setOpen(false);
     notify("success", t.account.addresses.saved);
   }
+
+  const fields = [
+    {
+      key: "label" as const,
+      label: t.account.addresses.label,
+      placeholder: t.account.addresses.placeholders.label,
+      maxLength: 40,
+      dirHint: dir,
+    },
+    {
+      key: "line1" as const,
+      label: t.account.addresses.line1,
+      placeholder: t.account.addresses.placeholders.line1,
+      maxLength: 100,
+      dirHint: dir,
+    },
+    {
+      key: "city" as const,
+      label: t.account.fields.city,
+      placeholder: t.account.addresses.placeholders.city,
+      maxLength: 50,
+      dirHint: dir,
+    },
+    {
+      key: "province" as const,
+      label: t.account.addresses.province,
+      placeholder: t.account.addresses.placeholders.province,
+      maxLength: 40,
+      dirHint: "ltr" as const,
+    },
+    {
+      key: "postal" as const,
+      label: t.account.addresses.postal,
+      placeholder: t.account.addresses.placeholders.postal,
+      maxLength: 7,
+      dirHint: "ltr" as const,
+    },
+  ];
 
   return (
     <div className="space-y-4">
@@ -250,28 +320,41 @@ export function AddressesPanel({ dir }: { dir: "ltr" | "rtl" }) {
         <form
           onSubmit={onAdd}
           className="space-y-3 rounded-2xl border border-saffron/25 bg-bg-cream/80 p-4"
+          noValidate
         >
-          {(
-            [
-              ["label", t.account.addresses.label],
-              ["line1", t.account.addresses.line1],
-              ["city", t.account.fields.city],
-              ["province", t.account.addresses.province],
-              ["postal", t.account.addresses.postal],
-            ] as const
-          ).map(([key, label]) => (
+          {fields.map(({ key, label, placeholder, maxLength, dirHint }) => (
             <label key={key} className="block">
               <span className="mb-1.5 block text-xs font-medium text-limoo/65">
                 {label}
               </span>
               <input
                 value={form[key]}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, [key]: e.target.value }))
-                }
-                dir={key === "postal" || key === "province" ? "ltr" : dir}
-                className="h-11 w-full rounded-xl border border-border/50 bg-bg-cream px-3.5 text-sm outline-none focus:ring-2 focus:ring-saffron"
+                maxLength={maxLength}
+                placeholder={placeholder}
+                aria-invalid={Boolean(errors[key])}
+                onChange={(e) => {
+                  setForm((f) => ({ ...f, [key]: e.target.value }));
+                  if (errors[key]) {
+                    setErrors((prev) => {
+                      const next = { ...prev };
+                      delete next[key];
+                      return next;
+                    });
+                  }
+                }}
+                dir={dirHint}
+                className={cn(
+                  "h-11 w-full rounded-xl border bg-bg-cream px-3.5 text-sm outline-none focus:ring-2",
+                  errors[key]
+                    ? "border-sumac focus:ring-sumac/30"
+                    : "border-border/50 focus:ring-saffron",
+                )}
               />
+              {errors[key] ? (
+                <p className="mt-1 text-xs text-sumac" role="alert">
+                  {errors[key]}
+                </p>
+              ) : null}
             </label>
           ))}
           <div className={cn("flex gap-2", dir === "rtl" && "flex-row-reverse")}>
@@ -283,7 +366,10 @@ export function AddressesPanel({ dir }: { dir: "ltr" | "rtl" }) {
             </button>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                setErrors({});
+              }}
               className="pressable h-10 rounded-full px-4 text-sm text-limoo/70 hover:bg-muted"
             >
               {t.common.close}

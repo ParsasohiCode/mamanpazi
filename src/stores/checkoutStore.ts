@@ -1,7 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { CartItem } from "@/stores/cartStore";
-import type { DeliveryForm, PaymentForm, ShippingForm } from "@/lib/checkoutSchema";
+import type {
+  DeliveryForm,
+  PaymentForm,
+  PaymentMethod,
+  ShippingForm,
+} from "@/lib/checkoutSchema";
 
 export type PlacedOrder = {
   id: string;
@@ -12,7 +17,11 @@ export type PlacedOrder = {
   total: number;
   shippingInfo: ShippingForm;
   delivery: DeliveryForm;
-  payment: Pick<PaymentForm, "cardName"> & { last4: string };
+  payment: {
+    method: PaymentMethod;
+    cardName?: string;
+    last4?: string;
+  };
 };
 
 type CheckoutState = {

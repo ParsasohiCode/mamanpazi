@@ -202,9 +202,20 @@ export function OrderDetailsModal({ order, onClose }: Props) {
                     {t.account.orderPayment}
                   </p>
                   <p className="mt-1 text-bg-charcoal">
-                    {order.payment?.cardName}
-                    {order.payment?.last4
+                    {order.payment?.method === "paypal"
+                      ? t.checkout.methods.paypal
+                      : order.payment?.method === "mastercard"
+                        ? t.checkout.methods.mastercard
+                        : order.payment?.method === "visa"
+                          ? t.checkout.methods.visa
+                          : null}
+                    {order.payment?.method !== "paypal" &&
+                    order.payment?.last4
                       ? ` · •••• ${order.payment.last4}`
+                      : ""}
+                    {order.payment?.method !== "paypal" &&
+                    order.payment?.cardName
+                      ? ` · ${order.payment.cardName}`
                       : ""}
                   </p>
                 </div>
