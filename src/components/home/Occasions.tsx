@@ -12,10 +12,10 @@ const OCCASION_META: {
   image: FoodDishId;
   href: string;
 }[] = [
-  { image: "saffronChicken", href: "/shop?category=saffron" },
-  { image: "ghormehSabzi", href: "/contact" },
-  { image: "herbKitchen", href: "/shop?category=spices" },
-  { image: "jeweledRice", href: "/shop" },
+  { image: "saffronChicken", href: "/shop?category=desserts" },
+  { image: "ghormehSabzi", href: "/shop?category=dishes" },
+  { image: "herbKitchen", href: "/shop?category=fresh-herbs" },
+  { image: "jeweledRice", href: "/shop?category=syrup" },
 ];
 
 export function Occasions() {

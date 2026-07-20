@@ -23,23 +23,43 @@ export function resolveProductImage(
 
 export function dishForCategory(category: string, slug = ""): FoodDishId {
   const key = `${category} ${slug}`.toLowerCase();
-  if (key.includes("ghormeh") || key.includes("stew")) return "ghormehSabzi";
+  if (key.includes("ghormeh") || key.includes("stew") || key.includes("dishes")) {
+    return "ghormehSabzi";
+  }
   if (
+    key.includes("dessert") ||
+    key.includes("desert") ||
     key.includes("chicken") ||
     key.includes("morgh") ||
     key.includes("saffron") ||
     key.includes("gaz") ||
-    key.includes("sweet")
+    key.includes("sweet") ||
+    key.includes("noghl") ||
+    key.includes("tiramisu")
   ) {
     return "saffronChicken";
   }
+  if (key.includes("jam") || key.includes("moraba")) {
+    return "saffronChicken";
+  }
   if (
+    key.includes("syrup") ||
+    key.includes("sharbat") ||
     key.includes("rice") ||
     key.includes("basmati") ||
     key.includes("hashemi") ||
     key.includes("barberry")
   ) {
     return "jeweledRice";
+  }
+  if (
+    key.includes("herb") ||
+    key.includes("pickle") ||
+    key.includes("torshi") ||
+    key.includes("mint") ||
+    key.includes("sumac")
+  ) {
+    return "herbKitchen";
   }
   return "herbKitchen";
 }

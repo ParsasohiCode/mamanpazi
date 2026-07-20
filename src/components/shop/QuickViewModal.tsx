@@ -14,6 +14,7 @@ import {
   getDefaultVariant,
   getProductVariants,
 } from "@/lib/variants";
+import { getCategoryLabel } from "@/lib/products";
 import { AddToCartControl } from "./AddToCartControl";
 import { ProductVisual } from "./ProductVisual";
 import { ProductPrice } from "./ProductPrice";
@@ -114,7 +115,7 @@ export function QuickViewModal({ product, onClose }: Props) {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-micro tracking-[0.18em] text-saffron uppercase">
-                    {product.category}
+                    {getCategoryLabel(product.category, locale)}
                   </p>
                   <h2
                     id="quick-view-title"

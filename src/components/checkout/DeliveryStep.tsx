@@ -138,9 +138,7 @@ export function DeliveryStep({ defaultValues, onSubmit, onBack }: Props) {
         })}
       </div>
 
-      <div
-        className={`mt-4 hidden gap-3 lg:flex ${dir === "rtl" ? "flex-row-reverse" : ""}`}
-      >
+      <div className="mt-4 hidden gap-3 lg:flex">
         <button
           type="button"
           onClick={onBack}

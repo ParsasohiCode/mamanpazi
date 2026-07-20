@@ -61,7 +61,7 @@ const emptyProduct = (): AdminProduct => {
   return {
     id: `new-${Date.now()}`,
     slug: "",
-    category: "spices",
+    category: "dishes",
     name: { en: "", fa: "" },
     price: 0,
     currency: "CAD",
@@ -112,7 +112,7 @@ export default function AdminProductsPage() {
     upsertProduct({
       ...editing,
       slug: editing.slug.trim(),
-      category: editing.category.trim() || "spices",
+      category: editing.category.trim() || "dishes",
       variants,
       price: cheapestVariantPrice(variants),
       inStock: variants.some((v) => v.inStock),
@@ -550,13 +550,23 @@ function ProductForm({
               <div className="grid gap-2 sm:grid-cols-[1fr_7rem_1fr_auto] sm:items-end">
                 <div>
                   <Label className="text-[0.65rem]">
-                    {t.admin.products.fields.weight}
+                    {(v.unit ?? "g") === "L"
+                      ? t.admin.products.fields.amountVolume
+                      : (v.unit ?? "g") === "pack"
+                        ? t.admin.products.fields.amountPack
+                        : t.admin.products.fields.amountWeight}
                   </Label>
                   <DigitInput
                     value={
                       v.weight && v.weight > 0 ? String(v.weight) : ""
                     }
-                    placeholder="100"
+                    placeholder={
+                      (v.unit ?? "g") === "pack"
+                        ? "2"
+                        : (v.unit ?? "g") === "L"
+                          ? "0.5"
+                          : "100"
+                    }
                     onValueChange={(raw) =>
                       updateVariant(v.id, {
                         weight: parsePositiveDecimal(raw),
@@ -579,6 +589,8 @@ function ProductForm({
                   >
                     <option value="g">{t.admin.products.fields.unitG}</option>
                     <option value="kg">{t.admin.products.fields.unitKg}</option>
+                    <option value="L">{t.admin.products.fields.unitL}</option>
+                    <option value="pack">{t.admin.products.fields.unitPack}</option>
                   </select>
                 </div>
                 <div>

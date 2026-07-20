@@ -12,7 +12,7 @@ import { useAdminStore } from "@/stores/adminStore";
 import { ProductVisual } from "@/components/shop/ProductVisual";
 import { cn } from "@/lib/utils";
 
-const MAX_SUGGESTIONS = 4;
+const MAX_SUGGESTIONS = 8;
 
 /** Tease products not yet in the cart — mobile checkout upsell. */
 export function CheckoutMissedItems() {
@@ -62,7 +62,7 @@ export function CheckoutMissedItems() {
   return (
     <section
       className={cn(
-        "box-border w-full max-w-full min-w-0 overflow-hidden rounded-2xl border border-dashed border-saffron/35 bg-saffron/[0.06] p-4",
+        "box-border w-full max-w-full min-w-0 rounded-2xl border border-dashed border-saffron/35 bg-saffron/[0.06] p-4",
         dir === "rtl" ? "text-right" : "text-left",
       )}
       aria-labelledby="checkout-missed-heading"
@@ -80,45 +80,45 @@ export function CheckoutMissedItems() {
         {t.checkout.missedBody}
       </p>
 
-      <ul
-        className={cn(
-          "mt-4 flex gap-2.5 overflow-x-auto pb-1",
-          "snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-        )}
-      >
-        {suggestions.map((product) => (
-          <li
-            key={product.id}
-            className="w-[9.5rem] shrink-0 snap-start rounded-xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-bg-cream/90 p-2 shadow-sm"
-          >
-            <Link href={`/shop/${product.slug}`} className="block">
-              <ProductVisual
-                accent={product.accent}
-                category={product.category}
-                slug={product.slug}
-                image={product.image}
-                name={product.name[locale]}
-                className="aspect-square rounded-lg"
-                sizes="152px"
-              />
-              <p className="mt-2 line-clamp-2 text-[0.7rem] font-medium leading-snug text-bg-charcoal">
-                {product.name[locale]}
-              </p>
-              <p className="mt-0.5 text-xs font-semibold tabular-nums text-bg-charcoal">
-                {formatPrice(product.price, locale)}
-              </p>
-            </Link>
-            <button
-              type="button"
-              onClick={() => handleAdd(product.id)}
-              className="pressable mt-2 flex h-9 w-full items-center justify-center gap-1 rounded-full bg-saffron text-[0.7rem] font-medium text-bg-charcoal transition-colors hover:bg-saffron/90"
+      <div className="-mx-4 mt-4 min-w-0 overflow-x-auto overscroll-x-contain px-4 pb-1 [scrollbar-gutter:stable] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-saffron/45 [&::-webkit-scrollbar-track]:bg-transparent">
+        <ul className="flex w-max min-w-full touch-pan-x gap-2.5 snap-x snap-mandatory">
+          {suggestions.map((product) => (
+            <li
+              key={product.id}
+              className="w-[9.5rem] shrink-0 snap-start rounded-xl border border-[color-mix(in_srgb,var(--limoo)_10%,transparent)] bg-bg-cream/90 p-2 shadow-sm"
             >
-              <Plus className="h-3.5 w-3.5" strokeWidth={2} />
-              {t.checkout.missedAdd}
-            </button>
-          </li>
-        ))}
-      </ul>
+              <Link
+                href={`/shop/${product.slug}`}
+                className="touch-exempt block"
+              >
+                <ProductVisual
+                  accent={product.accent}
+                  category={product.category}
+                  slug={product.slug}
+                  image={product.image}
+                  name={product.name[locale]}
+                  className="aspect-square rounded-lg"
+                  sizes="152px"
+                />
+                <p className="mt-2 line-clamp-2 text-[0.7rem] font-medium leading-snug text-bg-charcoal">
+                  {product.name[locale]}
+                </p>
+                <p className="mt-0.5 text-xs font-semibold tabular-nums text-bg-charcoal">
+                  {formatPrice(product.price, locale)}
+                </p>
+              </Link>
+              <button
+                type="button"
+                onClick={() => handleAdd(product.id)}
+                className="touch-exempt pressable mt-2 flex h-9 w-full min-h-9 min-w-0 items-center justify-center gap-1 rounded-full bg-saffron text-[0.7rem] font-medium text-bg-charcoal transition-colors hover:bg-saffron/90"
+              >
+                <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+                {t.checkout.missedAdd}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

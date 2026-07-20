@@ -1,11 +1,12 @@
 export type LocaleString = { en: string; fa: string };
 
 export type ProductCategory =
-  | "saffron"
-  | "rice"
-  | "spices"
-  | "sweets"
-  | "pantry";
+  | "dishes"
+  | "fresh-herbs"
+  | "desserts"
+  | "jam"
+  | "pickles-torshi"
+  | "syrup";
 
 export type ProductRating = {
   average: number;
@@ -13,15 +14,15 @@ export type ProductRating = {
 };
 
 /** Size / pack option — price & stock come from the server (mocked in JSON). */
-export type WeightUnit = "g" | "kg";
+export type WeightUnit = "g" | "kg" | "L" | "pack";
 
 export type ProductVariant = {
   id: string;
-  /** Display label, e.g. "100g" or "1kg". */
+  /** Display label, e.g. "100g", "1L", or "2" (pack count). */
   label: string;
-  /** Numeric weight used in admin (optional for legacy seed data). */
+  /** Numeric amount used in admin (optional for legacy seed data). */
   weight?: number;
-  /** Gram or kilogram — optional for legacy seed data. */
+  /** Gram, kilogram, liter, or pack count — optional for legacy seed data. */
   unit?: WeightUnit;
   price: number;
   compareAtPrice?: number;

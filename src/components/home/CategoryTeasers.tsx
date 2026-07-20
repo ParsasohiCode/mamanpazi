@@ -11,32 +11,46 @@ import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
   {
-    id: "rice",
-    href: "/shop?category=rice",
-    image: FOOD_IMAGES.jeweledRice,
-    en: "Rice & grains",
-    fa: "برنج و غلات",
-  },
-  {
-    id: "saffron",
-    href: "/shop?category=saffron",
-    image: FOOD_IMAGES.saffronChicken,
-    en: "Saffron",
-    fa: "زعفران",
-  },
-  {
-    id: "spices",
-    href: "/shop?category=spices",
-    image: FOOD_IMAGES.herbKitchen,
-    en: "Spices & herbs",
-    fa: "ادویه و گیاهان",
-  },
-  {
-    id: "sweets",
-    href: "/shop?category=sweets",
+    id: "dishes",
+    href: "/shop?category=dishes",
     image: FOOD_IMAGES.ghormehSabzi,
-    en: "Homemade table",
-    fa: "سفره خونگی",
+    en: "Dishes",
+    fa: "غذاها",
+  },
+  {
+    id: "fresh-herbs",
+    href: "/shop?category=fresh-herbs",
+    image: FOOD_IMAGES.herbKitchen,
+    en: "Fresh herbs",
+    fa: "سبزیجات تازه",
+  },
+  {
+    id: "desserts",
+    href: "/shop?category=desserts",
+    image: FOOD_IMAGES.saffronChicken,
+    en: "Desserts",
+    fa: "دسرها",
+  },
+  {
+    id: "jam",
+    href: "/shop?category=jam",
+    image: "/images/food/5970818348008279689.jpg",
+    en: "Jam",
+    fa: "مربا",
+  },
+  {
+    id: "pickles-torshi",
+    href: "/shop?category=pickles-torshi",
+    image: FOOD_IMAGES.herbKitchen,
+    en: "Pickles / Torshi",
+    fa: "ترشی",
+  },
+  {
+    id: "syrup",
+    href: "/shop?category=syrup",
+    image: FOOD_IMAGES.jeweledRice,
+    en: "Syrup",
+    fa: "شربت",
   },
 ] as const;
 
@@ -80,7 +94,7 @@ export function CategoryTeasers() {
           </p>
         </motion.div>
 
-        <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-10 sm:grid-cols-4 sm:gap-x-5 sm:gap-y-0 lg:gap-8">
+        <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-10 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-6 lg:gap-y-0 lg:gap-5">
           {CATEGORIES.map((cat, i) => (
             <motion.div
               key={cat.id}

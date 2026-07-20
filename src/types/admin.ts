@@ -65,7 +65,7 @@ export type AdminComment = {
 };
 
 export type AdminCategory = {
-  /** Stable id used on products (e.g. "spices", "herbs"). */
+  /** Stable id used on products (e.g. "dishes", "fresh-herbs"). */
   id: string;
   name: string;
   /** Category photo — path or data URL. */

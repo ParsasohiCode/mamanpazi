@@ -8,10 +8,12 @@ import {
   Info,
   Mail,
   User,
-  Wheat,
-  Flower2,
+  UtensilsCrossed,
   Leaf,
   CakeSlice,
+  Cherry,
+  Soup,
+  GlassWater,
   Menu,
   X,
 } from "lucide-react";
@@ -40,10 +42,12 @@ const MOBILE_LINKS = [
 ];
 
 const MOBILE_SHOP = [
-  { href: "/shop?category=rice", en: "Rice & grains", fa: "برنج و غلات", Icon: Wheat },
-  { href: "/shop?category=saffron", en: "Saffron", fa: "زعفران", Icon: Flower2 },
-  { href: "/shop?category=spices", en: "Spices & herbs", fa: "ادویه و گیاهان", Icon: Leaf },
-  { href: "/shop?category=sweets", en: "Homemade table", fa: "سفره خونگی", Icon: CakeSlice },
+  { href: "/shop?category=dishes", en: "Dishes", fa: "غذاها", Icon: UtensilsCrossed },
+  { href: "/shop?category=fresh-herbs", en: "Fresh herbs", fa: "سبزیجات تازه", Icon: Leaf },
+  { href: "/shop?category=desserts", en: "Desserts", fa: "دسرها", Icon: CakeSlice },
+  { href: "/shop?category=jam", en: "Jam", fa: "مربا", Icon: Cherry },
+  { href: "/shop?category=pickles-torshi", en: "Pickles / Torshi", fa: "ترشی", Icon: Soup },
+  { href: "/shop?category=syrup", en: "Syrup", fa: "شربت", Icon: GlassWater },
 ];
 
 /** Product detail URLs: /shop/some-slug (not /shop itself). */

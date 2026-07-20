@@ -1,5 +1,7 @@
 import type { ProductVariant, WeightUnit } from "@/types";
 
+const UNITS: WeightUnit[] = ["g", "kg", "L", "pack"];
+
 /** Keep only digits and at most one decimal point; never negative. */
 export function sanitizePositiveDecimal(raw: string): string {
   const cleaned = raw.replace(/[^\d.]/g, "");
@@ -15,23 +17,40 @@ export function parsePositiveDecimal(raw: string): number {
   return n;
 }
 
-export function formatVariantLabel(weight: number, unit: WeightUnit): string {
-  if (!weight || weight <= 0) return unit === "kg" ? "0kg" : "0g";
-  const w = Number.isInteger(weight) ? String(weight) : String(weight);
+/** Shop/admin size label — packs are bare counts (2, 5); others keep unit suffix. */
+export function formatVariantLabel(amount: number, unit: WeightUnit): string {
+  if (!amount || amount <= 0) {
+    if (unit === "pack") return "0";
+    if (unit === "L") return "0L";
+    if (unit === "kg") return "0kg";
+    return "0g";
+  }
+  const w = Number.isInteger(amount) ? String(amount) : String(amount);
+  if (unit === "pack") return w;
   return `${w}${unit}`;
 }
 
-/** Parse legacy labels like "100g" / "1kg" into weight + unit. */
+/** Parse labels like "100g", "1kg", "0.5L", "250ml", "2-pack", or bare "2" (pack). */
 export function parseVariantSize(label: string): {
   weight: number;
   unit: WeightUnit;
 } {
-  const m = label.trim().match(/^(\d+(?:\.\d+)?)\s*(kg|g)$/i);
+  const trimmed = label.trim();
+  const pack = trimmed.match(/^(\d+(?:\.\d+)?)\s*-?\s*packs?$/i);
+  if (pack) return { weight: Number(pack[1]), unit: "pack" };
+
+  const bare = trimmed.match(/^(\d+(?:\.\d+)?)$/);
+  if (bare) return { weight: Number(bare[1]), unit: "pack" };
+
+  const m = trimmed.match(/^(\d+(?:\.\d+)?)\s*(kg|g|ml|l)$/i);
   if (!m) return { weight: 0, unit: "g" };
-  return {
-    weight: Number(m[1]),
-    unit: m[2]!.toLowerCase() as WeightUnit,
-  };
+  const raw = m[2]!.toLowerCase();
+  if (raw === "ml") {
+    return { weight: Number(m[1]) / 1000, unit: "L" };
+  }
+  const unit: WeightUnit = raw === "l" ? "L" : (raw as WeightUnit);
+  if (!UNITS.includes(unit)) return { weight: Number(m[1]), unit: "g" };
+  return { weight: Number(m[1]), unit };
 }
 
 export function normalizeVariant(v: ProductVariant): ProductVariant {

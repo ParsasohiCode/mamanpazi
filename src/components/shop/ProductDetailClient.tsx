@@ -15,6 +15,7 @@ import {
   getDefaultVariant,
   getProductVariants,
 } from "@/lib/variants";
+import { getCategoryLabel } from "@/lib/products";
 import { AddToCartControl } from "./AddToCartControl";
 import { ProductDescription } from "./ProductDescription";
 import { ProductImageCarousel } from "./ProductImageCarousel";
@@ -73,11 +74,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
   return (
     <>
       {overlay}
-      <div
-        className={`mt-8 grid gap-10 md:grid-cols-2 md:gap-14 ${
-          dir === "rtl" ? "md:[&>*:first-child]:order-2" : ""
-        }`}
-      >
+      <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-14">
         <motion.div
           ref={viewerRef}
           initial={reduced ? false : { opacity: 0, y: 20 }}
@@ -99,14 +96,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
             type="button"
             onClick={handleFavorite}
             className={cn(
-              "pressable absolute top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-bg-cream/95 text-bg-charcoal shadow-warm backdrop-blur-sm md:hidden",
-              dir === "rtl" ? "left-3" : "right-3",
+              "touch-exempt pressable absolute top-2.5 z-10 flex h-9 w-9 min-h-0 min-w-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--bg-cream)_92%,white)] text-bg-charcoal shadow-sm backdrop-blur-sm sm:h-10 sm:w-10",
+              dir === "rtl" ? "left-2.5" : "right-2.5",
             )}
             aria-label={locale === "fa" ? "علاقه‌مندی" : "Favorite"}
           >
             <Heart
               className={cn(
-                "h-5 w-5",
+                "h-4 w-4 sm:h-[1.125rem] sm:w-[1.125rem]",
                 fav ? "fill-sumac text-sumac" : "text-limoo/50",
               )}
               strokeWidth={1.75}
@@ -120,35 +117,12 @@ export function ProductDetailClient({ product }: { product: Product }) {
           transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className={dir === "rtl" ? "text-right" : "text-left"}
         >
-          <div
-            className={cn(
-              "flex items-start justify-between gap-3",
-              dir === "rtl" && "flex-row-reverse",
-            )}
-          >
-            <div className="min-w-0 flex-1">
-              <p className="text-[0.6875rem] font-medium tracking-[0.18em] text-saffron uppercase">
-                {liveProduct.category}
-              </p>
-              <h1 className="mt-2 text-3xl font-medium leading-tight text-bg-charcoal text-balance sm:text-4xl md:text-5xl">
-                {liveProduct.name[locale]}
-              </h1>
-            </div>
-            <button
-              type="button"
-              onClick={handleFavorite}
-              className="pressable hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-limoo/15 bg-peach/30 text-bg-charcoal transition-colors hover:bg-peach/55 md:flex"
-              aria-label={locale === "fa" ? "علاقه‌مندی" : "Favorite"}
-            >
-              <Heart
-                className={cn(
-                  "h-5 w-5",
-                  fav ? "fill-sumac text-sumac" : "text-limoo/45",
-                )}
-                strokeWidth={1.75}
-              />
-            </button>
-          </div>
+          <p className="text-[0.6875rem] font-medium tracking-[0.18em] text-saffron uppercase">
+            {getCategoryLabel(liveProduct.category, locale)}
+          </p>
+          <h1 className="mt-2 text-3xl font-medium leading-tight text-bg-charcoal text-balance sm:text-4xl md:text-5xl">
+            {liveProduct.name[locale]}
+          </h1>
           {liveProduct.rating ? (
             <div className="mt-3">
               <RatingStars

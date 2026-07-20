@@ -1,21 +1,55 @@
 import { FOOD_IMAGES } from "@/lib/foodImages";
 import type { AdminCategory, AdminProduct } from "@/types/admin";
 
+/** Seed / default shop categories — keep in sync with ProductCategory. */
+export const DEFAULT_CATEGORY_IDS = [
+  "dishes",
+  "fresh-herbs",
+  "desserts",
+  "jam",
+  "pickles-torshi",
+  "syrup",
+] as const;
+
+const OBSOLETE_CATEGORY_IDS = new Set([
+  "saffron",
+  "rice",
+  "spices",
+  "sweets",
+  "pantry",
+]);
+
+/** Map legacy product category ids → current ones. */
+export const LEGACY_CATEGORY_MAP: Record<string, string> = {
+  saffron: "fresh-herbs",
+  rice: "dishes",
+  spices: "fresh-herbs",
+  sweets: "desserts",
+  pantry: "syrup",
+};
+
 const DEFAULT_CATEGORY_IMAGE: Record<string, string> = {
-  saffron: FOOD_IMAGES.saffronChicken,
-  rice: FOOD_IMAGES.jeweledRice,
-  spices: FOOD_IMAGES.herbKitchen,
-  sweets: FOOD_IMAGES.ghormehSabzi,
-  pantry: FOOD_IMAGES.herbKitchen,
+  dishes: FOOD_IMAGES.ghormehSabzi,
+  "fresh-herbs": FOOD_IMAGES.herbKitchen,
+  desserts: FOOD_IMAGES.saffronChicken,
+  jam: "/images/food/5970818348008279689.jpg",
+  "pickles-torshi": FOOD_IMAGES.herbKitchen,
+  syrup: FOOD_IMAGES.jeweledRice,
 };
 
 const DEFAULT_CATEGORY_NAME: Record<string, string> = {
-  saffron: "Saffron",
-  rice: "Rice",
-  spices: "Spices & herbs",
-  sweets: "Sweets",
-  pantry: "Pantry",
+  dishes: "Dishes",
+  "fresh-herbs": "Fresh herbs",
+  desserts: "Desserts",
+  jam: "Jam",
+  "pickles-torshi": "Pickles / Torshi",
+  syrup: "Syrup",
 };
+
+export function migrateCategoryId(id: string): string {
+  const key = id.trim().toLowerCase();
+  return LEGACY_CATEGORY_MAP[key] ?? key;
+}
 
 export function categoryImageFor(id: string, fallback?: string) {
   return (
@@ -39,11 +73,12 @@ export function toAdminCategory(
 ): AdminCategory {
   if (typeof input === "string") {
     const raw = input.trim();
-    const id = slugifyCategory(raw);
+    const migrated = migrateCategoryId(raw);
+    const id = slugifyCategory(migrated);
     // Keep known shop ids stable when the string is already a slug.
     const knownId =
-      raw.toLowerCase() in DEFAULT_CATEGORY_NAME
-        ? raw.toLowerCase()
+      migrated.toLowerCase() in DEFAULT_CATEGORY_NAME
+        ? migrated.toLowerCase()
         : id;
     return {
       id: knownId,
@@ -51,7 +86,8 @@ export function toAdminCategory(
       image: categoryImageFor(knownId),
     };
   }
-  const id = input.id?.trim() || slugifyCategory(input.name);
+  const migratedId = migrateCategoryId(input.id?.trim() || slugifyCategory(input.name));
+  const id = migratedId;
   return {
     id,
     name:
@@ -69,23 +105,34 @@ export function mergeCategoryLists(
   for (const list of lists) {
     for (const item of list) {
       const cat = toAdminCategory(item);
+      if (OBSOLETE_CATEGORY_IDS.has(cat.id)) continue;
       const prev = map.get(cat.id);
       map.set(cat.id, {
         ...prev,
         ...cat,
         image: cat.image || prev?.image || categoryImageFor(cat.id),
-        name: cat.name || prev?.name || cat.id,
+        name: DEFAULT_CATEGORY_NAME[cat.id] || cat.name || prev?.name || cat.id,
       });
     }
   }
-  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+  const order = new Map(
+    DEFAULT_CATEGORY_IDS.map((id, i) => [id, i] as const),
+  );
+  return [...map.values()].sort((a, b) => {
+    const ai = order.get(a.id as (typeof DEFAULT_CATEGORY_IDS)[number]);
+    const bi = order.get(b.id as (typeof DEFAULT_CATEGORY_IDS)[number]);
+    if (ai != null && bi != null) return ai - bi;
+    if (ai != null) return -1;
+    if (bi != null) return 1;
+    return a.name.localeCompare(b.name);
+  });
 }
 
 export function categoriesFromProducts(
   products: AdminProduct[],
 ): AdminCategory[] {
   return products
-    .map((p) => p.category.trim())
+    .map((p) => migrateCategoryId(p.category.trim()))
     .filter(Boolean)
     .map((id) => toAdminCategory(id));
 }
@@ -94,18 +141,16 @@ export function normalizePersistedCategories(
   raw: unknown,
   products: AdminProduct[],
 ): AdminCategory[] {
-  const defaults = [
-    "saffron",
-    "rice",
-    "spices",
-    "sweets",
-    "pantry",
-  ].map((id) => toAdminCategory(id));
+  const defaults = DEFAULT_CATEGORY_IDS.map((id) => toAdminCategory(id));
 
   let parsed: (string | AdminCategory)[] = [];
   if (Array.isArray(raw)) {
     parsed = raw as (string | AdminCategory)[];
   }
 
-  return mergeCategoryLists(defaults, parsed.map(toAdminCategory), categoriesFromProducts(products));
+  return mergeCategoryLists(
+    defaults,
+    parsed.map(toAdminCategory),
+    categoriesFromProducts(products),
+  );
 }

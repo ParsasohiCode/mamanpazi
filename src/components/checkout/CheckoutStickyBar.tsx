@@ -47,12 +47,7 @@ export function CheckoutStickyBar({
           </span>
         </div>
 
-        <div
-          className={cn(
-            "flex gap-2.5",
-            dir === "rtl" && "flex-row-reverse",
-          )}
-        >
+        <div className="flex gap-2.5">
           {showBack ? (
             <button
               type="button"

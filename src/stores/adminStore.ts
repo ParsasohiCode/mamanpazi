@@ -8,6 +8,7 @@ import usersJson from "@/data/users.json";
 import commentsJson from "@/data/comments.json";
 import {
   mergeCategoryLists,
+  migrateCategoryId,
   normalizePersistedCategories,
   toAdminCategory,
 } from "@/lib/adminCategories";
@@ -71,7 +72,7 @@ export const useAdminStore = create<AdminState>()(
         set((s) => {
           const normalized = {
             ...product,
-            category: product.category.trim() || "spices",
+            category: product.category.trim() || "dishes",
           };
           const idx = s.products.findIndex((p) => p.id === normalized.id);
           const products =
@@ -145,7 +146,21 @@ export const useAdminStore = create<AdminState>()(
       name: "mamanpazi-admin",
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<AdminState>;
-        const products = p.products ?? current.products;
+        const migrated = (p.products ?? current.products).map((product) => ({
+          ...product,
+          category: migrateCategoryId(product.category),
+        }));
+        // Keep local edits, but surface any new seed products not yet persisted
+        const byId = new Map(migrated.map((product) => [product.id, product]));
+        for (const seedProduct of current.products) {
+          if (!byId.has(seedProduct.id)) {
+            byId.set(seedProduct.id, {
+              ...seedProduct,
+              category: migrateCategoryId(seedProduct.category),
+            });
+          }
+        }
+        const products = [...byId.values()];
         return {
           ...current,
           ...p,

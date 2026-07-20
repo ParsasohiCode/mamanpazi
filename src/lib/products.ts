@@ -11,12 +11,22 @@ export const products = (productsJson as Product[]).map((p) => ({
 export const SHOP_CATEGORIES: { id: ProductCategory | "all"; en: string; fa: string }[] =
   [
     { id: "all", en: "All", fa: "همه" },
-    { id: "saffron", en: "Saffron", fa: "زعفران" },
-    { id: "rice", en: "Rice", fa: "برنج" },
-    { id: "spices", en: "Spices & herbs", fa: "ادویه و گیاهان" },
-    { id: "sweets", en: "Sweets", fa: "شیرینی" },
-    { id: "pantry", en: "Pantry", fa: "انبار" },
+    { id: "dishes", en: "Dishes", fa: "غذاها" },
+    { id: "fresh-herbs", en: "Fresh herbs", fa: "سبزیجات تازه" },
+    { id: "desserts", en: "Desserts", fa: "دسرها" },
+    { id: "jam", en: "Jam", fa: "مربا" },
+    { id: "pickles-torshi", en: "Pickles / Torshi", fa: "ترشی" },
+    { id: "syrup", en: "Syrup", fa: "شربت" },
   ];
+
+export function getCategoryLabel(
+  categoryId: string,
+  locale: "en" | "fa" = "en",
+) {
+  const known = SHOP_CATEGORIES.find((c) => c.id === categoryId);
+  if (known) return known[locale];
+  return categoryId;
+}
 
 export function getProductBySlug(slug: string) {
   return products.find((p) => p.slug === slug);

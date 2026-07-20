@@ -2,14 +2,14 @@
   {
     "id": "saffron-negin",
     "slug": "saffron-negin",
-    "category": "saffron",
+    "category": "fresh-herbs",
     "name": {
       "en": "Negin Saffron",
       "fa": "زعفران نگین"
     },
     "price": 51.8,
     "currency": "CAD",
-    "image": "/images/products/placeholder.svg",
+    "image": "/images/food/5972976972801445348.jpg",
     "accent": "#E2A227",
     "short": {
       "en": "Hand-picked threads for ghormeh and rice.",
@@ -62,12 +62,18 @@
         "en": "Bloom 1/4 tsp in 2 tbsp warm water for 10 minutes — then fold into the pot, never the flame.",
         "fa": "۱/۴ قاشق چای‌خوری را ۱۰ دقیقه در ۲ قاشق آب گرم دم کنید — بعد داخل قابلمه، نه روی شعله."
       }
-    }
+    },
+    "images": [
+      "/images/food/5972976972801445348.jpg",
+      "/images/food/saffron-chicken.png",
+      "/images/food/5973457901764415083.jpg",
+      "/images/food/jeweled-rice.png"
+    ]
   },
   {
     "id": "saffron-sargol",
     "slug": "saffron-sargol",
-    "category": "saffron",
+    "category": "fresh-herbs",
     "name": {
       "en": "Sargol Saffron",
       "fa": "زعفران سرگل"
@@ -122,14 +128,14 @@
   {
     "id": "basmati-premium",
     "slug": "basmati-premium",
-    "category": "rice",
+    "category": "dishes",
     "name": {
       "en": "Aged Basmati",
       "fa": "برنج باسماتی کهنه"
     },
     "price": 33.3,
     "currency": "CAD",
-    "image": "/images/products/placeholder.svg",
+    "image": "/images/food/5973457901764415083.jpg",
     "accent": "#c4a574",
     "short": {
       "en": "Long-grain, aromatic, ready for jeweled polo.",
@@ -178,12 +184,17 @@
         "en": "Soak 30 minutes, drain well, then steam — length and fluff without sticking.",
         "fa": "۳۰ دقیقه خیس کنید، خوب آبکش کنید، بعد بخار — کشیده و پف‌دار بدون چسب."
       }
-    }
+    },
+    "images": [
+      "/images/food/5973457901764415083.jpg",
+      "/images/food/jeweled-rice.png",
+      "/images/food/5972976972801445348.jpg"
+    ]
   },
   {
     "id": "rice-hashemi",
     "slug": "rice-hashemi",
-    "category": "rice",
+    "category": "dishes",
     "name": {
       "en": "Hashemi Rice",
       "fa": "برنج هاشمی"
@@ -241,7 +252,7 @@
   {
     "id": "limoo-omani",
     "slug": "limoo-omani",
-    "category": "spices",
+    "category": "fresh-herbs",
     "name": {
       "en": "Dried Limes",
       "fa": "لیمو عمانی"
@@ -296,7 +307,7 @@
   {
     "id": "advieh-polo",
     "slug": "advieh-polo",
-    "category": "spices",
+    "category": "fresh-herbs",
     "name": {
       "en": "Advieh Polo Blend",
       "fa": "ادویه پلو"
@@ -351,7 +362,7 @@
   {
     "id": "sumac-ground",
     "slug": "sumac-ground",
-    "category": "spices",
+    "category": "fresh-herbs",
     "name": {
       "en": "Ground Sumac",
       "fa": "سماق سابیده"
@@ -409,7 +420,7 @@
   {
     "id": "dried-mint",
     "slug": "dried-mint",
-    "category": "spices",
+    "category": "fresh-herbs",
     "name": {
       "en": "Dried Mint",
       "fa": "نعناع خشک"
@@ -464,7 +475,7 @@
   {
     "id": "gaz-pistachio",
     "slug": "gaz-pistachio",
-    "category": "sweets",
+    "category": "desserts",
     "name": {
       "en": "Pistachio Gaz",
       "fa": "گز پسته"
@@ -519,7 +530,7 @@
   {
     "id": "saffron-noghl",
     "slug": "saffron-noghl",
-    "category": "sweets",
+    "category": "desserts",
     "name": {
       "en": "Saffron Noghl",
       "fa": "نقل زعفرانی"
@@ -577,7 +588,7 @@
   {
     "id": "barberry-dried",
     "slug": "barberry-dried",
-    "category": "pantry",
+    "category": "dishes",
     "name": {
       "en": "Dried Barberries",
       "fa": "زرشک خشک"
@@ -632,7 +643,7 @@
   {
     "id": "rosewater",
     "slug": "rosewater",
-    "category": "pantry",
+    "category": "syrup",
     "name": {
       "en": "Rosewater",
       "fa": "گلاب"
@@ -683,5 +694,723 @@
         "fa": "شربت گلاب را یک شب در یخچال بگذارید — طعم در سرما باز می‌شود."
       }
     }
+  },
+  {
+    "id": "tiramisu",
+    "slug": "tiramisu",
+    "category": "desserts",
+    "name": {
+      "en": "Homemade Tiramisu",
+      "fa": "تیرامیسو"
+    },
+    "price": 18,
+    "currency": "CAD",
+    "image": "/images/food/5969754201141218865.jpg",
+    "accent": "#c4a484",
+    "short": {
+      "en": "Creamy coffee layers, soft sponge — ready for the table.",
+      "fa": "لایه‌های خامه‌ای قهوه و بیسکوییت نرم — آمادهٔ سفره."
+    },
+    "description": {
+      "en": "A chilled homemade tiramisu with espresso-soaked sponge and mascarpone cream. Soft, not overly sweet — the kind you cut into for guests.",
+      "fa": "تیرامیسوی خونگی سرد با بیسکوییت خیس‌خورده در اسپرسو و خامه ماسکارپونه. نرم، نه خیلی شیرین — مناسب مهمانی."
+    },
+    "variants": [
+      {
+        "id": "2",
+        "label": "2",
+        "weight": 2,
+        "unit": "pack",
+        "price": 18,
+        "compareAtPrice": 22,
+        "inStock": true
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "weight": 4,
+        "unit": "pack",
+        "price": 32,
+        "compareAtPrice": 40,
+        "inStock": true
+      }
+    ],
+    "featured": true,
+    "inStock": true,
+    "compareAtPrice": 22,
+    "rating": {
+      "average": 4.8,
+      "count": 19
+    },
+    "story": {
+      "hook": {
+        "en": "Dessert that arrives already celebrated.",
+        "fa": "دسری که از قبل جشن گرفته."
+      },
+      "body": {
+        "en": "Espresso-kissed sponge and mascarpone cream, set cold so each bite holds its shape. We portion it in packs of two or four — enough for a quiet night or a full table.\n\nKeep chilled until serving. Dust with cocoa just before the plate leaves the fridge if you like a bitter edge.",
+        "fa": "بیسکوییت با اسپرسو و خامه ماسکارپونه، سرد نشسته تا هر قاشق شکلش را نگه دارد. در پک دوتایی یا چهارتایی — برای شب آرام یا میز پر.\n\nتا سرو سرد نگه دارید. اگر لبه تلخ می‌خواهید، درست قبل از آوردن روی میز کاکائو بپاشید."
+      },
+      "tip": {
+        "en": "Serve cold; 10 minutes on the counter softens the cream.",
+        "fa": "سرد سرو کنید؛ ۱۰ دقیقه روی میز خامه را نرم‌تر می‌کند."
+      }
+    },
+    "images": [
+      "/images/food/5969754201141218865.jpg",
+      "/images/food/5969754201141218857.jpg",
+      "/images/food/5969754201141218864.jpg",
+      "/images/food/5973457901764415083.jpg"
+    ]
+  },
+  {
+    "id": "sour-cherry-jam",
+    "slug": "sour-cherry-jam",
+    "category": "jam",
+    "name": {
+      "en": "Sour Cherry Jam",
+      "fa": "مربای آلبالو"
+    },
+    "price": 12,
+    "currency": "CAD",
+    "image": "/images/food/5970818348008279689.jpg",
+    "accent": "#a12c3a",
+    "short": {
+      "en": "Bright tart cherries — for toast, yogurt, and tea trays.",
+      "fa": "آلبالوی ترش روشن — برای نان تست، ماست و سینی چای."
+    },
+    "description": {
+      "en": "Homestyle sour cherry jam with a clear ruby set. Tart first, then sweet — classic with buttered bread or spooned over ice cream.",
+      "fa": "مربای آلبالوی خونگی با بافت یاقوتی شفاف. اول ترش، بعد شیرین — کلاسیک با نان کره‌ای یا روی بستنی."
+    },
+    "variants": [
+      {
+        "id": "350g",
+        "label": "350g",
+        "weight": 350,
+        "unit": "g",
+        "price": 12,
+        "inStock": true
+      },
+      {
+        "id": "700g",
+        "label": "700g",
+        "weight": 700,
+        "unit": "g",
+        "price": 21,
+        "compareAtPrice": 24,
+        "inStock": true
+      }
+    ],
+    "featured": true,
+    "inStock": true,
+    "rating": {
+      "average": 4.7,
+      "count": 31
+    },
+    "story": {
+      "hook": {
+        "en": "The jam that makes breakfast lean forward.",
+        "fa": "مربایی که صبحانه را به جلو می‌کشد."
+      },
+      "body": {
+        "en": "Sour cherries cooked low until they gloss without turning to paste. Each jar keeps whole fruit pieces for that pop of tartness Persian tea tables expect.\n\nStore cool after opening. A spoonful in yogurt turns a weekday breakfast into something slower.",
+        "fa": "آلبالو آرام پخته تا بدرخشد، نه له شود. هر شیشه تکه‌های میوه دارد برای همان ترشی که سینی چای فارسی می‌خواهد.\n\nبعد از باز شدن خنک نگه دارید. یک قاشق در ماست، صبحانهٔ روزمره را آهسته‌تر می‌کند."
+      },
+      "tip": {
+        "en": "Warm a spoonful into tea — color and tart perfume bloom.",
+        "fa": "یک قاشق را در چای گرم کنید — رنگ و عطر ترش باز می‌شود."
+      }
+    },
+    "images": [
+      "/images/food/5970818348008279689.jpg",
+      "/images/food/5970907799292153427.jpg",
+      "/images/food/5973173523389812185.jpg",
+      "/images/food/5973210211000454832.jpg"
+    ]
+  },
+  {
+    "id": "green-apple-jam",
+    "slug": "green-apple-jam",
+    "category": "jam",
+    "name": {
+      "en": "Green Apple Jam",
+      "fa": "مربای سیب سبز"
+    },
+    "price": 11,
+    "currency": "CAD",
+    "image": "/images/food/5970907799292153427.jpg",
+    "accent": "#7a9e45",
+    "short": {
+      "en": "Crisp green apple sweetness with a gentle acid lift.",
+      "fa": "شیرینی سیب سبز ترد با ترشی ملایم."
+    },
+    "description": {
+      "en": "Green apple jam with a clean orchard aroma. Soft set, light citrus brightness — lovely on toast or beside cheese.",
+      "fa": "مربای سیب سبز با عطر باغ. بافت نرم، ترشی مرکباتی ملایم — عالی روی نان یا کنار پنیر."
+    },
+    "variants": [
+      {
+        "id": "350g",
+        "label": "350g",
+        "weight": 350,
+        "unit": "g",
+        "price": 11,
+        "inStock": true
+      },
+      {
+        "id": "700g",
+        "label": "700g",
+        "weight": 700,
+        "unit": "g",
+        "price": 19.5,
+        "inStock": true
+      }
+    ],
+    "featured": false,
+    "inStock": true,
+    "rating": {
+      "average": 4.5,
+      "count": 14
+    },
+    "story": {
+      "hook": {
+        "en": "Orchard in a jar — sharp, then soft.",
+        "fa": "باغ در شیشه — تند، بعد نرم."
+      },
+      "body": {
+        "en": "Green apples cooked until translucent, keeping a fresh bite instead of heavy caramel. Ideal for breakfast trays and simple cakes.\n\nRefrigerate after opening; finish within a few weeks for brightest flavor.",
+        "fa": "سیب سبز تا شفاف شدن پخته، با گاز تازه نه کارامل سنگین. مناسب سینی صبحانه و کیک ساده.\n\nبعد از باز شدن در یخچال؛ برای بهترین طعم در چند هفته تمام کنید."
+      },
+      "tip": {
+        "en": "Pair with sharp cheddar or feta — sweet meets salt.",
+        "fa": "با پنیر تند یا فتا جفت کنید — شیرین به شور."
+      }
+    },
+    "images": [
+      "/images/food/5970907799292153427.jpg",
+      "/images/food/5970818348008279689.jpg",
+      "/images/food/5973210211000454832.jpg"
+    ]
+  },
+  {
+    "id": "mint-parsley",
+    "slug": "mint-parsley",
+    "category": "fresh-herbs",
+    "name": {
+      "en": "Mint & Parsley",
+      "fa": "نعنا جعفری"
+    },
+    "price": 4.5,
+    "currency": "CAD",
+    "image": "/images/food/5973054380997021121.jpg",
+    "accent": "#3d7a4a",
+    "short": {
+      "en": "Fresh bunches for sabzi, salad, and ghormeh.",
+      "fa": "دستهٔ تازه برای سبزی، سالاد و قورمه‌سبزی."
+    },
+    "description": {
+      "en": "A mixed pack of fragrant mint and flat parsley — washed-kitchen ready for herb plates, kuku, and stews.",
+      "fa": "پک مخلوط نعنا و جعفری معطر — آماده برای سبزی خوردن، کوکو و خورش."
+    },
+    "variants": [
+      {
+        "id": "1",
+        "label": "1",
+        "weight": 1,
+        "unit": "pack",
+        "price": 4.5,
+        "inStock": true
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "weight": 2,
+        "unit": "pack",
+        "price": 8,
+        "compareAtPrice": 9,
+        "inStock": true
+      }
+    ],
+    "featured": true,
+    "inStock": true,
+    "rating": {
+      "average": 4.6,
+      "count": 42
+    },
+    "story": {
+      "hook": {
+        "en": "The green that wakes the whole fridge.",
+        "fa": "سبزی‌ای که کل یخچال را بیدار می‌کند."
+      },
+      "body": {
+        "en": "Mint for brightness, parsley for depth — the everyday pair on a Persian table. Packed fresh so leaves stay upright, not limp.\n\nWrap in a damp towel in the fridge; use within a few days for peak aroma.",
+        "fa": "نعنا برای روشنی، جعفری برای عمق — جفت روزمرهٔ سفره فارسی. تازه بسته شده تا برگ‌ها سرپا بمانند، نه پژمرده.\n\nدر حوله نم‌دار در یخچال؛ برای بهترین عطر در چند روز مصرف کنید."
+      },
+      "tip": {
+        "en": "Chop at the last minute — knives bruise mint fast.",
+        "fa": "آخر کار خرد کنید — چاقو نعنا را زود له می‌کند."
+      }
+    },
+    "images": [
+      "/images/food/5973054380997021121.jpg",
+      "/images/food/5973138738449681890.jpg",
+      "/images/food/herb-kitchen.png"
+    ]
+  },
+  {
+    "id": "fried-celery",
+    "slug": "fried-celery",
+    "category": "dishes",
+    "name": {
+      "en": "Fried Celery",
+      "fa": "کرفس سرخ‌شده"
+    },
+    "price": 14,
+    "currency": "CAD",
+    "image": "/images/food/5973097420864294346.jpg",
+    "accent": "#6b8f4e",
+    "short": {
+      "en": "Golden celery, soft center — ready to warm and serve.",
+      "fa": "کرفس طلایی با مغز نرم — آماده گرم کردن و سرو."
+    },
+    "description": {
+      "en": "Home-style fried celery with a tender bite and savory finish. Reheat gently and serve with rice or bread.",
+      "fa": "کرفس سرخ‌شده خونگی با گاز نرم و طعم شور ملایم. آرام گرم کنید و با برنج یا نان سرو کنید."
+    },
+    "variants": [
+      {
+        "id": "500g",
+        "label": "500g",
+        "weight": 500,
+        "unit": "g",
+        "price": 14,
+        "inStock": true
+      },
+      {
+        "id": "1kg",
+        "label": "1kg",
+        "weight": 1,
+        "unit": "kg",
+        "price": 25,
+        "compareAtPrice": 28,
+        "inStock": true
+      }
+    ],
+    "featured": false,
+    "inStock": true,
+    "rating": {
+      "average": 4.4,
+      "count": 11
+    },
+    "story": {
+      "hook": {
+        "en": "Weeknight comfort that still tastes handmade.",
+        "fa": "آسایش وسط هفته که هنوز طعم دست‌پخت دارد."
+      },
+      "body": {
+        "en": "Celery fried until the edges caramelize and the stalks soften. Packed to reheat without drying out — a side that fills the plate beside polo.\n\nMicrowave covered or warm in a pan with a splash of water.",
+        "fa": "کرفس تا لبه کاراملی و ساقه نرم سرخ شده. بسته برای گرم‌کردن بدون خشک شدن — پیش‌غذایی کنار پلو.\n\nبا درپوش در مایکروویو یا با کمی آب در تابه گرم کنید."
+      },
+      "tip": {
+        "en": "A squeeze of limoo at the table lifts the oil.",
+        "fa": "چند قطره لیمو روی میز، روغن را سبک می‌کند."
+      }
+    },
+    "images": [
+      "/images/food/5973097420864294346.jpg",
+      "/images/food/5972976972801445348.jpg",
+      "/images/food/5970653047601958513.jpg",
+      "/images/food/ghormeh-sabzi.png"
+    ]
+  },
+  {
+    "id": "liteh-torshi",
+    "slug": "liteh-torshi",
+    "category": "pickles-torshi",
+    "name": {
+      "en": "Liteh Torshi",
+      "fa": "ترشی لیته"
+    },
+    "price": 13,
+    "currency": "CAD",
+    "image": "/images/food/5973138738449681890.jpg",
+    "accent": "#8a6b3d",
+    "short": {
+      "en": "Chopped mixed pickle — sharp, herbaceous, table-ready.",
+      "fa": "ترشی خردشده مخلوط — تند، سبزی‌دار، آمادهٔ سفره."
+    },
+    "description": {
+      "en": "Classic liteh: finely chopped vegetables in a vinegar brine with herbs and spice. The sharp companion to rice and stew.",
+      "fa": "لیته کلاسیک: سبزیجات ریز در سرکه با سبزی و ادویه. همراه تند برنج و خورش."
+    },
+    "variants": [
+      {
+        "id": "0.5L",
+        "label": "0.5L",
+        "weight": 0.5,
+        "unit": "L",
+        "price": 13,
+        "inStock": true
+      },
+      {
+        "id": "1L",
+        "label": "1L",
+        "weight": 1,
+        "unit": "L",
+        "price": 22,
+        "compareAtPrice": 26,
+        "inStock": true
+      }
+    ],
+    "featured": true,
+    "inStock": true,
+    "rating": {
+      "average": 4.9,
+      "count": 27
+    },
+    "story": {
+      "hook": {
+        "en": "The jar that wakes a quiet plate of rice.",
+        "fa": "شیشه‌ای که بشقاب آرام برنج را بیدار می‌کند."
+      },
+      "body": {
+        "en": "Liteh is chopped fine so every spoonful carries vinegar, herb, and crunch together. We jar it the way home kitchens do — bright, not muddy.\n\nKeep refrigerated after opening. Always use a clean spoon.",
+        "fa": "لیته ریز خرد شده تا هر قاشق سرکه، سبزی و تردی را با هم بیاورد. مثل آشپزخانه خانه — روشن، نه گل‌آلود.\n\nبعد از باز شدن در یخچال. همیشه قاشق تمیز بزنید."
+      },
+      "tip": {
+        "en": "Best beside ghormeh or kotlet — fat needs acid.",
+        "fa": "بهترین کنار قورمه‌سبزی یا کتلت — چربی به ترشی نیاز دارد."
+      }
+    },
+    "images": [
+      "/images/food/5973138738449681890.jpg",
+      "/images/food/5972970118033641062.jpg",
+      "/images/food/5970943138283064975.jpg",
+      "/images/food/5973004490656911016.jpg"
+    ]
+  },
+  {
+    "id": "fatir-bread",
+    "slug": "fatir-bread",
+    "category": "dishes",
+    "name": {
+      "en": "Fatir Bread",
+      "fa": "نان فتیر"
+    },
+    "price": 8,
+    "currency": "CAD",
+    "image": "/images/food/5973383169333464773.jpg",
+    "accent": "#d4a574",
+    "short": {
+      "en": "Layered flatbread — soft, flaky, warm from the oven memory.",
+      "fa": "نان لایه‌لایه — نرم، ورقه‌ای، با خاطره تنور گرم."
+    },
+    "description": {
+      "en": "Traditional fatir with tender layers. Serve warm with cheese, jam, or stew — packs of two or four pieces.",
+      "fa": "فتیر سنتی با لایه‌های نرم. گرم با پنیر، مربا یا خورش — پک دو یا چهار قطعه‌ای."
+    },
+    "variants": [
+      {
+        "id": "2",
+        "label": "2",
+        "weight": 2,
+        "unit": "pack",
+        "price": 8,
+        "inStock": true
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "weight": 4,
+        "unit": "pack",
+        "price": 14,
+        "compareAtPrice": 16,
+        "inStock": true
+      }
+    ],
+    "featured": true,
+    "inStock": true,
+    "rating": {
+      "average": 4.7,
+      "count": 22
+    },
+    "story": {
+      "hook": {
+        "en": "Bread that peels into soft ribbons.",
+        "fa": "نانی که به روبان نرم ورق می‌شود."
+      },
+      "body": {
+        "en": "Fatir is folded and baked until layers separate under the fingers. Packs are portioned for a small breakfast or a shared table.\n\nWarm briefly in the oven or toaster — never microwave if you want flake.",
+        "fa": "فتیر تا لایه لایه شدن تا شده و پخته. پک‌ها برای صبحانه کوچک یا میز مشترک.\n\nکوتاه در فر یا توستر گرم کنید — اگر ورق می‌خواهید مایکروویو نزنید."
+      },
+      "tip": {
+        "en": "Brush with a little butter after warming.",
+        "fa": "بعد از گرم کردن کمی کره بزنید."
+      }
+    },
+    "images": [
+      "/images/food/5973383169333464773.jpg",
+      "/images/food/5973333485151784400.jpg",
+      "/images/food/5973385565925215852.jpg"
+    ]
+  },
+  {
+    "id": "beet-jam",
+    "slug": "beet-jam",
+    "category": "jam",
+    "name": {
+      "en": "Red Beet Jam",
+      "fa": "مربای لبو قرمز"
+    },
+    "price": 11.5,
+    "currency": "CAD",
+    "image": "/images/food/5973173523389812185.jpg",
+    "accent": "#8b2e4a",
+    "short": {
+      "en": "Earthy-sweet beet jam with a deep ruby color.",
+      "fa": "مربای لبو شیرین خاکی با رنگ یاقوتی عمیق."
+    },
+    "description": {
+      "en": "Slow-cooked red beet jam — gentle sweetness, earthy finish. Beautiful on toast or beside soft cheese.",
+      "fa": "مربای لبو آرام‌پز — شیرینی ملایم، پایان خاکی. زیبا روی نان یا کنار پنیر نرم."
+    },
+    "variants": [
+      {
+        "id": "350g",
+        "label": "350g",
+        "weight": 350,
+        "unit": "g",
+        "price": 11.5,
+        "inStock": true
+      },
+      {
+        "id": "700g",
+        "label": "700g",
+        "weight": 700,
+        "unit": "g",
+        "price": 20,
+        "inStock": true
+      }
+    ],
+    "featured": false,
+    "inStock": true,
+    "rating": {
+      "average": 4.3,
+      "count": 9
+    },
+    "story": {
+      "hook": {
+        "en": "Ruby spoonfuls from the root cellar.",
+        "fa": "قاشق‌های یاقوتی از انبار ریشه."
+      },
+      "body": {
+        "en": "Beets cooked until they turn jammy without losing their earthy soul. A quieter jam than cherry — perfect when you want color and comfort.\n\nStir before each use; natural settling is normal.",
+        "fa": "لبو تا مربایی شدن پخته بدون از دست دادن روح خاکی. آرام‌تر از آلبالو — وقتی رنگ و آرامش می‌خواهید.\n\nقبل از هر بار هم بزنید؛ ته‌نشینی طبیعی است."
+      },
+      "tip": {
+        "en": "Excellent with goat cheese or labneh.",
+        "fa": "عالی با پنیر بز یا لبنه."
+      }
+    },
+    "images": [
+      "/images/food/5973173523389812185.jpg",
+      "/images/food/5970818348008279689.jpg",
+      "/images/food/5973210211000454832.jpg"
+    ]
+  },
+  {
+    "id": "mixed-torshi",
+    "slug": "mixed-torshi",
+    "category": "pickles-torshi",
+    "name": {
+      "en": "Mixed Torshi",
+      "fa": "ترشی مخلوط"
+    },
+    "price": 12,
+    "currency": "CAD",
+    "image": "/images/food/5972970118033641062.jpg",
+    "accent": "#9a7b4f",
+    "short": {
+      "en": "Garden vegetables in a bright vinegar brine.",
+      "fa": "سبزیجات باغچه در سرکه روشن."
+    },
+    "description": {
+      "en": "A mixed torshi of cauliflower, carrot, and seasonal vegetables. Crisp, tangy, and ready beside any stew.",
+      "fa": "ترشی مخلوط گل‌کلم، هویج و سبزیجات فصل. ترد، ترش، آماده کنار هر خورش."
+    },
+    "variants": [
+      {
+        "id": "0.5L",
+        "label": "0.5L",
+        "weight": 0.5,
+        "unit": "L",
+        "price": 12,
+        "inStock": true
+      },
+      {
+        "id": "1L",
+        "label": "1L",
+        "weight": 1,
+        "unit": "L",
+        "price": 20,
+        "compareAtPrice": 24,
+        "inStock": true
+      }
+    ],
+    "featured": false,
+    "inStock": true,
+    "rating": {
+      "average": 4.6,
+      "count": 18
+    },
+    "story": {
+      "hook": {
+        "en": "Crunch that cuts through rich pots.",
+        "fa": "تردی‌ای که قابلمه‌های سنگین را می‌برد."
+      },
+      "body": {
+        "en": "Mixed vegetables packed in vinegar so each bite stays crisp. The everyday torshi for Friday tables and leftover rice.\n\nShake the jar gently before serving to wake the brine.",
+        "fa": "سبزیجات مخلوط در سرکه تا هر گاز ترد بماند. ترشی روزمره برای سفره جمعه و برنج باقی‌مانده.\n\nقبل از سرو شیشه را آرام تکان دهید تا آب‌نمک بیدار شود."
+      },
+      "tip": {
+        "en": "Save the brine for salad dressing.",
+        "fa": "آب‌نمک را برای سس سالاد نگه دارید."
+      }
+    },
+    "images": [
+      "/images/food/5972970118033641062.jpg",
+      "/images/food/5973138738449681890.jpg",
+      "/images/food/5973208978344840834.jpg"
+    ]
+  },
+  {
+    "id": "homemade-tomato-paste",
+    "slug": "homemade-tomato-paste",
+    "category": "dishes",
+    "name": {
+      "en": "Homemade Tomato Paste",
+      "fa": "رب گوجه خانگی"
+    },
+    "price": 9,
+    "currency": "CAD",
+    "image": "/images/food/5970819730987748983.jpg",
+    "accent": "#c43c2e",
+    "short": {
+      "en": "Deep red paste for stews, sauces, and mirza.",
+      "fa": "رب قرمز عمیق برای خورش، سس و میرزاقاسمی."
+    },
+    "description": {
+      "en": "Slow-reduced homemade tomato paste with a clean, concentrated tomato taste — no tin aftertaste.",
+      "fa": "رب خونگی آرام‌غلیظ‌شده با طعم تمیز و غلیظ گوجه — بدون طعم قوطی."
+    },
+    "variants": [
+      {
+        "id": "400g",
+        "label": "400g",
+        "weight": 400,
+        "unit": "g",
+        "price": 9,
+        "inStock": true
+      },
+      {
+        "id": "800g",
+        "label": "800g",
+        "weight": 800,
+        "unit": "g",
+        "price": 16,
+        "compareAtPrice": 18,
+        "inStock": true
+      }
+    ],
+    "featured": true,
+    "inStock": true,
+    "rating": {
+      "average": 4.8,
+      "count": 36
+    },
+    "story": {
+      "hook": {
+        "en": "The red that starts almost every pot.",
+        "fa": "قرمزی که تقریباً هر قابلمه را شروع می‌کند."
+      },
+      "body": {
+        "en": "Tomatoes cooked down until the spoon stands — rich color for ghormeh, mirza, and weeknight sauces. Jarred the way mothers portion for the week.\n\nRefrigerate after opening; cover the surface with a thin oil film if storing longer.",
+        "fa": "گوجه تا ایستادن قاشق غلیظ شده — رنگ قوی برای قورمه، میرزا و سس‌های وسط هفته. مثل پیمانه مامان برای هفته.\n\nبعد از باز شدن در یخچال؛ برای نگهداری طولانی لایه نازک روغن روی سطح بگذارید."
+      },
+      "tip": {
+        "en": "Fry a spoonful in oil first — sweetness blooms.",
+        "fa": "اول یک قاشق را در روغن تفت دهید — شیرینی باز می‌شود."
+      }
+    },
+    "images": [
+      "/images/food/5970819730987748983.jpg",
+      "/images/food/5973181383179963863.jpg",
+      "/images/food/5973118165556334008.jpg"
+    ]
+  },
+  {
+    "id": "carrot-jam",
+    "slug": "carrot-jam",
+    "category": "jam",
+    "name": {
+      "en": "Carrot Jam",
+      "fa": "مربای هویج"
+    },
+    "price": 10.5,
+    "currency": "CAD",
+    "image": "/images/food/5973210211000454832.jpg",
+    "accent": "#e07a2f",
+    "short": {
+      "en": "Golden carrot jam with cardamom warmth.",
+      "fa": "مربای هویج طلایی با گرمای هل."
+    },
+    "description": {
+      "en": "Shredded carrot jam, softly spiced. A Persian breakfast classic — sweet, fragrant, and bright orange.",
+      "fa": "مربای هویج رنده‌شده با ادویه ملایم. کلاسیک صبحانه فارسی — شیرین، معطر و نارنجی روشن."
+    },
+    "variants": [
+      {
+        "id": "350g",
+        "label": "350g",
+        "weight": 350,
+        "unit": "g",
+        "price": 10.5,
+        "inStock": true
+      },
+      {
+        "id": "700g",
+        "label": "700g",
+        "weight": 700,
+        "unit": "g",
+        "price": 18.5,
+        "inStock": true
+      }
+    ],
+    "featured": false,
+    "inStock": true,
+    "rating": {
+      "average": 4.5,
+      "count": 16
+    },
+    "story": {
+      "hook": {
+        "en": "Sunrise in a jar.",
+        "fa": "طلوع در شیشه."
+      },
+      "body": {
+        "en": "Carrots cooked with sugar and a whisper of cardamom until glossy threads remain. Childhood toast jam — still the one that empties first.\n\nServe with butter and hot tea.",
+        "fa": "هویج با شکر و نجوای هل تا رشته‌های براق پخته. مربای نان تست کودکی — هنوز اول تمام می‌شود.\n\nبا کره و چای داغ سرو کنید."
+      },
+      "tip": {
+        "en": "A pinch of saffron in the jar makes it celebratory.",
+        "fa": "یک پنس زعفران در شیشه، جشن می‌کند."
+      }
+    },
+    "images": [
+      "/images/food/5973210211000454832.jpg",
+      "/images/food/5970907799292153427.jpg",
+      "/images/food/5973173523389812185.jpg"
+    ]
   }
 ]

@@ -291,24 +291,19 @@ export function SavedAddressPicker({
                 ) : null}
               </label>
             ))}
-            <div
-              className={cn(
-                "flex gap-2 pt-1",
-                dir === "rtl" && "flex-row-reverse",
-              )}
-            >
-              <button
-                type="submit"
-                className="pressable h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream hover:bg-sumac/90"
-              >
-                {t.account.addresses.save}
-              </button>
+            <div className="flex gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => resetAddForm()}
                 className="pressable h-11 rounded-full border border-border/60 px-4 text-sm text-limoo/70 hover:bg-muted"
               >
                 {t.checkout.back}
+              </button>
+              <button
+                type="submit"
+                className="pressable h-11 flex-1 rounded-full bg-sumac text-sm font-medium text-bg-cream hover:bg-sumac/90"
+              >
+                {t.account.addresses.save}
               </button>
             </div>
           </form>
