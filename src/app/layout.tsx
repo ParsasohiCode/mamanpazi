@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/layout/Providers";
 import { fraunces, inter, vazirmatn } from "@/fonts";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
@@ -81,6 +82,7 @@ export default function RootLayout({
           }}
         />
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );
